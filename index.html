@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зээл харьцуулагч</title>
+<meta name="claude:search" content="Монголын банк, сангуудын бизнесийн зээлийг харьцуулах алхам алхмаар асуулттай хэрэгсэл. Зориулалт, дүн, хугацаа, ажилласан хугацаа, барьцаа, улирлын эсвэл сарын борлуулалт, цалин ба зардлын энгийн асуултад хариулахад тохирох зээлүүдийг сарын төлбөрөөр эрэмбэлж, зээл төлөх чадвар (DSCR)-ыг тооцож, тохирохгүй зээлийн шалтгааныг харуулна. Зээлийн тооцоолуур, асуулга, хүүгийн харьцуулалт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: money tool, calm, plain words, one question at a time
+   IDEA a bank loan officer's intake interview, then the branch rate board ranked for you
+   PICTURE one large question card with answer buttons; at the end the ranked loan list with payment bars
+   COLOUR white, ink #0b0b10, signal green #00a862 for progress and the best match, mist #eafaf2; night #07130d
+   TYPE Inter Tight 700 + Inter
+   LAYOUT question card centred 680px with progress across the top; results full width, answers editable above */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5b6168,#9fb2a8);--line:light-dark(#dfe5e2,#1f3329);--mist:light-dark(#eef6f1,#0d2318);--green:light-dark(#0e7a52,#3fcf8e);--greenink:light-dark(#ffffff,#04140c);--bad:light-dark(#c8372d,#ff7a6e);--panel:light-dark(#fbfcfb,#0b1c13);--gold:light-dark(#b7791f,#e7b35a);--note:light-dark(#f3f6f4,#10241a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.q{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(30px,4vw,42px);margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px}
+a{color:inherit}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.lead{color:var(--mute);max-width:60ch;margin:0}
+.prog{display:flex;align-items:center;gap:12px;margin:22px 0 14px;font-size:14px;color:var(--mute)}
+.track{flex:1;height:8px;border-radius:4px;background:var(--mist);overflow:hidden}
+.track i{display:block;height:100%;background:var(--green);border-radius:4px}
+.card{max-width:680px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.q{font-size:clamp(24px,3vw,32px);margin:0 0 8px;text-wrap:balance}
+.help{color:var(--mute);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:start;text-align:left;font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:56px}
+.opt:hover{border-color:var(--green)}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--mist)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:2px;grid-row:span 2}
+.opt.multi .dot{border-radius:5px}
+.opt[aria-pressed=true] .dot{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px var(--bg)}
+.opt b{font-weight:600}
+.opt span{font-size:14px;color:var(--mute)}
+.num{display:flex;align-items:center;gap:10px}
+.num input{font:600 22px/1 "Inter Tight",Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;max-width:260px;min-height:56px}
+.num span{font-size:18px;color:var(--mute);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-size:14px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:38px}
+.chip:hover{border-color:var(--green)}
+.err{color:var(--bad);font-size:14px;min-height:22px;margin:8px 0 0}
+.nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button{font:inherit}
+.btn{font-weight:600;border:0;border-radius:12px;min-height:48px;padding:0 22px;cursor:pointer;background:var(--green);color:var(--greenink)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.calc{margin-top:14px;font-size:14px;color:var(--mute)}
+.ans{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ans button{font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;min-height:38px;text-align:left}
+.ans button:hover{border-color:var(--green)}
+.best{background:var(--green);color:var(--greenink);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end}
+.best .big{font-size:clamp(34px,5vw,54px);white-space:nowrap}
+.best p{margin:0}.best small{opacity:.88;font-size:14px}
+.cashbox{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 18px;font-variant-numeric:tabular-nums}
+.cashbox div{font-size:14px;color:var(--mute)}
+.cashbox b{display:block;font-size:18px;color:var(--ink);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 160px;gap:6px 18px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.name{font-weight:600}.name a{text-decoration:none}.name a:hover{text-decoration:underline}
+.meta{font-size:14px;color:var(--mute)}
+.bar{height:10px;border-radius:5px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:5px}
+.pay{text-align:right}
+.pay b{font-family:"Inter Tight",Inter,sans-serif;font-size:20px;white-space:nowrap}
+.pay div{font-size:13px;color:var(--mute);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--mist);margin:4px 6px 0 0}
+.dscr{font-size:13px;font-weight:600;white-space:nowrap}
+.ok{color:var(--green)}.no{color:var(--bad)}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.miss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.miss .why{color:var(--bad)}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
+.notes{background:var(--mist)}
+.notes .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px 32px}
+.notes p{margin:0}
+.gt{border-collapse:collapse;width:100%;font-size:14px}
+.gt th,.gt td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.gt thead th{font-weight:600;vertical-align:bottom}
+.gt th small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.gt input{font:inherit;font-size:16px;width:100%;min-width:5.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.gt tbody th{white-space:nowrap;font-weight:500}
+.gt .lf{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.season{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.season h2{font-size:20px}.season p{margin:8px 0 0}
+.mchart{position:relative;height:180px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.zline{position:absolute;left:0;right:0;border-top:1px solid var(--mute)}
+.mc{position:relative}
+.mc i{position:absolute;left:15%;right:15%;border-radius:3px}
+.mc span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--bad);background:var(--panel);padding:12px 16px;border-radius:8px;margin:12px 0;font-size:15px}
+.cmp{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}.cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line,#ddd);text-align:right}.cmp th:first-child{text-align:left}.cmp td.no{color:var(--bad)}.cmp td.ok{color:var(--green)}
+.guide{background:var(--panel);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:15px}.guide summary{cursor:pointer;font-weight:600}.guide ol{padding-left:20px;margin:8px 0}
+.cof{display:grid;gap:14px;margin:8px 0}.cof label{display:grid;gap:6px;font-weight:600;font-size:15px}.cof input{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line,#ccc);border-radius:10px}
+.sch td,.sch th{white-space:nowrap;font-size:14px}.sch tr.shortm td{background:rgba(200,0,0,.06)}.chip[aria-pressed=true]{background:var(--ink,#222);color:#fff}
+.stage2{border:2px solid var(--green);border-radius:12px;padding:16px 18px;margin:12px 0}.stage2 h2{margin:0 0 6px}
+#how{margin:16px 0 8px}.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.stp{border:1px solid var(--line,#ddd);border-radius:12px;padding:14px 16px;background:var(--panel)}.stp h3{margin:8px 0 6px}.stp p,.stp li{font-size:15px;margin:4px 0}.stp ul{padding-left:18px;margin:4px 0}.stp .lbl{font-size:13px;color:var(--mute);margin-top:10px}.tg{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--ink,#222);color:#fff}.tg.free{background:var(--green)}.stp.paid{border:2px solid var(--ink,#222)}
+.drop{margin-top:16px;border:1.5px dashed var(--line);border-radius:14px;padding:16px;background:var(--bg)}.drop label{display:inline-flex;cursor:pointer}.note{background:var(--note);border-left:3px solid var(--green);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--mute);margin:8px 0 20px}.note b{color:var(--ink)}.card{box-shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px rgb(0 0 0/.05)}.stp.paid .tg{background:var(--gold);color:#fff}table.cmp tbody tr:nth-child(even){background:var(--note)}#rep{display:none}.pg{break-before:page}.fill{display:inline-block;min-width:140px;border-bottom:1px solid #000}.chk td{padding:6px 4px}.ltr{width:100%;font-size:14px;margin-bottom:16px}.ltr td{vertical-align:top}.cover{min-height:900px;display:flex;flex-direction:column;justify-content:center;text-align:center;break-after:page}.cover h1{font-size:30px;margin:8px 0 40px}.clogo{max-height:140px;max-width:300px;margin:0 auto 24px;object-fit:contain}.cco{font-size:22px;font-weight:700;margin:0}.ctab{margin:0 auto;border-collapse:collapse;font-size:15px}.ctab th{white-space:nowrap;vertical-align:top;text-align:left;padding:6px 24px 6px 0;color:#555;font-weight:400}.ctab td{text-align:left;padding:6px 0;font-weight:600}@media print{body>*{display:none!important}#rep{display:block!important;font-size:12px;color:#000}#rep h1{font-size:20px}#rep h2{font-size:15px;margin:14px 0 6px;break-after:avoid}#rep .cmp,#rep .cashbox,#rep .season,#rep .best{break-inside:avoid}#rep .sch{break-inside:auto}#rep .best{background:none!important;color:#000!important;border:1px solid #000}}
+.conr{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid var(--line,#ddd);border-radius:10px;padding:10px;margin:8px 0}.conr>input[data-c=n]{grid-column:1/-1}.conr input,.conr select{font:inherit;padding:10px;border:1px solid var(--line,#ccc);border-radius:8px;width:100%;box-sizing:border-box}.conr label{display:grid;gap:4px;font-size:13px}
+.wm{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));display:grid;gap:8px;margin-bottom:12px}
+.okb{background:var(--green)}.nob{background:var(--bad)}
+.pline{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);z-index:1}
+.season .mchart{margin-bottom:28px}
+.topbar{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}.tb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);flex-wrap:wrap}.brand{display:flex;align-items:center;gap:8px;font:700 17px "Inter Tight",Inter,sans-serif}.brand i{width:22px;height:22px;border-radius:6px;background:var(--green);box-shadow:inset -6px -6px 0 rgb(255 255 255/.25)}.trust{font-size:13px;color:var(--mute)}.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:16px!important}.stp{display:flex;flex-direction:column;border-radius:16px!important;padding:20px!important;box-shadow:0 1px 2px rgb(0 0 0/.04),0 8px 24px rgb(0 0 0/.05)}.stp .btn{margin-top:auto;width:100%}.stp ul{padding-left:18px;margin:6px 0 14px}.stp.paid{border-color:var(--gold)!important}.tg{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px;background:var(--mist);color:var(--green)}.btn{transition:filter .15s}.btn:hover{filter:brightness(1.08)}.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:10px 0 2px!important}
+.hero2{border-radius:24px;padding:clamp(28px,6vw,72px) clamp(20px,5vw,64px);color:#eef7f2;background:radial-gradient(60% 80% at 85% 10%,rgb(46 204 138/.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgb(46 204 138/.12),transparent 60%),#0a1c15;position:relative;overflow:hidden}
+.hero2::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hin{position:relative;z-index:1;max-width:760px}
+.badge{display:inline-block;border:1px solid rgb(74 222 154/.45);border-radius:999px;padding:7px 16px;font-size:14px;margin:0 0 22px;color:#cfe9dc}.badge b{color:#4ade9a}
+.hero2 h1{font-size:clamp(32px,5.2vw,58px);line-height:1.08;margin:0 0 18px;color:#fff}.hl{color:#4ade9a}
+.hero2 .lead{color:#b9cfc4;font-size:clamp(16px,1.6vw,19px);max-width:58ch}
+.btn.big{min-height:56px;padding:0 28px;font-size:17px;border-radius:14px}
+.hero2 .btn{background:#2ecc8a;color:#04140c}.hero2 .btn.ghost{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.3)}
+.checks{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.checks li{display:flex;gap:8px;align-items:flex-start}.checks svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--green)}.hero2 .checks{color:#cfe9dc}.hero2 .checks svg{color:#4ade9a}
+.stp .checks{flex-direction:column;gap:8px;margin:4px 0 16px}
+.how3,.plans{margin-top:clamp(36px,6vw,64px)}.how3 h2,.plans h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.s3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.s3 div{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.s3 i{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--mist);color:var(--green);font:700 17px "Inter Tight",sans-serif;font-style:normal}.s3 h3{margin:12px 0 6px}.s3 p{margin:0;color:var(--mute)}
+body:not(.inres) .notes{display:none}
+#how>.hero2+.how3{margin-top:40px}
+.up{font-size:14px;color:var(--mute);margin:-2px 0 4px}.btn.login{min-height:40px;padding:0 18px;font-size:15px}
+#paydlg{border:0;border-radius:20px;padding:24px;max-width:380px;width:calc(100% - 32px);text-align:center;background:var(--bg);color:var(--ink)}#paydlg::backdrop{background:rgb(0 0 0/.5)}#paydlg .amt{font:700 34px "Inter Tight",sans-serif;margin:4px 0 12px;color:var(--green)}#paydlg img{border-radius:12px;background:#fff;padding:8px;image-rendering:pixelated}#paydlg ol{text-align:left;padding-left:20px}#paydlg .btn{width:100%;margin-top:8px}#paydlg .ph{display:grid;gap:6px;text-align:left;font-weight:600;margin:10px 0}#paydlg .ph input{font:inherit;font-size:18px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#paydlg .wait{background:var(--mist);border-radius:12px;padding:14px}
+.nav .btn.big{flex:1 1 auto;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;order:3}.best{grid-template-columns:minmax(0,1fr)}.miss{grid-template-columns:minmax(0,1fr)}.nav .btn{flex:1}}
+@media(prefers-reduced-motion:no-preference){.track i,.bar i{transition:width .3s ease}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap tb"><span class="brand"><i></i>Зээл харьцуулагч</span><button type="button" class="btn login" id="login">Нэвтрэх</button></div></div>
+<header class="band hero"><div class="wrap">
+<div id="how">
+<section class="hero2"><div class="hin">
+<p class="badge"><b>Жижиг, дунд бизнес эрхлэгчдэд</b> зориулсан зээлийн туслах</p>
+<h1>Банкинд өгөх <span class="hl">зээлийн материалаа</span> <span class="hl">15 минутад</span> бэлд</h1>
+<p class="lead">Бизнес төлөвлөгөө, зээл хүсэх албан бичиг, бүрдүүлэх бичиг баримтын жагсаалт. Асуултад хариулаад баримтуудаа өгөхөд бүх тооцоог нь бид хийгээд өгнө.</p>
+<div class="nav"><button type="button" class="btn big" id="start">Материалаа бэлдэх</button><button type="button" class="btn ghost big" id="ex4">Жишээ материал харах</button><button type="button" id="ex2" hidden></button></div>
+<ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Аль банкинд тохирохыг үнэгүй шалгана</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Нягтлан шаардлагагүй</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкны шаардлагад нийцсэн бүтэцтэй</span></li></ul>
+</div></section>
+<section class="how3"><h2>Хэрхэн ажилладаг вэ</h2><div class="s3">
+<div><i>1</i><h3>Асуултад хариулна</h3><p>Бизнесээ товч танилцуулна. Аль банкинд тохирохыг тань шууд, үнэгүй харуулна.</p></div>
+<div><i>2</i><h3>Тайлангаа илгээнэ</h3><p>Татвар, нийгмийн даатгал, дансны тайлангаа татаж авсан файлаар нь. Бид уншаад тоог нь гаргана.</p></div>
+<div><i>3</i><h3>Материалаа татаж авна</h3><p>Бизнес төлөвлөгөө, албан бичиг, хурлын шийдвэр бэлэн. Хэвлээд банкинд өгөхөд л болно.</p></div>
+</div></section>
+<section class="plans"><h2>Багцууд</h2><div class="steps">
+<div class="stp"><span class="tg">Үнэгүй</span><h3>Зээлээ шалгах</h3><p class="lbl">Та хариулна</p><p>Бизнесийнхээ тухай энгийн асуултууд</p><p class="lbl">Та авна</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Танд тохирох зээлүүд</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Сар бүр хэд төлөх</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зарим зээл яагаад тохирохгүй байгаа</span></li></ul><button type="button" class="btn" id="start2">Үнэгүй эхлэх</button></div>
+<div class="stp"><span class="tg">29,900₮</span><h3>Банкны нүдээр шалгуулах</h3><p class="lbl">Та илгээнэ</p><p>Татвар, нийгмийн даатгалын тайлан, дансны хуулгаа <b>файлаар нь</b>. PDF, Excel, утсаараа дарсан зураг ч болно.</p><p class="lbl">Та авна</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банк таны бизнесийг яаж харах</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зээлээ хэрхэн төлж дуусгах хуваарь</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Эрсдэл, түүнийг засах зөвлөгөө</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкинд үзүүлэх PDF тайлан</span></li></ul></div>
+<div class="stp paid"><span class="tg">99,000₮</span><h3>Зээлийн материал</h3><p class="up">2-р багц авсан бол <b>69,100₮</b> нэмж төлнө</p><p class="lbl">Бид бэлдэнэ</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкинд өгөх бизнес төлөвлөгөө</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зээл хүсэх албан бичиг</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Бүрдүүлэх бичиг баримтын жагсаалт</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Нягтлангүй бол тайлангуудыг тань бид цэгцэлнэ</span></li></ul><button type="button" class="btn ghost" id="ex3">Жишээ материал харах</button></div>
+</div></section>
+</div>
+<div id="wiz">
+<div class="prog"><span id="pn"></span><div class="track"><i id="pb"></i></div></div>
+<form class="card" id="card" autocomplete="off"></form>
+</div>
+<section id="res" hidden></section>
+</div></header>
+<div id="rep"></div>
+<section class="band notes"><div class="wrap cols">
+<div><h2>Сарын үлдэх мөнгө гэж юу вэ</h2><p>Сард орж ирэх бүх борлуулалтаас бараа материал, цалин, бусад тогтмол зардал, одоо төлж буй зээлээ хасахад үлдэх мөнгө. Улирлын бизнест сар бүрээр бодож, төлбөр хүрэлцэхгүй саруудыг тусад нь харуулна.</p></div>
+<div><h2>Зээл төлөх чадвар (DSCR)</h2><p>Үлдэх мөнгийг шинэ зээлийн сарын төлбөрт хуваана. Банкууд ихэвчлэн 1.25-аас дээш байхыг шаарддаг, өөрөөр хэлбэл төлбөрөөс 25%-иар илүү мөнгө үлдэх ёстой.</p></div>
+<div><h2>Анхаарах</h2><p>Тэнцүү төлөлтөөр тооцсон ойролцоо дүн. Хаан, Хас банкны ихэнх бүтээгдэхүүн болон Төрийн банкны зарим зээлийн нөхцөл хараахан ороогүй. Өргөдөл гаргахын өмнө банкнаас баталгаажуулна уу.</p></div>
+</div></section>
+<script>
+{
+const L=[
+{b:"ХХБ",n:"Бизнесийн зээл",u:"https://www.tdbm.mn/mn/small-medium-sized-enterprise/businessiin-zeel",lo:18.5,hi:24.5,max:null,min:0,term:{work:36,inv:60,eq:60},g:0,age:12,col:"re",purp:["work","inv","eq"],note:"Барьцааны баримт шаардана"},
+{b:"ХХБ",n:"Тоног төхөөрөмжийн зээл",u:"https://www.tdbm.mn/mn/small-medium-sized-enterprise/tonog-tukhuurumjiin-zeel",eqRate:true,max:null,min:50,term:{eq:60},g:0,age:12,col:"mv",purp:["eq"],note:"Үнийн 70% хүртэл; авах тоног төхөөрөмж барьцаа болно"},
+{b:"ХХБ",n:"Бичил бизнес эрхлэгчийн зээл",u:"https://www.tdbm.mn/mn/small-medium-sized-enterprise/bichil-business-zeel-erkhlegchiin-zeel",lo:20.4,hi:22.8,max:50,min:0,term:{work:24},g:0,age:12,col:"mv",purp:["work"],note:"Бараа, дансны орлого, хөдлөх хөрөнгө барьцаална"},
+{b:"ХХБ",n:"ПОС-ын орлого барьцаалсан зээл",u:"https://www.tdbm.mn/mn/small-medium-sized-enterprise/posiin-orlogo-baritsaalsan-zeel",lo:19.3,hi:22.3,max:100,min:0,term:{work:36},g:0,age:12,col:"mv",posReq:true,purp:["work"],note:"50 сая хүртэл 24 сар; түүнээс дээш үл хөдлөх барьцаатай 36 сар",reMin:50,shortTerm:24},
+{b:"Голомт",n:"Бичил бизнесийн зээл",u:"https://www.golomtbank.com/retail/loans/55421/",lo:20.4,hi:21.6,max:80,min:0,term:{work:24},g:0,age:6,col:"mv",posReq:true,purp:["work"],note:"Голомтын ПОС суурилуулсан байх"},
+{b:"Голомт",n:"Тогтвортой, ногоон бизнесийн зээл",u:"https://www.golomtbank.com/retail/loans/56119/",lo:15.6,hi:19.2,max:10000,min:0,term:{work:30,inv:84,eq:84},grace:{work:12,inv:24,eq:24},age:24,col:"re",green:true,purp:["work","inv","eq"],note:"Ногоон ангиллын зориулалттай төсөл"},
+{b:"Голомт",n:"Залуу бизнес эрхлэгчийн зээл",u:"https://www.golomtbank.com/retail/loans/56716/",lo:20.4,hi:24.0,max:1000,min:0,term:{work:24,inv:60,eq:60},g:0,age:12,col:"re",youth:true,purp:["work","inv","eq"],note:"Төлсөн хүүгийн 10%-ийг буцаан олгоно"},
+{b:"Голомт",n:"Бизнес эрхлэгч эмэгтэйчүүдийг дэмжих зээл",u:"https://www.golomtbank.com/retail/loans/19705/",lo:16.8,hi:20.4,max:1000,min:0,term:{work:36,inv:60,eq:60},g:12,age:12,col:"re",women:true,purp:["work","inv","eq"],note:"100 сая хүртэл нэмэлт батлан даалттай"},
+{b:"Богд",n:"Эргэлтийн хөрөнгийн зээл",u:"https://www.bogdbank.com/product/detail/66",lo:19.2,hi:24.0,max:null,min:0,term:{work:48},g:0,age:24,col:"re",purp:["work"],note:"Сүүлийн 3 жилд муу зээлгүй байх"},
+{b:"Богд",n:"Хөрөнгө оруулалтын зээл",u:"https://www.bogdbank.com/product/detail/79",lo:22.2,hi:25.2,max:null,min:0,term:{inv:84,eq:84},g:0,age:24,col:"re",purp:["inv","eq"],note:"Тооцоо судалгаа шаардаж болно"},
+{b:"Богд",n:"Бичил, жижиг бизнес эрхлэгчдийг дэмжих зээл",u:"https://www.bogdbank.com/product/detail/77",lo:22.8,hi:24.0,max:50,min:0,term:{work:36,inv:36,eq:36},g:6,age:6,col:"re",purp:["work","inv","eq"],note:"Үндсэн төлбөрөөс 6 сар чөлөөлнө"},
+{b:"Богд",n:"Бизнес эрхлэгч эмэгтэйчүүдийг дэмжих зээл",u:"https://www.bogdbank.com/product/detail/75",lo:18.0,hi:22.8,max:500,min:0,term:{work:60,inv:60,eq:60},g:6,age:12,col:"re",women:true,purp:["work","inv","eq"],note:"Шимтгэл 0.5%, дээд тал нь 1.5 сая ₮"},
+{b:"ЗБДС",n:"Хүнс, ХАА-н үйлдвэрлэлийг дэмжих батлан даалттай зээл",u:"https://cgf.mn/batlandaalt/haadenjih/",lo:5,hi:6,max:null,min:0,term:{work:60,inv:60,eq:60},g:0,age:0,col:"mv",food:true,purp:["work","inv","eq"],note:"Банкаар дамжина; батлан даалтын шимтгэл жилд 1–3%; дээд хэмжээг ХХААХҮЯ тогтооно"},
+{b:"Төрийн банк",n:"Гарааны бизнесийн эргэлтийн хөрөнгийн зээл",u:"https://www.statebank.mn/personal/product/10026",lo:20.4,hi:20.4,max:300,min:0,term:{work:40,start:40},g:6,age:3,ageMax:36,col:"mv",incReq:true,purp:["work","start"],note:"3 сар–3 жил ажилласан бизнест; инкубацийн тодорхойлолт, сүүлийн 1 жилийн санхүүгийн тайлан, барьцаа эсвэл батлан даалт шаардана; шимтгэл 0.5%"},
+{b:"Төрийн банк",n:"Гарааны бизнесийн хөрөнгө оруулалтын зээл",u:"https://www.statebank.mn/personal/product/10028",lo:20.4,hi:20.4,max:500,min:0,term:{inv:96,eq:96,start:96},g:12,age:3,ageMax:36,col:"mv",incReq:true,ownMin:15,purp:["inv","eq","start"],note:"Хөрөнгө оруулалтын 15%-ийг өөрөө санхүүжүүлсэн байх; инкубацийн тодорхойлолт, санхүүгийн тайлан, барьцаа шаардана; шимтгэл 0.5%"},
+{b:"Төрийн банк",n:"Өрхийн бизнесийн зээл",u:"https://www.statebank.mn/personal/product/10024",lo:20.4,hi:20.4,max:100,min:0,term:{work:40,inv:40,eq:40},g:6,age:3,col:"mv",incReq:true,purp:["work","inv","eq"],note:"Инкубацийн тодорхойлолт, барьцаа эсвэл батлан даалт шаардана; шимтгэл 0.5%"},
+{b:"Хаан банк",n:"Франчайзын эргэлтийн хөрөнгийн зээл",u:"https://www.khanbank.com/business/product/detail/business-franchise-loan/",lo:19.2,hi:20.4,max:null,min:0,term:{work:24,start:24},g:0,age:6,col:"re",franchise:true,purp:["work","start"],note:"Зээлийн дүнгийн 40%-д үл хөдлөх хөрөнгө барьцаална; ижил төрлийн бизнесийг 6+ сар эрхэлсэн байх; ХААН-ы ПОС ашиглана"},
+{b:"Хаан банк",n:"Франчайзын хөрөнгө оруулалтын зээл",u:"https://www.khanbank.com/business/product/detail/business-franchise-loan/",lo:21.0,hi:22.8,max:null,min:0,term:{inv:84,eq:84,start:84},g:0,age:6,col:"re",franchise:true,purp:["inv","eq","start"],note:"Зээлийн дүнгийн 40%-д үл хөдлөх хөрөнгө барьцаална; ижил төрлийн бизнесийг 6+ сар эрхэлсэн байх"},
+{b:"М банк",n:"Хөрөнгө оруулалтын зээл",u:"https://m-bank.mn/corporate/investment-loan",lo:18.0,hi:26.4,max:null,min:0,term:{inv:96,eq:96,ref:96},g:0,age:0,col:"mv",purp:["inv","eq","ref"],note:"Бусад банк, ББСБ-ын зээлийг дахин санхүүжүүлж болно; шимтгэл 1% хүртэл; барьцаа, ажилласан хугацааны шаардлагыг банкнаас тодруулах"},
+{b:"М банк",n:"Эргэлтийн хөрөнгийн зээл",u:"https://m-bank.mn/corporate/loan",lo:19.2,hi:26.4,max:null,min:0,term:{work:36,ref:36},g:0,age:0,col:"mv",purp:["work","ref"],note:"Бусад банк, ББСБ-ын зээлийг дахин санхүүжүүлж болно; шимтгэл 1% хүртэл; барьцаа, ажилласан хугацааны шаардлагыг банкнаас тодруулах"}
+];
+// Questions: one at a time. type: one | multi | num | grid
+const U=[
+{b:"Төрийн банк",n:"Тээврийн бизнесийн зээл",u:"https://www.statebank.mn/personal/product/10019",p:["veh"]},
+{b:"Төрийн банк",n:"Үл хөдлөх хөрөнгө худалдан авах зээл",u:"https://www.statebank.mn/personal/product/10022",p:["bld"]},
+{b:"Төрийн банк",n:"Хөрөнгө оруулалтын зээл",u:"https://www.statebank.mn/personal/product/10133",p:["eq","veh","bld","reno","grow"]},
+{b:"Төрийн банк",n:"Эргэлтийн хөрөнгийн зээл",u:"https://www.statebank.mn/personal/product/10016",p:["work","grow"]},
+{b:"Богд банк",n:"Үл хөдлөх эд хөрөнгийн зээл",u:"https://www.bogdbank.com/product/detail/45",p:["bld"]},
+{b:"Богд банк",n:"Техник, тоног төхөөрөмжийн зээл",u:"https://www.bogdbank.com/product/detail/48",p:["eq","veh"]}
+];
+const MON=["1-р сар","2-р сар","3-р сар","4-р сар","5-р сар","6-р сар","7-р сар","8-р сар","9-р сар","10-р сар","11-р сар","12-р сар"];
+const SEAS=[["Өвөл","12, 1, 2-р сар",[11,0,1]],["Хавар","3, 4, 5-р сар",[2,3,4]],["Зун","6, 7, 8-р сар",[5,6,7]],["Намар","9, 10, 11-р сар",[8,9,10]]];
+const COLS=[["s","Борлуулалт"],["m","Бараа, түүхий эд"],["w","Цалин"]];
+// employee SI 11.5% and PIT 10% are withheld from gross; employer SI ~12.5% added: cost = net/(0.885*0.9)*1.125
+// wage entered = take-home pay; registered: gross = net/(1-11.5% SI)/(1-10% PIT), employer cost = gross*(1+employer share ~11.3%)
+const EMP=11.5;const wfOf=S=>{const e=Math.max(0,(+S.ndrate||22.8)-EMP)/100;const g=(1+e)/(0.885*0.9),f=S.wagef||{},W=+S.wage||0;if(+f.si>0&&W>0)return (W+ +f.si)/W;{const n=+f.n2||+f.n||0;if(n>0)return 1+(Math.min(+f.nreg||0,n)/n)*(g-1);if(+f.nreg>0)return g;if(f.mode)return 1}return S.reg==="reg"?g:S.reg==="half"?(1+g)/2:1};
+const Q=[
+{k:"co",s:"Компани",t:"co",q:"Компанийнхаа мэдээллийг оруулна уу",h:"Байгуулагдсан хугацаанаас тань аль зээлд хамрагдахыг тооцно. Мэдээлэл зөвхөн таны төхөөрөмж дээр хадгалагдана."},
+{k:"purp",s:"Зориулалт",t:"multi",req:true,q:"Зээлийг юунд зарцуулах вэ?",h:"Хэд хэдэн зүйлд зарцуулах бол бүгдийг сонгоно. Бүгдийг нь нэг зээлээр санхүүжүүлж чадах бүтээгдэхүүнийг хайна.",o:[["work","Бараа, түүхий эд авах","Эргэлтийн хөрөнгө: бараа таталт, түүхий эд, цалин"],["eq","Тоног төхөөрөмж худалдан авах","Зуух, машин механизм, үйлдвэрийн тоног"],["veh","Машин, тээврийн хэрэгсэл авах","Хүргэлтийн машин, ачааны тэрэг"],["bld","Ажлын байр, үл хөдлөх хөрөнгө худалдан авах","Оффис, дэлгүүр, цехийн байр, газар"],["reno","Барилга барих, байраа засварлах",""],["grow","Бизнесээ өргөжүүлэх, шинэ салбар нээх","Шинэ цэг, шинэ бүтээгдэхүүн"],["start","Шинэ бизнес эхлүүлэх","Одоогоор үйл ажиллагаа явуулаагүй"],["ref","Өөр зээлээ шилжүүлэх, хүүгээ бууруулах","Дахин санхүүжилт"]]},
+{k:"own",s:"Өөрийн хөрөнгө",t:"num",u:"%",q:"Тоног төхөөрөмжийн үнийн хэдэн хувийг өөрийн мөнгөөр төлөх вэ?",h:"Жишээ нь 100 саяын тоног төхөөрөмжид 30 саяыг өөрөө төлбөл 30 гэж бичнэ. Банк дор хаяж 30% шаарддаг.",c:[30,40,51],max:100,only:s=>(s.purp||[]).includes("eq")},
+{k:"amt",s:"Зээл",t:"num",u:"сая ₮",q:"Хэдэн төгрөгийн зээл хэрэгтэй вэ?",h:"Сая төгрөгөөр бичнэ. 120 сая бол 120.",c:[20,50,120,300],max:20000},
+{k:"term",s:"Хугацаа",t:"num",u:"сар",q:"Хэдэн сарын дотор төлж дуусгамаар байна вэ?",h:"Хугацаа урт байх тусам сарын төлбөр бага, нийт хүү их болно.",c:[12,24,36,60],max:120},
+{k:"col",s:"Барьцаа",t:"one",q:"Зээлийн барьцаанд юу тавьж чадах вэ?",h:"Үл хөдлөх хөрөнгө гэдэг нь орон сууц, байр, газар.",o:[["re","Орон сууц, байр, газар","Өөрийн эсвэл гэр бүлийнхээ нэр дээр"],["mv","Зөвхөн машин, бараа, дансны орлого","Үл хөдлөх хөрөнгө байхгүй"]]},
+{k:"colv",s:"Барьцааны үнэ",t:"num",u:"сая ₮",q:"Барьцаанд тавих хөрөнгийн ойролцоо зах зээлийн үнэ хэд вэ?",h:"Ижил төстэй байр, машин одоо хэдээр зарагдаж байгаагаар бодно. Банк барьцааны үнээс бага дүнгээр зээл олгодог.",c:[50,100,200,400],max:1000000},
+{k:"hist",s:"Зээлийн түүх",t:"one",q:"Сүүлийн 3 жилд зээлээ хугацаанд нь төлж байсан уу?",h:"Банк бүр Зээлийн мэдээллийн сангаас таны болон компанийн зээлийн түүхийг шалгадаг.",o:[["clean","Тийм, үргэлж хугацаандаа төлсөн","Эсвэл зээл авч байгаагүй"],["late","Хэдэн удаа хоцорч байсан, одоо хэвийн",""],["bad","Одоо хугацаа хэтэрсэн эсвэл чанаргүй зээлтэй",""]]},
+{k:"tags",s:"Нөхцөл",t:"multi",q:"Эдгээрээс аль нь танд хамаатай вэ?",h:"Хамаатай бүгдийг сонгоно. Аль нь ч хамааралгүй бол шууд «Үргэлжлүүлэх» дарна.",o:[["pos","Худалдан авагчид 6 сараас дээш картаар (ПОС-оор) төлж байгаа",""],["wom","Бизнесийн 51%-аас дээшийг эмэгтэй эзэмшдэг",""],["yth","Бизнесийн эзэн 35 ба түүнээс доош настай",""],["food","Хүнс эсвэл хөдөө аж ахуйн үйлдвэрлэл эрхэлдэг",""],["fr","Франчайзын эрхтэй, эсвэл франчайзын салбар нээх гэж байгаа",""],["inc","Бизнес инкубацийн үйлчилгээнд хамрагдаж тодорхойлолт авсан",""],["grn","Төсөл маань байгальд ээлтэй (ногоон)",""]]},
+{k:"reg",s:"Ажилчид",t:"one",q:"Ажилчдаа хэрхэн бүртгэж, цалинг нь яаж өгдөг вэ?",h:"Нийгмийн даатгалд бүртгэлтэй бол банк цалингийн зардлыг нийгмийн даатгалын сарын тайлан (НД-7)-аас хардаг.",o:[["reg","Бүгд нийгмийн даатгалд бүртгэлтэй","Сар бүр НД-7 тайлан гаргадаг"],["half","Зарим нь бүртгэлтэй, зарим нь үгүй",""],["none","Бүртгэлгүй, цалинг бэлнээр өгдөг",""],["self","Ажилчингүй, ганцаараа эсвэл гэр бүлээрээ ажилладаг",""]],only:()=>false},
+{k:"eb",s:"И-баримт",t:"one",q:"И-баримтын системд бүртгэгдсэн борлуулалтаа оруулах уу?",h:"Банк, татварын алба зөвхөн И-баримтад бүртгэгдсэн орлого, зардлыг баталгаатайд тооцдог. Энэ тоог оруулбал банк таны бизнесийг яг яаж харахыг тооцож өгнө.",o:[["yes","Тийм, жилийн нийт дүнгээ оруулъя","ebarimt.mn-ийн нүүр хуудаснаас харна"],["none","И-баримт огт гаргадаггүй",""],["skip","Мэдэхгүй, эсвэл одоохондоо алгасъя","Банкны харах тоог тооцохгүй"]]},
+{k:"ebg",s:"И-баримтын тоо",t:"grid",unit:"₮",cols:[["s","Борлуулалт"],["p","Худалдан авалт"]],q:"Жил бүрийн И-баримтын нийт борлуулалт, худалдан авалтыг бичнэ үү",h:"Жил бүрийн нийт дүнг төгрөгөөр (1,375,000₮ гэх мэт хуулж болно). Нэг жилд бараа их татаж, дараа жил нь зардаг бизнес олон тул банк ч олон жилээр нь хардаг. Баримтгүй жилд 0. Хувийн зардлаа компанийн нэр дээр авдаг байсан ч И-баримтад байгаа дүнг өөрчлөлгүй оруулна: банк яг энэ тоог хардаг.",guide:true,only:s=>s.eb==="yes"},
+{k:"bank",s:"Дансны орлого",t:"num",u:"сая ₮",q:"Компанийн дансанд тань сард ойролцоогоор хэдэн төгрөг орж ирдэг вэ?",h:"Худалдан авагчдаас дансаар, картаар орж ирдэг мөнгө. Интернэт банкныхаа хуулгаас харж болно. Банк үүнийг заавал хардаг.",c:[5,20,50,100],max:100000,dk:true},
+{k:"hascon",s:"Гэрээ, тендер",t:"one",q:"Байнгын гэрээ эсвэл ялсан тендер байгаа юу?",h:"Гэрээ, тендерээр баталгаатай орж ирэх орлого банкинд хамгийн их итгэл төрүүлдэг.",o:[["yes","Тийм, байгаа",""],["no","Үгүй",""]]},
+{k:"con",s:"Гэрээний жагсаалт",t:"list",q:"Гэрээ, тендерийнхээ мэдээллийг оруулна уу",h:"Гэрээ бүрийг тусад нь бичнэ: харилцагчийн нэр, нийт дүн, хугацаа.",only:s=>s.hascon==="yes"},
+{k:"seas",s:"Улирал",t:"one",q:"Таны борлуулалт, ажилчдын тоо улирлаас хамаарч өөрчлөгддөг үү?",h:"Жишээ нь зун олон ажилчин авч, өвөл цөөрүүлдэг; Цагаан сар, хичээлийн шинэ жилээр борлуулалт өсдөг.",o:[["m","Тийм, сүүлийн 12 сарын тоогоор бөглөнө","Хамгийн зөв арга: дансны хуулга, тайлангаасаа сар бүрийн тоог хуулна"],["q","Тийм, улирлаар нь ойролцоогоор хэлье","Сар бүрийн тоо гарт байхгүй бол өвөл, хавар, зун, намраар"],["no","Үгүй, сар бүр ойролцоо","Нэг сарын дунджаар хариулна"]]},
+{k:"sales",s:"Сарын борлуулалт",t:"num",u:"сая ₮",q:"Сард дунджаар хэдэн төгрөгийн борлуулалт хийдэг вэ?",h:"Зардал хасахгүй, худалдан авагчаас орж ирж буй бүх мөнгө. Шинэ зээлээр өргөжсөний дараах дүнгээ бичнэ.",c:[10,30,50,80],max:100000,only:s=>s.seas==="no"},
+{k:"mat",s:"Бараа, түүхий эд",t:"num",u:"сая ₮",q:"Сард бараа, түүхий эдэд хэдэн төгрөг зарцуулдаг вэ?",h:"Зарах барааны татан авалт, түүхий эд, савлагаа.",c:[5,15,25,40],max:100000,only:s=>s.seas==="no"},
+{k:"ndrate",s:"Шимтгэлийн хувь",t:"num",u:"%",q:"НД-7 тайлангийн шимтгэл ногдуулах хувь хэд вэ?",h:"Нийгмийн даатгалын сарын тайлангийн 9-р мөр «Шимтгэл ногдуулах хувь», «Бүгд» багана. Ажилтан, ажил олгогчийн шимтгэлийн нийлбэр.",c:[22.8,23.5,24.5],max:40,only:()=>false},
+{k:"wagef",s:"Ажилчид, цалин",t:"wage",q:"Ажилчдын цалингийн зардлаа бичнэ үү",h:"Өөрт тань хамгийн амар аргыг сонгоно. Цалинг ажилтны гарт очдог дүнгээр бичнэ.",only:s=>s.seas==="no"},
+{k:"grid",s:"Улирлын тоо",t:"grid",q:"Улирал бүрийн сарын дунджаар бичнэ үү",h:"Нэг сард ойролцоогоор хэд орж, хэд гардгийг сая төгрөгөөр. Цалинг ажилчдын гарт очдог дүнгээр бичнэ, татварыг бид нэмнэ.",only:s=>s.seas==="q"},
+{k:"gridm",s:"Сарын тоо",t:"grid",q:"Сүүлийн 12 сарын тоогоо бичнэ үү",h:"Дансны хуулга, санхүүгийн тайлангаасаа сар бүрийн борлуулалт, бараа, цалингийн зардлыг сая төгрөгөөр хуулна. Банк ч гэсэн яг эдгээр тоог хардаг. Цалинг ажилчдын гарт очдог дүнгээр бичнэ, татварыг бид нэмнэ.",only:s=>s.seas==="m"},
+{k:"othf",s:"Бусад зардал",t:"form",q:"Цалин, бараанаас гадна сард ямар зардал гардаг вэ?",h:"Сард дунджаар хэд гардгийг бичнэ. Гардаггүй зардлыг хоосон орхино. Жилд нэг төлдөг зардлыг 12-т хуваана.",f:[["rent","Түрээс (байр, агуулах, лангуу)","сая ₮"],["util","Цахилгаан, ус, дулаан, хог","сая ₮"],["fuel","Шатахуун, тээвэр, хүргэлт","сая ₮"],["tel","Интернэт, утас, программ","сая ₮"],["tax","Татвар (НӨАТ, ААН-ийн орлогын татвар гэх мэт)","сая ₮"],["mkt","Зар сурталчилгаа","сая ₮"],["fix","Засвар, үйлчилгээ","сая ₮"],["misc","Бусад (банкны шимтгэл, нягтлан, даатгал...)","сая ₮"]]},
+{k:"hasarr",s:"Татвар, НДШ-ийн өр",t:"one",q:"Татвар эсвэл нийгмийн даатгалд төлөөгүй өр байгаа юу?",h:"Банк зээл олгохын өмнө үүнийг заавал шалгадаг.",o:[["no","Үгүй, бүгдийг төлсөн",""],["yes","Тийм, өртэй",""],["dk","Мэдэхгүй",""]]},
+{k:"arr",s:"Өрийн дүн",t:"num",u:"сая ₮",q:"Ойролцоогоор хэдэн төгрөгийн өр байгаа вэ?",h:"Татвар, нийгмийн даатгалын өрийг нийлүүлнэ. Мэдэхгүй бол харьяа нийгмийн даатгалын хэлтэс, татварын албанаас лавлана.",c:[1,3,5,10],max:100000,only:s=>s.hasarr==="yes"},
+{k:"debt",s:"Одоогийн зээл",t:"num",u:"сая ₮",q:"Одоо төлж буй өөр зээлийн сарын төлбөр хэд вэ?",h:"Зээлгүй бол 0 гэж бичнэ.",c:[0,1,3,5],max:100000},
+{k:"grow",s:"Өсөлтийн төлөвлөгөө",t:"one",q:"Зээлийн мөнгөөр борлуулалтаа нэмэгдүүлэх төлөвлөгөө байгаа юу?",h:"Жишээ нь шинэ тоног төхөөрөмжөөр үйлдвэрлэлээ нэмэх, шинэ салбар нээх, шинэ бүтээгдэхүүн гаргах. Банк үүнийг бизнес төлөвлөгөөнөөс тань хардаг.",o:[["yes","Тийм, борлуулалт өснө",""],["no","Үгүй, одоогийн түвшинд үлдэнэ","Жишээ нь хуучин зээлээ шилжүүлэх, эргэлтийн хөрөнгө нөхөх"]]},
+{k:"gpct",s:"Борлуулалтын өсөлт",t:"num",u:"%",q:"Борлуулалт тань хэдэн хувиар өснө гэж тооцож байна вэ?",h:"Бодитой, баталж чадах тоо бичнэ: гэрээ, захиалга, шинэ тоног төхөөрөмжийн хүчин чадал зэргээр. Бараа, түүхий эдийн зардал ч мөн адил хувиар өснө гэж тооцно.",c:[10,20,30,50],max:500,only:s=>s.grow==="yes"},
+{k:"gdelay",s:"Өсөлт эхлэх",t:"num",u:"сар",q:"Зээл авснаас хойш хэдэн сарын дараа борлуулалт өсч эхлэх вэ?",h:"Тоног төхөөрөмж ирж суурилагдах, байр засагдах, шинэ салбар нээгдэх хугацаа.",c:[1,3,6,12],max:60,only:s=>s.grow==="yes"},
+{k:"newc",s:"Нэмэлт зардал",t:"form",q:"Өргөжүүлэлтээс болж сард ямар зардал нэмэгдэх вэ?",h:"Нэмэгдэхгүй зүйлээ хоосон үлдээнэ. Шинэ ажилчдын цалинг өсөлт эхэлснээс хойш, бусад зардлыг зээл авсан сараас эхлэн тооцно.",f:[["staff","Нэмж авах ажилчдын тоо","хүн"],["swage","Нэг ажилтны гарт очих сарын цалин","сая ₮"],["mkt","Маркетинг, сурталчилгаа","сая ₮"],["trans","Тээвэр, хүргэлт, шатахуун","сая ₮"],["rent","Нэмэлт түрээс, цахилгаан, ус","сая ₮"],["oth2","Бусад","сая ₮"]],only:s=>s.grow==="yes"},
+{k:"resv",s:"Нөөц сан",t:"num",u:"%",q:"Урьдчилан харах боломжгүй зардалд зардлынхаа хэдэн хувийг нөөцлөх вэ?",h:"Үнийн өсөлт, эвдрэл, борлуулалтын уналт зэрэгт зориулсан нөөц. Ихэвчлэн 5–10% тавьдаг. Эргэн төлөлтийн хуваарьт энэ дүнг хасаж тооцно.",c:[0,5,10,15],max:50}
+];
+const CAT={work:["work"],eq:["eq"],veh:["inv"],bld:["inv"],reno:["inv"],grow:["inv","work"],start:["start"],ref:["ref"]};
+const cats=a=>[...new Set((a||[]).flatMap(x=>CAT[x]||[]))];
+const blank=n=>Array.from({length:n},()=>({s:"",m:"",w:""}));
+const blank2=n=>Array.from({length:n},()=>({s:"",p:""}));
+const num=v=>+String(v).replace(/[,\s₮]/g,"");
+const colsOf=q=>q.cols||COLS;
+const DEF={othf:{},wagef:{},hasarr:"",hascon:"",con:[],lvl:1,d2:false,paid:false,co:{name:"",reg:"",since:""},age:"",purp:[],own:30,amt:"",term:"",age:"",col:"",tags:[],reg:"",grow:"",gpct:"",gdelay:"",newc:{},resv:"",colv:"",hist:"",bank:"",ndrate:"",arr:"",eb:"",ebg:blank2(3),seas:"",sales:"",mat:"",wage:"",grid:blank(4),gridm:blank(12),oth:"",debt:""};
+const EX={hasarr:"no",hascon:"yes",con:[{n:"Номин супермаркет сүлжээ",t:"Гэрээ",a:180,s:"2026-01",e:"2027-12"},{n:"Нийслэлийн сургуулийн хоол",t:"Тендер",a:60,s:"2026-09",e:"2027-06"}],lvl:1,d2:true,co:{name:"Жишээ ХХК",reg:"1234567",since:"2023-06"},purp:["eq","veh","reno","work"],own:30,amt:120,term:36,age:24,col:"re",tags:["pos","food"],reg:"reg",grow:"yes",gpct:20,gdelay:6,newc:{staff:2,swage:1.2,mkt:0.8,trans:0.5},resv:10,colv:250,hist:"clean",bank:48,ndrate:22.8,arr:0,eb:"yes",ebg:[[470,250],[540,300],[575,310]].map(([a,b])=>({s:String(a*1e6),p:String(b*1e6)})),seas:"no",sales:52.65,mat:23.69,wage:8,wagef:{mode:"avg",n:8,avg:1,nreg:8,n2:8},grid:blank(4),gridm:blank(12),oth:9.5,othf:{rent:4,util:1.2,fuel:1.5,tel:0.3,tax:1.5,mkt:0.5,misc:0.5},debt:0};
+let S=JSON.parse(JSON.stringify(DEF)),step=0,done=false;
+try{const v=JSON.parse(localStorage.getItem("zeel-w2")||"null");if(v&&v.S){S=Object.assign(JSON.parse(JSON.stringify(DEF)),v.S);step=v.step|0;done=!!v.done}}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=v=>(+v).toLocaleString("en-US",{maximumFractionDigits:2});
+const save=()=>{try{localStorage.setItem("zeel-w2",JSON.stringify({S,step,done}))}catch(e){}};
+const ST2=new Set(["hasarr","hascon","con","colv","reg","eb","ebg","bank","ndrate","arr","grow","gpct","gdelay","newc","resv"]);
+const vis=()=>Q.filter(q=>(ST2.has(q.k)?S.lvl===2:S.lvl!==2)&&(!q.only||q.only(S)));
+const EBG=`<details class="guide"><summary>Тоогоо хаанаас олох вэ?</summary><ul><li>Жилийн санхүүгийн тайлангийн борлуулалтын орлого, борлуулсан барааны өртөг</li><li>Эсвэл <a href="https://ebarimt.mn" target="_blank" rel="noopener">ebarimt.mn</a>-ийн хянах самбар дээрх борлуулалт, худалдан авалтын нийт дүн</li></ul><p class="meta">Таны оруулсан тоо зөвхөн таны төхөөрөмж дээр хадгалагдана.</p></details>`;
+function ebYears(){const n=new Date(),Y=n.getFullYear(),m=/^(\d{4})-(\d{2})$/.exec(S.co&&S.co.since||""),fy=m?+m[1]:Y-3,fm=m?+m[2]:1,out=[];
+ for(let y=Math.max(fy,Y-3);y<Y;y++)out.push({y,mo:y===fy?13-fm:12,part:y===fy&&fm>1});
+ if(!out.length)out.push({y:Y,mo:Math.max(1,n.getMonth()+1-(fy===Y?fm-1:0)),part:true,now:true});
+ return out}
+const ncOf=S=>{const n=S.newc||{},v=k=>+n[k]||0;return{staff:v("staff")*v("swage")*wfOf(S),other:v("mkt")+v("trans")+v("rent")+v("oth2")}};
+const conRow=(c,i)=>`<div class="conr" data-r="${i}"><input data-c="n" placeholder="Харилцагч, байгууллагын нэр" value="${esc(c.n||"")}"><select data-c="t">${["Гэрээ","Тендер"].map(x=>`<option${c.t===x?" selected":""}>${x}</option>`).join("")}</select><label>Нийт дүн, сая ₮<input data-c="a" type="number" inputmode="decimal" min="0" step="any" value="${esc(c.a??"")}"></label><label>Эхлэх<input data-c="s" type="month" value="${esc(c.s||"")}"></label><label>Дуусах<input data-c="e" type="month" value="${esc(c.e||"")}"></label><button type="button" class="chip" data-rm="${i}">Хасах</button></div>`;
+const conMonths=c=>{const a=/^(\d{4})-(\d{2})$/.exec(c.s||""),b=/^(\d{4})-(\d{2})$/.exec(c.e||"");return a&&b?Math.max(1,(b[1]-a[1])*12+(b[2]-a[2])+1):0};
+const WM=[["each","Ажилтан бүрээр","Цөөн ажилчинтай бол"],["avg","Тоо × дундаж цалин",""],["total","Нийт дүнгээр","Ээлжийн, олон ажилчинтай бол"]];
+const wageSum=f=>{const m=f.mode||"avg",own=+f.own||0;if(m==="each"){const l=(f.list||[]).map(x=>+x||0).filter(x=>x>0);return{W:l.reduce((a,x)=>a+x,0)+own,n:l.length}}if(m==="total")return{W:(+f.tot||0)+own,n:+f.n||0};return{W:(+f.n||0)*(+f.avg||0)+own,n:+f.n||0}};
+function wageUI(){const f=S.wagef,m=f.mode||"avg",inp=(k,l,u,v)=>`<label>${l}<span class="num"><input data-f="${k}" type="number" inputmode="decimal" min="0" step="any" value="${esc(v??"")}"><span>${u}</span></span></label>`;
+ let h=`<div class="opts wm">${WM.map(([v,t,d])=>`<button type="button" class="opt" data-wm="${v}" aria-pressed="${m===v}"><i class="dot"></i><b>${t}</b>${d?`<span>${d}</span>`:""}</button>`).join("")}</div><div class="cof">`;
+ if(m==="each"){const l=(f.list&&f.list.length?f.list:["",""]);h+=l.map((x,i)=>`<label>${i+1}-р ажилтны цалин<span class="num"><input data-l="${i}" type="number" inputmode="decimal" min="0" step="any" value="${esc(x)}"><span>сая ₮</span></span></label>`).join("")+`<button type="button" class="chip" id="wadd">+ Ажилтан нэмэх</button>`}
+ else if(m==="total")h+=inp("tot","Бүх ажилчдын сарын цалингийн нийт дүн","сая ₮",f.tot)+inp("n","Ажилчдын ойролцоо тоо (мэдэхгүй бол хоосон)","хүн",f.n);
+ else h+=inp("n","Ажилчдын тоо (өөрийгөө оролцуулахгүй)","хүн",f.n)+inp("avg","Нэг ажилтанд сард дунджаар өгдөг цалин","сая ₮",f.avg);
+ h+=inp("own","Өөртөө сард авдаг цалин (авдаггүй бол хоосон)","сая ₮",f.own)+inp("nreg","Үүнээс нийгмийн даатгалд бүртгэлтэй ажилчид","хүн",f.nreg)+inp("si","Нийгмийн даатгал, татварт сард нийт төлдөг мөнгө (мэдэхгүй бол хоосон)","сая ₮",f.si)+`</div><p class="calc" id="fsum"></p>`;return h}
+function wageRead(){const f=S.wagef;document.querySelectorAll("[data-f]").forEach(el=>{f[el.dataset.f]=el.value===""?"":+el.value});const ls=[...document.querySelectorAll("[data-l]")];if(ls.length)f.list=ls.map(el=>el.value===""?"":+el.value);save()}
+const ageOf=v=>{const m=/^(\d{4})-(\d{2})$/.exec(v||"");if(!m)return NaN;const n=new Date();return (n.getFullYear()-m[1])*12+(n.getMonth()+1-m[2])};
+const rowsOf=k=>k==="ebg"?ebYears().map(r=>[r.y+" он",r.now?"одоог хүртэл":r.part?r.mo+" сар":""]):k==="grid"?SEAS.map(r=>[r[0],r[1]]):MON.map(m=>[m,""]);
+// 12 monthly values {s,m,w}
+function months(){
+ if(S.seas==="q"){const o=Array(12);SEAS.forEach((r,i)=>r[2].forEach(m=>o[m]=S.grid[i]));return o.map(r=>({s:+r.s||0,m:+r.m||0,w:+r.w||0}))}
+ if(S.seas==="m")return S.gridm.map(r=>({s:+r.s||0,m:+r.m||0,w:+r.w||0}));
+ return Array.from({length:12},()=>({s:+S.sales||0,m:+S.mat||0,w:S.reg==="self"?0:+S.wage||0}));
+}
+function showQ(){
+ $("card").oninput=$("card").onchange=$("card").onclick=null;
+ window._land=!window.started&&step===0&&S.lvl!==2&&!done;$("how").hidden=!window._land;document.body.classList.remove("inres");
+ const qs=vis();step=Math.max(0,Math.min(step,qs.length-1));const q=qs[step];
+ if(q.k==="ebg"){const n=ebYears().length;S.ebg=Array.from({length:n},(_,i)=>S.ebg[i]||{s:"",p:""})}
+ const v=S[q.k];
+ $("wiz").hidden=window._land;$("res").hidden=true;
+ $("pn").textContent=`${S.lvl===2?"Нарийвчилсан тооцоо · ":"Үндсэн · "}${step+1} / ${qs.length}`;$("pb").style.width=(step/qs.length*100)+"%";
+ let h=`<h2 class="q" id="qt">${esc(q.q)}</h2><p class="help">${esc(q.h)}</p>`;
+ if(q.t==="wage")h+=wageUI();
+ else if(q.t==="list")h+=`<div id="conl">${S.con.map(conRow).join("")}</div><button type="button" class="chip" id="conadd">+ Гэрээ нэмэх</button>`;
+ else if(q.t==="form")h+=`<div class="cof">${q.f.map(([k,l,u])=>`<label>${esc(l)}<span class="num"><input data-f="${k}" type="number" inputmode="decimal" min="0" step="any" value="${esc((S[q.k]||{})[k]??"")}"><span>${esc(u)}</span></span></label>`).join("")}</div><p class="calc" id="fsum"></p>`;
+ else if(q.t==="co")h+=`<div class="cof"><label>Компанийн нэр<input id="co-name" type="text" autocomplete="organization" value="${esc(S.co.name)}"></label><label>Регистрийн дугаар<input id="co-reg" type="text" inputmode="numeric" maxlength="10" placeholder="7 оронтой" value="${esc(S.co.reg)}"></label><label>Байгуулагдсан он, сар<input id="co-since" type="month" value="${esc(S.co.since)}"></label><label>Лого (заавал биш)<input id="co-logo" type="file" accept="image/*"></label><div id="logo-pv">${S.co.logo?`<img src="${S.co.logo}" alt="Лого" style="max-height:60px"> <button type="button" class="chip" id="logo-rm">Устгах</button>`:""}</div></div>`;
+ else if(q.t==="num")h+=`<div class="num"><input id="in" type="number" inputmode="decimal" min="0" step="any" aria-labelledby="qt" value="${v===""?"":esc(v)}"><span>${esc(q.u)}</span></div><div class="chips">${q.c.map(c=>`<button type="button" class="chip" data-c="${c}">${fmt(c)} ${esc(q.u)}</button>`).join("")}${q.dk?`<button type="button" class="chip" id="dk">Мэдэхгүй</button>`:""}</div>`;
+ else if(q.t==="grid")h+=`${q.guide?EBG:""}<div class="scroll"><table class="gt"><thead><tr><th></th>${colsOf(q).map(c=>`<th>${c[1]}<small>${q.unit||"сая ₮"}</small></th>`).join("")}<th>${q.unit?"Зөрүү":"Үлдэх"}</th></tr></thead><tbody>${rowsOf(q.k).map((r,i)=>`<tr><th>${esc(r[0])}${r[1]?`<small>${esc(r[1])}</small>`:""}</th>${colsOf(q).map(c=>`<td><input type="${q.unit?"text":"number"}" inputmode="decimal" min="0" step="any" id="g-${i}-${c[0]}" data-r="${i}" data-c="${c[0]}" aria-label="${esc(r[0]+" "+c[1])}" value="${esc(S[q.k][i][c[0]])}"></td>`).join("")}<td class="lf" id="lf-${i}"></td></tr>`).join("")}</tbody></table></div>${q.k==="gridm"?`<button type="button" class="chip" id="copy">1-р сарын тоог бүх сард хуулах</button>`:""}<p class="calc">${q.unit?"«Зөрүү» = борлуулалт − худалдан авалт.":"«Үлдэх» = борлуулалт − бараа − цалин. Түрээс зэрэг бусад зардлыг дараагийн асуултаар асууна."}</p>`;
+ else h+=`<div class="opts" role="group" aria-labelledby="qt">${q.o.map(([val,t,d])=>{const on=q.t==="multi"?S[q.k].includes(val):String(v)===String(val);return`<button type="button" class="opt${q.t==="multi"?" multi":""}" data-v="${esc(val)}" aria-pressed="${on}"><i class="dot"></i><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:""}</button>`}).join("")}</div>`;
+ if(["mat","wage","oth","debt"].includes(q.k))h+=`<p class="calc" id="calc"></p>`;
+ h+=`<p class="err" id="err" role="alert"></p><div class="nav">${step?`<button type="button" class="btn ghost" id="back">Буцах</button>`:S.lvl===2?`<button type="button" class="btn ghost" id="tores">Буцах</button>`:""}<button type="submit" class="btn">${step===qs.length-1?(S.lvl===2?"Тооцоог харах":"Зээлүүдийг харах"):"Үргэлжлүүлэх"}</button>${step===0&&S.lvl!==2?`<button type="button" class="btn ghost" id="ex">Жишээгээр үзэх</button>`:""}</div>`;
+ $("card").innerHTML=h;
+ const inp=$("in");if(inp){inp.focus();inp.addEventListener("input",live);live()}
+ if(q.t==="grid"){$("card").addEventListener("input",gridIn);gridLeft(q.k)}
+ if(q.t==="wage"){const up=()=>{wageRead();const f=S.wagef,{W,n}=wageSum(f),wf=wfOf(Object.assign({},S,{wage:W,wagef:Object.assign({},f,{n2:n||+f.nreg||0})}));$("fsum").textContent=`${n?n+" ажилтан, ":""}гарт өгөх нийт цалин сард ${f2(W)} сая ₮${wf>1?`, татвар, нийгмийн даатгалтай нь ${f2(W*wf)} сая ₮${+f.si>0?"":" (тооцоолсон)"}`:""}`};
+  $("card").oninput=up;up();
+  $("card").onclick=(e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.wm){wageRead();S.wagef.mode=t.dataset.wm;showQ()}else if(t.id==="wadd"){wageRead();S.wagef.list=[...(S.wagef.list&&S.wagef.list.length?S.wagef.list:["",""]),""];showQ()}})}
+ if(q.t==="list"){const rd=()=>{S.con=[...document.querySelectorAll(".conr")].map(r=>{const o={};r.querySelectorAll("[data-c]").forEach(el=>o[el.dataset.c]=el.dataset.c==="a"?(el.value===""?"":+el.value):el.value);return o});save()};
+  $("card").oninput=rd;$("card").onchange=rd;
+  $("card").onclick=(e=>{const t=e.target;if(t.id==="conadd"){rd();S.con.push({t:"Гэрээ"});$("conl").innerHTML=S.con.map(conRow).join("");save()}else if(t.dataset.rm!==undefined){rd();S.con.splice(+t.dataset.rm,1);$("conl").innerHTML=S.con.map(conRow).join("");save()}});
+  if(!S.con.length){S.con.push({t:"Гэрээ"});$("conl").innerHTML=S.con.map(conRow).join("")}}
+ if(q.t==="co"){$("co-logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.co.logo=c.toDataURL("image/png");URL.revokeObjectURL(im.src);save();$("logo-pv").innerHTML=`<img src="${S.co.logo}" alt="Лого" style="max-height:60px"> <button type="button" class="chip" id="logo-rm">Устгах</button>`};im.src=URL.createObjectURL(f)};
+  $("card").onclick=(e=>{if(e.target.id==="logo-rm"){S.co.logo="";save();$("logo-pv").innerHTML="";$("co-logo").value=""}})}
+ if(q.t==="form"){const up=()=>{const o={};document.querySelectorAll("[data-f]").forEach(el=>{if(el.value!=="")o[el.dataset.f]=+el.value});if(q.k==="othf"){const t=Object.values(o).reduce((a,x)=>a+(+x||0),0);$("fsum").textContent=`Нийт сард ${f2(t)} сая ₮`;return}if(q.k==="wagef"){const w=(o.n||0)*(o.avg||0)+(o.own||0),wf=wfOf(Object.assign({},S,{wagef:o,wage:w}));$("fsum").textContent=`Гарт өгөх нийт цалин сард ${f2(w)} сая ₮${wf>1?`, татвар, нийгмийн даатгалтай нь ${f2(w*wf)} сая ₮${+o.si>0?"":" (тооцоолсон)"}`:""}`;return}const c=ncOf(Object.assign({},S,{newc:o}));$("fsum").textContent=`Ажилчдын зардал шимтгэлтэй нь ${f2(c.staff)} сая ₮ + бусад ${f2(c.other)} сая ₮ = сард ${f2(c.staff+c.other)} сая ₮`};$("card").oninput=up;up()}
+ {const r=$("wiz").getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)scrollTo({top:scrollY+r.top-12})}
+ save();
+}
+function gridIn(e){const t=e.target;if(!t.dataset||t.dataset.r===undefined)return;const q=vis()[step];if(q.t!=="grid")return;S[q.k][+t.dataset.r][t.dataset.c]=t.value;gridLeft(q.k);save()}
+function gridLeft(k){const ks=Object.keys(S[k][0]);S[k].forEach((r,i)=>{const c=$("lf-"+i);if(!c)return;const all=ks.every(x=>r[x]!=="");const v=ks.reduce((a,x,j)=>a+(j?-1:1)*(num(r[x])||0),0);c.textContent=all?fmt(+v.toFixed(2)):"";c.className="lf "+(all?(v>=0?"ok":"no"):"")})}
+function live(){const c=$("calc");if(!c)return;const q=vis()[step];const cur=+(($("in")||{}).value)||0;
+ const ms=months(),avg=f=>ms.reduce((a,r)=>a+f(r),0)/12,wf=wfOf(S);
+ let sa=avg(r=>r.s),ma=avg(r=>r.m),wa=avg(r=>r.w)*wf,o=+S.oth||0,d=+S.debt||0;
+ if(q.k==="mat")ma=cur;if(q.k==="wage")wa=cur*wf;if(q.k==="oth")o=cur;if(q.k==="debt")d=cur;
+ const L1=sa-ma;
+ c.textContent=q.k==="mat"?`Борлуулалт ${fmt(+sa.toFixed(2))} − бараа ${fmt(ma)} = ${fmt(+L1.toFixed(2))} сая ₮`:q.k==="wage"?`${wf>1?`Ажил олгогчийн шимтгэл нэмэхэд цалингийн зардал ${fmt(+wa.toFixed(2))} сая ₮. `:""}Цалингийн дараа сард ${fmt(+(L1-wa).toFixed(2))} сая ₮ үлдэж байна`:q.k==="oth"?`Тогтмол зардлын дараа сард дунджаар ${fmt(+(L1-wa-o).toFixed(2))} сая ₮ үлдэнэ`:`Шинэ зээл төлөхөд сард дунджаар ${fmt(+(L1-wa-o-d).toFixed(2))} сая ₮ үлдэнэ`}
+$("card").addEventListener("click",e=>{
+ const q=vis()[step];const b=e.target.closest("button");if(!b)return;
+ if(b.id==="back"){step--;showQ();return}
+ if(b.id==="dk"){S[vis()[step].k]="";next();return}
+ if(b.id==="tores"){S.lvl=1;step=0;done=true;showRes();return}
+ if(b.id==="ex"){S=JSON.parse(JSON.stringify(EX));done=true;showRes();return}
+ if(b.id==="copy"){const f=S.gridm[0];S.gridm=S.gridm.map(()=>({...f}));showQ();return}
+ if(b.dataset.c!==undefined&&b.classList.contains("chip")){$("in").value=b.dataset.c;live();return}
+ if(b.dataset.v!==undefined){const val=q.k==="age"?+b.dataset.v:b.dataset.v;
+  if(q.t==="multi"){const A=S[q.k];S[q.k]=A.includes(val)?A.filter(x=>x!==val):[...A,val];b.setAttribute("aria-pressed",S[q.k].includes(val));save()}
+  else{S[q.k]=val;next()}}
+});
+$("card").addEventListener("submit",e=>{e.preventDefault();const q=vis()[step];
+ if(q.t==="wage"){wageRead();const f=S.wagef,{W,n}=wageSum(f);if(!(W>0)&&f.own!==0){$("err").textContent="Цалингийн дүнгээ бичнэ үү (ажилчингүй бол өөрийн цалинг эсвэл 0).";return}
+  if(n&&(+f.nreg||0)>n){$("err").textContent="Бүртгэлтэй ажилчдын тоо нийт ажилчдаас их байж болохгүй.";return}
+  f.n2=n;S.wage=W;S.reg=+f.si>0&&!(n&&(+f.nreg||0)<n)?"reg":!n&&!(+f.nreg>0)?"self":(+f.nreg||0)>=(n||+f.nreg)?"reg":(+f.nreg||0)>0?"half":"none"}
+ else if(q.t==="list"){S.con=S.con.filter(c=>c.n||c.a!==""&&c.a!=null);const bad=S.con.findIndex(c=>!c.n||!(+c.a>0)||!conMonths(c));if(bad>=0){$("err").textContent=`${bad+1}-р гэрээний нэр, дүн, эхлэх, дуусах огноог бүрэн бөглөнө үү.`;return}}
+ else if(q.t==="form"){const o={};for(const el of document.querySelectorAll("[data-f]")){const v=el.value.trim();if(v!==""&&(isNaN(+v)||+v<0)){$("err").textContent="Тоо оруулна уу.";el.focus();return}if(v!=="")o[el.dataset.f]=+v}S[q.k]=o;if(q.k==="othf")S.oth=Object.values(o).reduce((a,x)=>a+(+x||0),0);if(q.k==="wagef"){if(!(o.n>=0)||o.n>0&&!(o.avg>0)){$("err").textContent="Ажилчдын тоо, дундаж цалинг бичнэ үү.";return}if((o.nreg||0)>(o.n||0)){$("err").textContent="Бүртгэлтэй ажилчдын тоо нийт ажилчдаас их байж болохгүй.";return}S.wage=(o.n||0)*(o.avg||0)+(o.own||0);S.reg=!o.n?"self":(o.nreg||0)>=o.n?"reg":(o.nreg||0)>0?"half":"none"}}
+ else if(q.t==="co"){const n=$("co-name").value.trim(),r=$("co-reg").value.trim().toUpperCase(),d=$("co-since").value,a=ageOf(d);
+  if(!n){$("err").textContent="Компанийн нэрээ бичнэ үү.";$("co-name").focus();return}
+  if(!/^(\d{7}|[А-ЯӨҮЁ]{2}\d{8})$/.test(r)){$("err").textContent="Регистрийн дугаар 7 оронтой тоо (хувь хүн бол 2 үсэг, 8 тоо) байна.";$("co-reg").focus();return}
+  if(isNaN(a)||a<0){$("err").textContent="Байгуулагдсан он, сараа сонгоно уу.";$("co-since").focus();return}
+  S.co={name:n,reg:r,since:d,logo:S.co.logo||""};S.age=a}
+ else if(q.t==="num"){const raw=$("in").value.trim(),v=parseFloat(raw);
+  if(raw===""||isNaN(v)||v<0){$("err").textContent="Тоо оруулна уу.";return}
+  if(v>q.max){$("err").textContent=`${fmt(q.max)}-аас их байж болохгүй.`;return}
+  if((q.k==="amt"||q.k==="term")&&v===0){$("err").textContent="0-ээс их тоо оруулна уу.";return}
+  S[q.k]=v}
+ else if(q.t==="grid"){const CC=colsOf(q),miss=S[q.k].findIndex(r=>CC.some(c=>r[c[0]]===""||isNaN(num(r[c[0]]))||num(r[c[0]])<0));
+  if(miss>=0){$("err").textContent=`«${rowsOf(q.k)[miss][0]}»-ийн бүх нүдийг бөглөнө үү (байхгүй бол 0).`;const el=$(`g-${miss}-${CC.find(c=>S[q.k][miss][c[0]]==="")?.[0]||"s"}`);if(el)el.focus();return}}
+ else if(q.t==="multi"&&q.req&&!S[q.k].length){$("err").textContent="Дор хаяж нэгийг сонгоно уу.";return}
+ else if(q.t==="one"&&S[q.k]===""){$("err").textContent="Нэг хариулт сонгоно уу.";return}
+ next()});
+function next(){const qs=vis();if(step<qs.length-1){step++;showQ()}else{done=true;if(S.lvl===2)S.d2=true;S.lvl=1;step=0;showRes()}}
+// loan math
+const pmt=(P,a,n)=>{const r=a/1200;return r?P*r/(1-(1+r)**-n):P/n};
+const totInt=(P,a,n,g)=>P*a/1200*g+pmt(P,a,n-g)*(n-g)-P;
+// repayment schedule: grace months interest-only, then annuity ("ann") or equal principal ("eq")
+function sched(P,a,n,g,t){const r=a/1200,rows=[];let b=P;const A=pmt(P,a,n-g),pr=P/(n-g);
+ for(let k=1;k<=n;k++){const i=b*r;let pp=k<=g?0:t==="eq"?pr:A-i;if(k===n)pp=b;b=Math.max(0,b-pp);rows.push({k,pp,i,tot:pp+i,b})}return rows}
+let SCH={i:0,t:"ann"},RES=null;
+const READ_URL="https://asia-northeast3-checkmypost.cloudfunctions.net/readDocs";// Firebase readDocs функцийн хаяг, deploy хийсний дараа бичнэ
+const toB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+async function upload(fl){const m=$("upmsg");if(!READ_URL){m.textContent="Файл унших үйлчилгээ удахгүй нээгдэнэ.";return}
+ m.textContent=`${fl.length} файлыг уншиж байна. 1–2 минут болно...`;
+ try{const files=await Promise.all([...fl].map(async f=>({name:f.name,type:f.type,data:await toB64(f)})));
+  const r=await fetch(READ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:CID,files})}),j=await r.json();
+  if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");applyDoc(j);
+  m.textContent="Уншиж дууслаа. Бөглөгдсөн хариултуудаа шалгаад «Үргэлжлүүлэх» дарна уу."+(j.warnings&&j.warnings.length?" "+j.warnings.join(" "):"");
+  setTimeout(()=>{S.lvl=2;step=0;done=false;showQ()},1500)}catch(e){m.textContent=e.message}}
+function applyDoc(j){const M=v=>v==null?"":+(v/1e6).toFixed(2);
+ if(j.company_name&&!(S.co&&S.co.name))S.co=Object.assign({},S.co,{name:j.company_name});
+ if(j.register_no&&!(S.co&&S.co.reg))S.co=Object.assign({},S.co,{reg:j.register_no});
+ if(j.nd7){const d=j.nd7;S.wagef=S.wagef||{};if(d.insured_count!=null)S.wagef.nreg=d.insured_count;if(d.contribution_due!=null)S.wagef.si=M(d.contribution_due);
+  if(d.arrears!=null){S.hasarr=d.arrears>0?"yes":"no";S.arr=M(d.arrears)}}
+ if(j.ebarimt&&j.ebarimt.years.length){S.eb="yes";S.ebg=ebYears().map((y,i)=>{const r=j.ebarimt.years.find(x=>x.year===y.y),o=(S.ebg&&S.ebg[i])||{};return r?{s:r.sales!=null?String(Math.round(r.sales)):o.s||"",p:r.purchases!=null?String(Math.round(r.purchases)):o.p||""}:o})}
+ if(j.bank&&j.bank.months.length){const v=j.bank.months.map(x=>x.inflow).filter(x=>x!=null);if(v.length)S.bank=M(v.reduce((a,x)=>a+x,0)/v.length)}
+ save()}
+document.addEventListener("change",e=>{if(e.target.id==="upf"&&e.target.files.length)upload(e.target.files)});
+const PAY_URL="https://asia-east2-checkmypost.cloudfunctions.net/pay";// Firebase pay функцийн хаяг, deploy хийсний дараа бичнэ
+const CID=localStorage.getItem("zeel-cid")||(()=>{const c=crypto.randomUUID();localStorage.setItem("zeel-cid",c);return c})();
+const PROD={stage2:[29900,"Нарийвчилсан тооцоо"],stage3:[69100,"Зээлийн материал"]};
+function payDlg(prod){const [amt,what]=PROD[prod];let d=$("paydlg");if(!d){d=document.createElement("dialog");d.id="paydlg";document.body.appendChild(d)}
+ const pend=(S.pend||{})[prod];
+ d.innerHTML=`<form method="dialog"><h2>${esc(what)}</h2><p class="amt">${fmt(amt)}₮</p>${pend?`<p class="wait">Таны төлбөрийг шалгаж байна. Баталгаажмагц энэ хуудас өөрөө нээгдэнэ, хаавал дараа нь орж ирэхэд нээгдсэн байна.</p>`:`<img src="qpay.png" alt="QPay QR" width="220" height="220"><ol><li>Банкныхаа аппаар QR кодыг уншуулна.</li><li>Дүн дээр <b>${fmt(amt)}</b> гэж бичнэ.</li><li>Гүйлгээний утга дээр <b>утасны дугаараа</b> бичнэ.</li></ol><label class="ph">Утасны дугаар<input id="payph" inputmode="numeric" maxlength="8" placeholder="99112233" value="${esc(S.phone||"")}"></label><button type="button" class="btn" id="paid">Төлбөр төлсөн</button><p class="err" id="payerr"></p>`}<button class="btn ghost">Хаах</button></form>`;
+ const b=d.querySelector("#paid");if(b)b.onclick=async()=>{const ph=$("payph").value.replace(/\D/g,"");if(ph.length!==8){$("payerr").textContent="Утасны дугаараа 8 оронтойгоор бичнэ үү.";return}
+  if(!PAY_URL){$("payerr").textContent="Төлбөр хүлээн авах үйлчилгээ удахгүй нээгдэнэ.";return}
+  b.disabled=true;try{const r=await fetch(PAY_URL+"?op=claim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:CID,phone:ph,product:prod,company:(S.co||{}).name||""})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");
+   S.phone=ph;S.pend=Object.assign({},S.pend,{[prod]:1});save();payDlg(prod);poll()}catch(e){$("payerr").textContent=e.message;b.disabled=false}};
+ if(!d.open)d.showModal()}
+let pollT=null;
+async function poll(){clearTimeout(pollT);if(!PAY_URL||!S.pend||!Object.keys(S.pend).length)return;
+ try{const j=await (await fetch(PAY_URL+"?op=status&cid="+CID)).json();let ch=false;
+  for(const k of Object.keys(S.pend)){if(j[k]==="approved"){if(k==="stage2")S.paid=true;else S.paid3=true;delete S.pend[k];ch=true}else if(j[k]==="rejected"){delete S.pend[k];ch=true;alert("Төлбөр баталгаажсангүй. Гүйлгээгээ шалгаад дахин оролдоно уу.")}}
+  if(ch){save();const d=$("paydlg");if(d&&d.open)d.close();if(done)showRes()}}catch(e){}
+ pollT=setTimeout(poll,15000)}
+function buildPack(){if(!RES||!RES.ok.length){alert("Тохирох зээл олдоогүй тул материал гаргах боломжгүй.");return}
+ const R=$("rep"),c=S.co||{},d=new Date(),ds=`${d.getFullYear()} оны ${d.getMonth()+1} дүгээр сарын ${d.getDate()}`,x=RES.ok[SCH.i]||RES.ok[0],a=(x.lo+x.hi)/2,P=+S.amt,
+ L_=k=>esc(label(Q.find(q=>q.k===k))),nm=esc(c.name||"________ ХХК"),f=S.wagef||{},{n}=wageSum(f),of=S.othf||{},bk=esc(x.l.b),
+ lft=RES.sa-RES.ma-RES.wa-RES.o-RES.d,dscr=lft/x.pMid,ownP=parseFloat(label(Q.find(q=>q.k==="own")))||0,ownA=ownP?P*ownP/(100-ownP):0,
+ con=S.hascon==="yes"&&S.con&&S.con.length?S.con:[],conM=con.reduce((t,k)=>t+(+k.a||0)/Math.max(1,conMonths(k)),0),
+ tr=(a,b)=>`<tr><th>${a}</th><td>${b}</td></tr>`,B="<span class=\"fill\">&nbsp;</span>",nt=t=>`<p class="note">${t}</p>`;let sn=0;const H=t=>`<h2>${["I","II","III","IV","V","VI","VII","VIII"][sn++]}. ${t}</h2>`;
+ const OF=[["rent","Түрээс"],["util","Цахилгаан, ус, дулаан"],["fuel","Шатахуун, тээвэр"],["tel","Интернэт, утас"],["tax","Татвар"],["mkt","Зар сурталчилгаа"],["fix","Засвар"],["misc","Бусад"]].filter(([k])=>+of[k]>0);
+ const risks=[];
+ if(dscr<1.25)risks.push(["Санхүүгийн","Мөнгөн урсгалын илүүдэл зээлийн төлбөрөөс бага давна","Зардал бууруулах, хугацааг уртасгах, өөрийн хөрөнгийн оролцоог нэмэх"]);
+ if(S.seas&&S.seas!=="no")risks.push(["Зах зээлийн","Борлуулалт улирлаас хамаарч хэлбэлздэг","Сул саруудын төлбөрийг өндөр борлуулалттай саруудын нөөцөөс төлнө"]);
+ risks.push(["Зах зээлийн","Борлуулалт төлөвлөснөөс буурах","Нөөц сан байгуулах, гэрээт харилцагчаа нэмэх"],["Үйл ажиллагааны","Бараа, түүхий эдийн үнэ өсөх","Нийлүүлэгчтэй урт хугацааны гэрээ байгуулах"]);
+ if(con.length)risks.push(["Санхүүгийн","Гэрээт харилцагчийн төлбөр хоцрох","Гэрээнд төлбөрийн хугацаа, алданги тусгах"]);
+ R.innerHTML=`<div class="cover">${c.logo?`<img src="${c.logo}" alt="" class="clogo">`:""}<p class="cco">${nm}</p><h1>Бизнес төлөвлөгөө</h1><p>${L_("purp")} төсөл</p>
+ <table class="ctab">${tr("Төсөл хэрэгжүүлэгч",nm)}${tr("Төслийн нийт өртөг",fmt(+(P+ownA).toFixed(1))+" сая ₮")}${tr("Хүсэж буй зээл",fmt(P)+" сая ₮, "+x.n+" сар")}${tr("Санхүүжүүлэгч",bk)}${tr("Боловсруулсан",ds)}</table></div>
+
+ <div class="pg"><table class="ltr"><tr><td>${nm}<br>Регистр: ${esc(c.reg||"_______")}<br>Хаяг: ${B}<br>Утас: ${B}</td><td style="text-align:right">${bk}-ны ${B}<br>салбарын захиралд</td></tr></table>
+ <p>${ds} · Дугаар ${B}</p><h2 style="text-align:center">Зээл хүсэх тухай</h2>
+ <p>${nm} нь ${esc((c.since||"").slice(0,4))} оноос хойш үйл ажиллагаа явуулж байна. ${L_("purp")} зорилгоор ${fmt(P)} сая төгрөгийн зээлийг ${x.n} сарын хугацаатай, «${esc(x.l.n)}» бүтээгдэхүүнээр олгож өгнө үү.</p>
+ <p>Зээлийг үйл ажиллагааны орлогоосоо сар бүр ${f2(x.pMid)} сая төгрөгөөр эргүүлэн төлнө.${x.g?` Эхний ${x.g} сард үндсэн төлбөрөөс чөлөөлж, зөвхөн хүү төлөхийг хүсье.`:""} Зээлийн барьцаанд ${L_("col").toLowerCase()}${+S.colv?` (ойролцоо үнэ ${fmt(+S.colv)} сая ₮)`:""} тавина.</p>
+ <p>Хавсралт: бизнес төлөвлөгөө, бичиг баримтын жагсаалтын дагуу.</p>
+ <p style="margin-top:40px">Гүйцэтгэх захирал ${B} /${B}/<br><small>Тамга</small></p></div>
+
+ <div class="pg">${H("Ерөнхий мэдээлэл")}<table class="cmp">${tr("Аж ахуйн нэгжийн нэр",nm)}${tr("Регистрийн дугаар",esc(c.reg||""))}${tr("Үүсгэн байгуулагдсан",esc((c.since||"").replace("-",".")))}${tr("Үйл ажиллагааны чиглэл",B)}${tr("Хаяг",B)}${tr("Гүйцэтгэх захирал, холбоо барих",B)}${tr("Ажиллагсдын тоо",n?n+" хүн":B)}${tr("Зээлийн түүх",L_("hist"))}</table>
+ ${H("Бүтээгдэхүүн, үйлчилгээ")}<p>Үйлдвэрлэдэг бүтээгдэхүүн эсвэл үзүүлдэг үйлчилгээ, үнэ, онцлог: ${B}${B}</p>
+ ${H("Зах зээл, борлуулалт")}<p>Гол худалдан авагчид, өрсөлдөгчид, борлуулалтын суваг: ${B}${B}</p>
+ ${con.length?`<table class="cmp"><thead><tr><th>Харилцагч</th><th>Гэрээ/тендер</th><th>Нийт дүн</th><th>Хугацаа</th></tr></thead><tbody>${con.map(k=>`<tr><th>${esc(k.n)}</th><td>${esc(k.t)}</td><td>${fmt(+k.a)} сая ₮</td><td>${esc((k.s||"").replace("-","."))}–${esc((k.e||"").replace("-","."))}</td></tr>`).join("")}</tbody></table>${nt(`Байгуулсан гэрээ, ялсан тендерээр баталгаатай орж ирэх орлого. Сард дунджаар ${f2(conM)} сая ₮ нь зээлийн сарын төлбөрийн ${Math.round(conM/x.pMid*100)}%-тай тэнцэнэ. Гэрээний хуулбарыг хавсаргав.`)}`:""}
+
+ ${H("Хөрөнгө оруулалтын төлөвлөгөө")}<table class="cmp"><thead><tr><th>Зарцуулалт</th><th>Нийлүүлэгч</th><th>Дүн, сая ₮</th></tr></thead><tbody>${"<tr><td>&nbsp;</td><td></td><td></td></tr>".repeat(4)}<tr><th>Нийт</th><td></td><td><b>${fmt(+(P+ownA).toFixed(1))}</b></td></tr></tbody></table>
+ <table class="cmp"><thead><tr><th>Санхүүжилтийн эх үүсвэр</th><th>Дүн, сая ₮</th><th>Хувь</th></tr></thead><tbody><tr><td>Банкны зээл</td><td>${fmt(P)}</td><td>${100-ownP}%</td></tr><tr><td>Өөрийн хөрөнгө</td><td>${f2(ownA)}</td><td>${ownP}%</td></tr></tbody></table>
+ ${nt("Эхний хүснэгтэд зээлээр юу худалдан авахаа үнийн санал, нэхэмжлэхийн дагуу бөглөнө. Хоёр дахь нь төслийн мөнгө хаанаас гарахыг харуулна. Банк өөрийн хөрөнгийн оролцоо 10–30% байхыг шаарддаг.")}
+
+ ${H("Санхүүгийн төлөвлөгөө")}<p><b>Сарын орлого, зарлага</b></p><table class="cmp"><tbody>${tr("Борлуулалтын орлого",f2(RES.sa)+" сая ₮")}${tr("Бараа, түүхий эдийн зардал",f2(RES.ma)+" сая ₮")}${tr(`Цалин, НДШ${n?` (${n} ажилтан)`:""}`,f2(RES.wa)+" сая ₮")}${OF.length?OF.map(([k,l])=>tr("&nbsp;&nbsp;"+l,f2(+of[k])+" сая ₮")).join(""):tr("Бусад тогтмол зардал",f2(RES.o)+" сая ₮")}${RES.d?tr("Одоогийн зээлийн төлбөр",f2(RES.d)+" сая ₮"):""}${tr("<b>Зээл төлөх эх үүсвэр</b>",`<b>${f2(lft)} сая ₮</b>`)}</tbody></table>
+ ${nt("Сард дунджаар орж ирэх орлогоос бүх зардлыг хасахад үлдэх мөнгө нь шинэ зээлийг төлөх эх үүсвэр болно.")}
+ <p><b>Зээлийн эргэн төлөлт</b></p><table class="cmp">${tr("Сарын төлбөр",f2(x.pMid)+" сая ₮")}${tr("Төлбөрийн чадавх (DSCR)",f2(dscr))}${tr("Нийт төлөх хүү",f2(x.ti)+" сая ₮")}</table>
+ ${nt(`Төлбөрийн чадавх = зээл төлөх эх үүсвэр ÷ сарын төлбөр. ${dscr>=1.25?`${f2(dscr)} нь банкны доод шаардлага 1.25-аас дээш тул сар бүр төлбөрөө төлөөд мөнгө үлдэнэ.`:`${f2(dscr)} нь банкны доод шаардлага 1.25-аас бага тул зардал бууруулах эсвэл хугацааг уртасгах шаардлагатай.`}`)}
+ <p><b>Жилийн эргэн төлөлтийн хуваарь, сая ₮</b></p>${ysum(sched(P,a,x.n,x.g,SCH.t))}
+ ${nt("Мөр бүр зээлийн нэг жил. «Үндсэн төлбөр» нь зээлээс буцааж төлөх хэсэг, «Хүү» нь банкинд төлөх хүү, сүүлийн багана нь тухайн жилийн эцэст үлдэх зээл.")}
+
+ ${H("Эрсдэлийн шинжилгээ")}<table class="cmp"><thead><tr><th>Төрөл</th><th>Эрсдэл</th><th>Бууруулах арга</th></tr></thead><tbody>${risks.map(([t,r,m])=>`<tr><td>${t}</td><td>${r}</td><td>${m}</td></tr>`).join("")}</tbody></table></div>
+
+ <div class="pg"><h2>Хавсралт: бүрдүүлэх бичиг баримт</h2><table class="cmp chk"><tbody>${[
+ "Зээлийн өргөдөл (банкны маягтаар)","Улсын бүртгэлийн гэрчилгээний хуулбар","Компанийн дүрэм","Хувьцаа эзэмшигчдийн хурлын шийдвэр (зээл авах, барьцаа тавих тухай)","Гүйцэтгэх захирал, хувьцаа эзэмшигчдийн иргэний үнэмлэхний хуулбар",
+ "Сүүлийн 2 жилийн санхүүгийн тайлан (e-balance.mn-д баталгаажсан)","Сүүлийн 6–12 сарын дансны хуулга","Татварын өргүй тодорхойлолт (e-tax.mta.mn)","Нийгмийн даатгалын шимтгэлийн өргүй тодорхойлолт, НД-7",
+ "И-баримтын борлуулалт, худалдан авалтын тайлан",...(con.length?["Гэрээ, тендерийн хуулбар"]:[]),"Барьцаа хөрөнгийн гэрчилгээ, үнэлгээ","Үйл ажиллагааны байрны түрээсийн гэрээ эсвэл өмчлөлийн гэрчилгээ","Тусгай зөвшөөрөл (шаардлагатай бол)","Зарцуулалтын үнийн санал, нэхэмжлэх"
+ ].map(t=>`<tr><td style="width:28px">☐</td><td>${t}</td></tr>`).join("")}</tbody></table>
+ ${nt(`Банк бүр нэмэлт бичиг баримт шаардаж болно. Өргөдөл өгөхөөс өмнө ${bk}-ны зээлийн ажилтнаас жагсаалтыг баталгаажуулна уу.`)}</div>
+
+ <div class="pg"><h2 style="text-align:center">${nm}-ийн хувьцаа эзэмшигчдийн хурлын шийдвэр</h2><p style="text-align:center">${ds} · Дугаар ${B} · Улаанбаатар хот</p>
+ <p style="text-align:center"><b>Зээл авах тухай</b></p><p>Компанийн тухай хууль, компанийн дүрмийг үндэслэн ШИЙДВЭРЛЭХ нь:</p>
+ <ol><li>${bk}-наас ${fmt(P)} сая төгрөгийн зээлийг ${x.n} сарын хугацаатай авахыг зөвшөөрсүгэй.</li><li>Зээлийн барьцаанд ${L_("col").toLowerCase()} барьцаалахыг зөвшөөрсүгэй.</li><li>Зээлийн болон барьцааны гэрээнд гарын үсэг зурах эрхийг гүйцэтгэх захирал ${B}-д олгосугай.</li></ol>
+ <p style="margin-top:40px">Хувьцаа эзэмшигч ${B} /${B}/<br><br>Хувьцаа эзэмшигч ${B} /${B}/</p></div>`;
+ window.print()}
+function notes(root){const add=(el,t)=>{if(el&&!(el.nextElementSibling&&el.nextElementSibling.classList.contains("note")))el.insertAdjacentHTML("afterend",`<p class="note">${t}</p>`)};
+ add(root.querySelector(".cashbox"),"<b>Үүнийг яаж унших вэ:</b> сард орж ирэх борлуулалтаас бараа, цалин, бусад зардал, одоогийн зээлээ хасахад үлдэх мөнгө. Шинэ зээлийн сарын төлбөр энэ дүнгийн 80%-аас хэтрэхгүй байвал банк «төлөх чадвартай» гэж үздэг.");
+ root.querySelectorAll(".season").forEach(x=>{const h=(x.querySelector("h2")||{}).textContent||"",t=x.querySelector(":scope > table.cmp")||(x.id==="sched"?x.querySelector("table.cmp"):null);if(!t)return;
+  if(/ингэж харна/.test(h))add(t,"<b>Үүнийг яаж унших вэ:</b> «Таны хэлсэн» багана нь таны оруулсан тоо, «И-баримтаар» багана нь татварын системд бүртгэгдсэн тоо. Банк зөвхөн И-баримтын тоонд итгэдэг. Хоёр баганын зөрүү их байх тусам банк таны бизнесийг сул гэж харна.");
+  else if(/Баталгаатай/.test(h))add(t,"<b>Үүнийг яаж унших вэ:</b> мөр бүр нэг гэрээ. «Сард дунджаар» нь гэрээний нийт дүнг хугацааны сард хуваасан дүн. Гэрээт орлого зээлийн сарын төлбөрөөс их байх тусам банк зээлийг илүү хялбар олгоно.");
+  else if(/хуваарь/.test(h))add(t,"<b>Үүнийг яаж унших вэ:</b> мөр бүр зээлийн нэг жил. «Үндсэн төлбөр» нь зээлээс буцааж төлсөн хэсэг, «Хүү» нь банкинд өгөх нэмэлт мөнгө, «Нийт төлөх» нь тэр жилд нийт төлөх мөнгө. Сүүлийн баганад тэр жилийн эцэст хэдэн төгрөгийн зээл үлдэхийг харуулна.")});
+ add(root.querySelector(".best"),"<b>Үүнийг яаж унших вэ:</b> таны хариултад тохирох зээлүүдээс сарын төлбөр хамгийн бага нь. Хүү нь банкны сайтад нийтэлсэн хүрээ, жинхэнэ хүүг банк таны бизнесийг үнэлээд тогтооно.")}
+function buildReport(){const R=$("rep"),res=$("res"),c=S.co||{},d=new Date();
+ const ans=[...res.querySelectorAll(".ans [data-k]")].map(b=>{const t=b.textContent,i=t.indexOf(": ");return`<tr><th>${esc(t.slice(0,i))}</th><td>${esc(t.slice(i+2))}</td></tr>`}).join("");
+ const cl=sel=>[...res.querySelectorAll(sel)].filter(e=>!/шалгаж амжаагүй/.test(e.querySelector("h2")?.textContent||"")).map(e=>{const x=e.cloneNode(true);x.querySelectorAll("button,.chips,details,.mchart").forEach(b=>b.remove());return x.outerHTML}).join("");
+ const loans=RES&&RES.ok.length?`<table class="cmp"><thead><tr><th>Зээл</th><th>Хүү</th><th>Хугацаа</th><th>Сарын төлбөр</th></tr></thead><tbody>${RES.ok.map(x=>`<tr><th>${esc(x.l.b+" · "+x.l.n)}</th><td>${rate(x)}</td><td>${x.n} сар</td><td>${f2(x.pMid)} сая ₮</td></tr>`).join("")}</tbody></table>`:"<p>Тохирох зээл олдсонгүй.</p>";
+ const ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`,pq=Q.find(q=>q.k==="purp");
+ R.innerHTML=`<div class="cover">${c.logo?`<img src="${c.logo}" alt="" class="clogo">`:""}<p class="cco">${esc(c.name||"")}</p><h1>Зээлийн бэлэн байдлын тайлан</h1>
+ <table class="ctab"><tr><th>Регистрийн дугаар</th><td>${esc(c.reg||"")}</td></tr><tr><th>Байгуулагдсан</th><td>${esc((c.since||"").replace("-","."))}</td></tr><tr><th>Хүсэж буй зээл</th><td>${fmt(S.amt)} сая ₮, ${fmt(S.term)} сар</td></tr><tr><th>Зориулалт</th><td>${esc(label(pq))}</td></tr><tr><th>Тайлан гаргасан</th><td>${ds}</td></tr></table></div>
+ <h2>1. Оруулсан мэдээлэл</h2><table class="cmp">${ans}</table>
+ <h2>2. Мөнгөн урсгал</h2>${cl(".cashbox")}${cl(".cashbox + .note")}
+ <h2>3. Эрсдэл, анхааруулга</h2>${cl("#res > .warn")||"<p>Онцгой анхааруулга алга.</p>"}
+ ${cl("#res > .season:not(#sched)")}
+ <h2>4. Тохирох зээлүүд</h2>${cl(".best")}${cl(".best + .note")}${loans}
+ ${cl("#sched")}
+ <p class="meta">Энэ тайлан нь таны оруулсан мэдээлэл болон банкуудын албан ёсны сайтад нийтэлсэн нөхцөл дээр үндэслэсэн ойролцоо тооцоо. Зээлийн эцсийн шийдвэрийг банк гаргана.</p>`;
+ window.print()}
+function ysum(rows){const Y=[];rows.forEach(r=>{const y=Math.ceil(r.k/12);Y[y]=Y[y]||{p:0,i:0,b:0};Y[y].p+=r.pp;Y[y].i+=r.i;Y[y].b=r.b});
+ return`<table class="cmp"><thead><tr><th></th><th>Үндсэн төлбөр</th><th>Хүү</th><th>Нийт төлөх</th><th>Жилийн эцсийн үлдэгдэл</th></tr></thead><tbody>${Y.map((y,i)=>y?`<tr><th>${i}-р жил</th><td>${f2(y.p)}</td><td>${f2(y.i)}</td><td><b>${f2(y.p+y.i)}</b></td><td>${f2(y.b)}</td></tr>`:"").join("")}</tbody></table>`}
+function renderSched(){_rs();const el=$("sched");if(el)notes(el.parentNode)}
+function _rs(){const el=$("sched");if(!el||!RES||!RES.ok.length)return;const x=RES.ok[SCH.i]||RES.ok[0],P=S.amt,a=(x.lo+x.hi)/2,rows=sched(P,a,x.n,x.g,SCH.t),m0=new Date().getMonth()+1,gp=S.grow==="yes"?(+S.gpct||0)/100:0,gd=+S.gdelay||0,NC=ncOf(S),nc=S.grow==="yes"?NC.other:0,ns=S.grow==="yes"?NC.staff:0,rv=(+S.resv||0)/100;
+ const proj=(k,mi)=>{const r=RES.ms[mi],g=k>gd?gp:0,sm=r.s*(1+g),mm=r.m*(1+g),cost=mm+r.w+RES.o+nc+(k>gd?ns:0);return sm-cost-RES.d-cost*rv};
+ let short=0;const tr=rows.map(r=>{const mi=(m0+r.k-1)%12,lf=proj(r.k,mi),ok=lf>=r.tot;if(!ok)short++;return`<tr class="${ok?"":"shortm"}"><td>${r.k}</td><td>${MON[mi]}</td><td>${f2(r.pp)}</td><td>${f2(r.i)}</td><td><b>${f2(r.tot)}</b></td><td>${f2(r.b)}</td><td class="${ok?"ok":"no"}">${f2(lf)}</td></tr>`}).join("");
+ const ti=rows.reduce((s,r)=>s+r.i,0),mx=Math.max(...rows.map(r=>r.tot));
+ el.innerHTML=`<h2>Эргэн төлөлтийн хуваарь</h2><p class="meta">${esc(x.l.b)} · ${esc(x.l.n)} · ${fmt(P)} сая ₮ · жилийн ${fmt(+a.toFixed(2))}% (дундаж) · ${x.n} сар${x.g?` · эхний ${x.g} сар зөвхөн хүү`:""}. Сар бүр үлдэх мөнгийг таны бизнесийн тухайн сарын тоогоор${gp?`, ${gd} сарын дараанаас борлуулалт ${Math.round(gp*100)}% өснө гэж`:""}${nc||ns?`, нэмэлт зардал сард ${f2(nc)} сая ₮${ns?` (өсөлт эхэлснээс хойш шинэ ажилчдын ${f2(ns)} сая ₮ нэмэгдэнэ)`:""}`:""}${rv?`, зардлын ${Math.round(rv*100)}%-ийг нөөц санд хасаж`:""} тооцов.</p>
+ <div class="chips"><button type="button" class="chip" data-st="ann" aria-pressed="${SCH.t==="ann"}">Тэнцүү нийт төлбөр</button><button type="button" class="chip" data-st="eq" aria-pressed="${SCH.t==="eq"}">Тэнцүү үндсэн төлбөр</button></div>
+ <p>Нийт хүү <b>${f2(ti)} сая ₮</b> · хамгийн их сарын төлбөр <b>${f2(mx)} сая ₮</b> · ${short?`<span class="no">${short} сард бизнесийн үлдэх мөнгө төлбөрт хүрэлцэхгүй</span>`:`<span class="ok">Бүх сард төлөх мөнгө үлдэнэ</span>`}</p>
+ ${short&&gp&&gd?`<p class="warn">Борлуулалт өсөх хүртэлх эхний ${gd} сард нэмэлт зардал гарч, орлого хараахан өсөөгүй байх үе хамгийн эрсдэлтэй. Банкнаас эхний ${gd} сард үндсэн төлбөрөөс чөлөөлөх (зөвхөн хүү төлөх) нөхцөл хүсэх, эсвэл тэр хугацааны төлбөрийг нөөцөөс төлөхөөр бэлдээрэй.</p>`:""}<div id="ysum">${ysum(rows)}</div><details><summary>Сар бүрийн дэлгэрэнгүй</summary><div class="scroll"><table class="cmp sch"><thead><tr><th>№</th><th>Сар</th><th>Үндсэн</th><th>Хүү</th><th>Нийт төлбөр</th><th>Үлдэгдэл</th><th>Бизнест үлдэх</th></tr></thead><tbody>${tr}</tbody></table></div></details><p class="meta">Дүн сая ₮. Банкны бодит хуваарь хүүгийн хувь, олгосон өдрөөс хамаарч бага зэрэг ялгаатай байна.</p>`}
+const eqRate=o=>o>=51?[18.5,60]:o>=41?[20.9,48]:o>=30?[23.3,36]:null;
+function judge(l,s){
+ const has=t=>s.tags.includes(t),why=[],C=cats(s.purp);let lo=l.lo,hi=l.hi,maxT=Math.min(...C.map(c=>l.term[c]||Infinity));
+ const miss=C.filter(c=>!l.purp.includes(c));if(miss.length)why.push(miss.includes("ref")?"Зээл шилжүүлэхэд олгодоггүй":miss.includes("start")?"Шинэ бизнес эхлүүлэхэд олгодоггүй":"Сонгосон бүх зориулалтыг санхүүжүүлдэггүй");
+ if(!isFinite(maxT))maxT=0;
+ if(l.eqRate){const e=eqRate(s.own);if(!e)why.push("Өөрийн хөрөнгө 30%-аас доошгүй байх");else{lo=hi=e[0];maxT=Math.min(maxT||e[1],e[1])}}
+ if(l.max!=null&&s.amt>l.max)why.push("Дээд хэмжээ "+fmt(l.max)+" сая ₮");
+ if(s.amt<l.min)why.push("Доод хэмжээ "+fmt(l.min)+" сая ₮");
+ if(s.age<l.age)why.push((l.age>=12?l.age/12+" жил":l.age+" сар")+"-ээс дээш ажилласан байх");
+ if(l.col==="re"&&s.col!=="re")why.push("Үл хөдлөх хөрөнгийн барьцаа шаардана");
+ if(l.reMin&&s.amt>l.reMin&&s.col!=="re")why.push(l.reMin+" саяас дээш бол үл хөдлөх барьцаа");
+ if(l.reMin&&s.amt<=l.reMin)maxT=l.shortTerm;
+ if(l.ageMax&&s.age>l.ageMax)why.push("3 хүртэл жил ажилласан гарааны бизнест");
+ if(l.incReq&&!has("inc"))why.push("Бизнес инкубацийн тодорхойлолттой байх");
+ if(l.franchise&&!has("fr"))why.push("Франчайзын эрхтэй бизнест");
+ if(l.ownMin&&(s.purp||[]).includes("eq")&&s.own<l.ownMin)why.push("Өөрийн хөрөнгө "+l.ownMin+"%-аас доошгүй");
+ if(s.hist==="bad")why.push("Чанаргүй, хугацаа хэтэрсэн зээлгүй байх");
+ if(l.posReq&&!has("pos"))why.push("6+ сар ПОС орлоготой байх");
+ if(l.women&&!has("wom"))why.push("Эмэгтэй эзэмшилтэй бизнест");
+ if(l.youth&&!has("yth"))why.push("35 хүртэл насны эзэнтэй бизнест");
+ if(l.green&&!has("grn"))why.push("Ногоон төсөлд");
+ if(l.food&&!has("food"))why.push("Хүнс, ХАА-н үйлдвэрлэлд");
+ maxT=maxT||1;const n=Math.max(1,Math.min(Math.round(s.term),maxT));
+ const g=Math.min(l.grace?Math.min(...C.map(c=>l.grace[c]||0)):l.g||0,Math.floor(n/3)),P=s.amt,mid=(lo+hi)/2;
+ return{l,why,lo,hi,n,g,capped:n<Math.round(s.term),pLo:pmt(P,lo,n-g),pHi:pmt(P,hi,n-g),pMid:pmt(P,mid,n-g),ti:totInt(P,mid,n,g)};
+}
+const rate=x=>x.lo===x.hi?fmt(x.lo)+"%":fmt(x.lo)+"–"+fmt(x.hi)+"%";
+const label=q=>{const v=S[q.k];if(q.t==="wage"){const {n}=wageSum(S.wagef||{});return `${n?n+" хүн, ":""}сард ${f2(+S.wage||0)} сая ₮`}if(q.dk&&v==="")return "Мэдэхгүй";if(q.t==="list")return S.con.length?`${S.con.length} гэрээ, нийт ${fmt(S.con.reduce((a,c)=>a+(+c.a||0),0))} сая ₮`:"Байхгүй";if(q.t==="form"){if(q.k==="othf")return "сард "+f2(+S.oth||0)+" сая ₮";const c=ncOf(S);return "сард "+f2(c.staff+c.other)+" сая ₮"}if(q.t==="co")return S.co.name+", "+(S.age>=12?Math.floor(S.age/12)+" жил":S.age+" сар");if(q.t==="grid")return "оруулсан";if(q.t==="num")return fmt(v)+" "+q.u;if(q.t==="multi")return S[q.k].length?q.o.filter(o=>S[q.k].includes(o[0])).map(o=>o[1]).join("; "):"Аль нь ч биш";const o=q.o.find(o=>String(o[0])===String(v));return o?o[1]:""};
+const f2=v=>fmt(+v.toFixed(2));
+function showRes(){
+ $("how").hidden=true;
+ {const a=ageOf(S.co&&S.co.since);if(!isNaN(a))S.age=a}
+ $("wiz").hidden=true;$("res").hidden=false;document.body.classList.add("inres");save();setTimeout(()=>{const r=$("res").getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-12})});
+ const s=S,wf=wfOf(s),ms=months().map(r=>({s:r.s,m:r.m,w:r.w*wf})),o=+s.oth||0,d=+s.debt||0;
+ const eb=s.eb==="yes"?(()=>{const ys=ebYears(),mo=ys.reduce((a,r)=>a+r.mo,0);return [{s:ys.reduce((a,r,i)=>a+(num((s.ebg[i]||{}).s)||0),0)/1e6/mo,p:ys.reduce((a,r,i)=>a+(num((s.ebg[i]||{}).p)||0),0)/1e6/mo}]})():s.eb==="none"?[{s:0,p:0}]:null;
+ const dp=eb?0:1,ebS=eb?eb.reduce((a,r)=>a+r.s,0)/eb.length:0,ebP=eb?eb.reduce((a,r)=>a+r.p,0)/eb.length:0;
+ const left=ms.map(r=>r.s-r.m-r.w-o-d),bl=eb?ebS-Math.max(ebP,0)-ms.reduce((a,r)=>a+r.w,0)/12-o-d:0,sum=a=>a.reduce((x,y)=>x+y,0),avg=f=>sum(ms.map(f))/12;
+ const yl=sum(left),al=yl/12;
+ const all=L.map(l=>judge(l,s)),ok=all.filter(x=>!x.why.length).sort((a,b)=>a.pMid-b.pMid),bad=all.filter(x=>x.why.length);
+ const top=ok.length?ok[ok.length-1].pMid:1,seas=s.seas!=="no";
+ const qs=vis();
+ const aq=Q.filter(q=>(!ST2.has(q.k)||s.d2)&&(!q.only||q.only(s)));
+ let h=`<div class="ans" aria-label="Таны хариулт">${aq.map(q=>`<button type="button" data-k="${q.k}" title="Засах">${esc(q.s+": "+label(q))}</button>`).join("")}<button type="button" id="restart">Дахин эхлэх</button></div>`;
+ if(s.d2)h+=`<div class="nav"><button type="button" class="btn" id="pdf">PDF тайлан татах</button><button type="button" class="btn ghost" id="pack">Банкинд өгөх материал</button></div>`;
+ if(!s.d2)h+=`<div class="stage2"><h2>Банк таны бизнесийг яг яаж харах вэ?</h2><p>Нарийвчилсан тооцоонд И-баримт, нийгмийн даатгалын тайлан, дансны орлого, барьцааны үнэ, татварын өр, өсөлтийн төлөвлөгөөгөө оруулна. Ойролцоогоор 10 асуулт, 5–10 минут.</p>${s.paid?`<button type="button" class="btn" id="go2">Нарийвчилсан тооцоо хийх</button><div class="drop" id="drop"><p><b>Эсвэл тайлангаа файлаар нь оруулна уу</b></p><p class="meta">НД-7, И-баримтын тайлан, дансны хуулга. PDF, Excel, утсаар дарсан зураг ч болно. Файлыг уншаад устгана, хадгалахгүй.</p><label class="btn ghost">Файл сонгох<input type="file" id="upf" multiple accept=".pdf,.xlsx,.xls,.csv,image/*" hidden></label><p id="upmsg" class="meta"></p></div>`:`<p><b>Үнэ 29,900₮</b>, нэг удаа төлнө. Үр дүнг банкинд үзүүлж болох PDF тайлангаар авна.</p><button type="button" class="btn" data-pay="stage2">${(s.pend||{}).stage2?"Төлбөр шалгагдаж байна":"Төлбөр төлөх"}</button>`}</div>`;
+ h+=`<div class="cashbox"><div>${seas?"Борлуулалт, сарын дундаж":"Сарын борлуулалт"}<b>${f2(avg(r=>r.s))} сая ₮</b></div><div>− Бараа, түүхий эд<b>${f2(avg(r=>r.m))} сая ₮</b></div><div>− Цалин${wf>1?", ажил олгогчийн шимтгэлтэй":""}<b>${f2(avg(r=>r.w))} сая ₮</b></div><div>− Бусад тогтмол зардал<b>${fmt(o)} сая ₮</b></div><div>− Одоогийн зээл<b>${fmt(d)} сая ₮</b></div><div>= Зээл төлөхөд үлдэх${seas?", дундаж":""}<b class="${al>0?"ok":"no"}">${f2(al)} сая ₮</b></div></div>`;
+ if(eb){const rs=avg(r=>r.s),rm=avg(r=>r.m),gap=rs>0?1-ebS/rs:0;
+  h+=`<div class="season"><h2>Банк таны бизнесийг ингэж харна</h2><p class="meta">Банк, татварын алба зөвхөн И-баримтад бүртгэгдсэн орлого, зардлыг баталгаатайд тооцно. И-баримтын тоо нь таны оруулсан жилүүдийн сарын дундаж:</p><table class="cmp"><thead><tr><th></th><th>Таны хэлсэн</th><th>И-баримтаар</th></tr></thead><tbody><tr><th>Борлуулалт</th><td>${f2(rs)} сая ₮</td><td class="${ebS<rs*0.8?"no":""}">${f2(ebS)} сая ₮</td></tr><tr><th>Бараа, худалдан авалт</th><td>${f2(rm)} сая ₮</td><td>${f2(ebP)} сая ₮</td></tr><tr><th>Зээл төлөхөд үлдэх</th><td class="${al>0?"ok":"no"}">${f2(al)} сая ₮</td><td class="${bl>0?"ok":"no"}">${f2(bl)} сая ₮</td></tr></tbody></table>`;
+  if(s.eb==="none")h+=`<p class="warn">И-баримт гаргадаггүй бол банкны хувьд таны бизнес баталгаатай орлогогүй. Ихэнх бизнесийн зээлийн өргөдөл энэ шатандаа буцна.</p>`;
+  else if(ebP>ebS)h+=`<p class="warn">И-баримтаар худалдан авалт (${f2(ebP)} сая) борлуулалтаасаа (${f2(ebS)} сая) их байна. Банк үүнийг алдагдалтай бизнес гэж харна. Хувийн зардлаа компанийн нэр дээр И-баримтаар авдаг бол энэ нь бизнесийн зардал мэт харагдаж байгаа.</p>`;
+  else if(gap>0.2)h+=`<p class="warn">Борлуулалтын ${Math.round(gap*100)}% нь И-баримтад бүртгэгдээгүй байна.</p>`;
+  if(bl<=0||gap>0.2)h+=`<p>Татвар бага төлөх гэж орлогоо бүрэн бүртгэхгүй байх, хувийн худалдан авалтаа компанид бүртгэх нь татварын тайланд ашгийг багасгадаг. Гэхдээ банк яг тэр тайлан, И-баримтыг хардаг тул зээлийн боломжийг ч мөн адил хаадаг.</p><p>Зээл хүсэхээс өмнө 6–12 сар борлуулалтаа бүрэн И-баримтаар гаргаж эхэлбэл банкны харах орлого бодит түвшиндээ ойртоно.${ok.length?` Хамгийн бага төлбөртэй зээлийн хувьд сард дор хаяж <b>${f2(ok[0].pMid*1.25+Math.max(ebP,0)+avg(r=>r.w)+o+d)} сая ₮</b>-ийн борлуулалт И-баримтад харагдаж байх хэрэгтэй.`:""}</p>`;
+  h+=`</div>`}
+ if(s.hist==="bad")h+=`<div class="warn"><b>Хугацаа хэтэрсэн эсвэл чанаргүй зээлтэй үед банкууд шинэ зээл олгодоггүй.</b> Эхлээд тэр зээлээ хэвийн болгох хэрэгтэй.</div>`;
+ else if(s.hist==="late")h+=`<div class="warn">Өмнө нь хоцорч төлж байсан нь зээлийн мэдээллийн санд харагдана. Банк хүүг өндөр тогтоох эсвэл нэмэлт барьцаа шаардаж болно. Хоцролтын шалтгаанаа тайлбарлахад бэлэн байгаарай.</div>`;
+ if(s.colv!==""&&+s.colv<s.amt*1.2)h+=`<div class="warn">Барьцааны үнэ (${fmt(+s.colv)} сая ₮) зээлийн дүнгээс (${fmt(s.amt)} сая ₮) хангалттай давахгүй байна. Банк барьцааны үнээс бага дүнгээр зээл олгодог тул нэмэлт барьцаа эсвэл Зээлийн батлан даалтын сангийн (зээлийн 60% хүртэл) батлан даалт хэрэгтэй болж магадгүй.</div>`;
+ {const rs=avg(r=>r.s);if(s.bank!==""&&rs>0&&+s.bank<rs*0.5)h+=`<div class="warn">Дансаар сард ${fmt(+s.bank)} сая ₮ орж байгаа нь таны хэлсэн борлуулалтын (${f2(rs)} сая ₮) ${Math.round(+s.bank/rs*100)}% л байна. Банк ихэвчлэн дансаар орсон орлогоор зээл төлөх чадварыг тооцдог. Орлогоо компанийн дансаар авч эхлээрэй.</div>`}
+ if(s.hascon==="yes"&&s.con&&s.con.length){const cm=s.con.map(c=>({...c,m:conMonths(c),pm:(+c.a||0)/Math.max(1,conMonths(c))})),tot=cm.reduce((a,c)=>a+c.pm,0),bp=ok.length?ok[0].pMid:0;
+  h+=`<div class="season"><h2>Баталгаатай орлого: гэрээ, тендер</h2><table class="cmp"><thead><tr><th>Харилцагч</th><th>Төрөл</th><th>Нийт дүн</th><th>Хугацаа</th><th>Сард дунджаар</th></tr></thead><tbody>${cm.map(c=>`<tr><th>${esc(c.n)}</th><td>${esc(c.t)}</td><td>${fmt(+c.a)} сая ₮</td><td>${esc(c.s.replace("-","."))}–${esc(c.e.replace("-","."))} (${c.m} сар)</td><td>${f2(c.pm)} сая ₮</td></tr>`).join("")}</tbody></table><p>Гэрээт орлого сард дунджаар <b>${f2(tot)} сая ₮</b>${bp?`, энэ нь зээлийн сарын төлбөрийн (${f2(bp)} сая ₮) <b>${Math.round(tot/bp*100)}%</b>`:""}. Зээлийн материалд гэрээний хуулбарыг хавсаргана. Зарим банк гэрээний орлогыг барьцаалсан тусгай зээл олгодог.</p></div>`}
+ if(s.hasarr==="dk")h+=`<div class="warn">Татвар, нийгмийн даатгалд өртэй эсэхээ өргөдөл өгөхөөс өмнө шалгаарай. Банк заавал шалгадаг бөгөөд өртэй бол ихэвчлэн зээл олгодоггүй.</div>`;
+ if(s.hasarr==="yes"&&+s.arr>0)h+=`<div class="warn"><b>Татвар, нийгмийн даатгалын ${f2(+s.arr)} сая ₮-ийн өр байна.</b> Банк, Зээлийн батлан даалтын сан ихэвчлэн өргүй байхыг шаарддаг тул энэ өр зээлийг хааж магадгүй. Өргөдөл өгөхөөс өмнө өрөө барагдуулах, эсвэл зээлийн хэсгээр хаах боломж байгаа эсэхийг банкнаас тодруулна уу.</div>`;
+ if(s.reg==="none"||s.reg==="half")h+=`<div class="warn">Бүртгэлгүй ажилчдын цалин банкны тооцоонд харагдахгүй ч бодит зардал хэвээр. Зарим банк нийгмийн даатгалын жагсаалт шаарддаг тул ажилчдаа бүртгүүлэх нь зээл авахад ч тустай.</div>`;
+ if(al<=0)h+=`<div class="empty">Жилийн дунджаар зардлаа хасахад мөнгө үлдэхгүй байна. Банк ийм үед зээл олгох магадлал бага. Тоогоо дахин шалгана уу.</div>`;
+ if(ok.length){const b=ok[0],dd=al/b.pMid;h+=`<div class="best"><div><p><small>Хамгийн бага сарын төлбөр</small></p><p class="big">${f2(b.pMid)} сая ₮</p><p>${esc(b.l.b)} · ${esc(b.l.n)}</p></div><div><p><small>Хүү ${rate(b)} · ${b.n} сар${b.g?" · "+b.g+" сар чөлөөлөлт":""}</small></p><p><small>Нийт хүү ≈ ${fmt(+b.ti.toFixed(1))} сая ₮</small></p><p><small>Зээл төлөх чадвар ${dd.toFixed(2)} ${dd>=1.25?"(хангалттай)":"(1.25-аас бага)"}</small></p>${eb?`<p><small>Банкны тооцоогоор ${(bl/b.pMid).toFixed(2)}</small></p>`:""}</div></div>`;
+  if(seas){const p=b.pMid,short=left.map(v=>Math.max(0,p-v)),need=sum(short),bad3=left.map((v,i)=>[v,i]).filter(x=>x[0]<p).map(x=>MON[x[1]]),mx=Math.max(p,...left.map(v=>Math.abs(v)),0.01),neg=left.some(v=>v<0),base=neg?50:0,sc=neg?50:100;
+   h+=`<div class="season"><h2>${bad3.length?`${bad3.length} сард зээлийн төлбөрөөс бага мөнгө үлдэнэ`:"Сар бүр зээлийн төлбөрөө төлөх мөнгө үлдэнэ"}</h2><p class="meta">Сар бүрийн үлдэх мөнгө, хамгийн бага төлбөртэй зээлийн сарын төлбөр (${f2(p)} сая ₮)-тэй харьцуулсан байдал. Тасархай шугам нь зээлийн сарын төлбөр; ногоон багана төлбөрөө хангалттай төлөх сар, улаан нь дутах сар.</p><div class="mchart" role="img" aria-label="Сар бүрийн үлдэх мөнгө ба зээлийн төлбөр"><span class="zline" style="bottom:${base}%"></span><span class="pline" style="bottom:${(base+p/mx*sc).toFixed(1)}%"></span>${left.map((v,i)=>`<div class="mc"><i class="${v>=p?"okb":"nob"}" style="height:${Math.max(1,Math.abs(v)/mx*sc).toFixed(1)}%;${v<0?"top:50%":"bottom:"+base+"%"}" title="${MON[i]}: ${f2(v)} сая ₮"></i><span>${i+1}</span></div>`).join("")}</div>${need>0?`<p>Эдгээр сард (${bad3.join(", ")}) нийт <b>${f2(need)} сая ₮</b> дутна. Ашигтай саруудын илүүдлээс энэ хэмжээний нөөц хуримтлуулж байж төлбөр тасалдахгүй. Банкнаас улиралд тохирсон эргэн төлөлтийн хуваарь эсвэл үндсэн төлбөрийн чөлөөлөлт боломжтой эсэхийг асуугаарай.</p>`:""}<p class="meta">Жилийн нийт үлдэх мөнгө ${f2(yl)} сая ₮, жилийн зээлийн төлбөр ${f2(p*12)} сая ₮.</p></div>`}}
+ else h+=`<div class="empty">Таны хариултад тохирох зээл олдсонгүй. Доорх шалтгааныг хараад хариултаа засна уу.</div>`;
+ if(ok.length)h+=`<div class="season" id="sched"></div>`;
+ h+=ok.map((x,xi)=>{const dd=al/x.pMid;return`<div class="row"><div><div class="name"><a href="${esc(x.l.u)}" target="_blank" rel="noopener">${esc(x.l.b)} · ${esc(x.l.n)}</a></div><div class="meta">Хүү ${rate(x)} · ${x.n} сар${x.capped?" (дээд хугацаа)":""}${x.g?" · "+x.g+" сар чөлөөлөлт":""}</div><span class="tag">${esc(x.l.note)}</span> <button type="button" class="chip" data-sch="${xi}">Хуваарь харах</button></div><div class="bar" aria-hidden="true"><i style="width:${Math.max(4,x.pMid/top*100).toFixed(1)}%"></i></div><div class="pay"><b>${f2(x.pMid)} сая ₮</b><div>сард, ${f2(x.pLo)}–${f2(x.pHi)}</div><div>Нийт хүү ≈ ${fmt(+x.ti.toFixed(1))} сая ₮</div><span class="dscr ${dd>=1.25?"ok":"no"}">Төлөх чадвар ${dd.toFixed(2)}</span>${eb?`<div class="dscr ${bl/x.pMid>=1.25?"ok":"no"}">Банкны тооцоогоор ${(bl/x.pMid).toFixed(2)}</div>`:""}</div></div>`}).join("");
+ const un=U.filter(u=>u.p.some(x=>s.purp.includes(x)));if(un.length)h+=`<div class="season"><h2>Нөхцөлийг нь шалгаж амжаагүй ${un.length} зээл</h2><p class="meta">Таны зориулалтад тохирох эдгээр зээлийн нөхцөл банкны сайтаас уншигдаагүй. Холбоосоор орж эсвэл салбараас тодруулна уу.</p>${un.map(u=>`<div class="miss"><div><a href="${esc(u.u)}" target="_blank" rel="noopener">${esc(u.b)} · ${esc(u.n)}</a></div><div class="meta">Хүү, хугацааг тодруулах</div></div>`).join("")}</div>`;
+ if(bad.length)h+=`<details><summary>Тохирохгүй ${bad.length} зээл, шалтгаантай нь</summary>${bad.map(x=>`<div class="miss"><div><a href="${esc(x.l.u)}" target="_blank" rel="noopener">${esc(x.l.b)} · ${esc(x.l.n)}</a> <span class="meta">${rate(x)}</span></div><div class="why">${x.why.map(esc).join(" · ")}</div></div>`).join("")}</details>`;
+ $("res").innerHTML=h;RES={ok,left,ms,o,d,sa:avg(r=>r.s),ma:avg(r=>r.m),wa:avg(r=>r.w),al};if(SCH.i>=ok.length)SCH.i=0;renderSched();notes($("res"));
+}
+$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="pack"){if(!S.paid3){payDlg("stage3");return}buildPack();return}if(b.dataset.pay){payDlg(b.dataset.pay);return}
+ if(b.dataset.sch!==undefined){SCH.i=+b.dataset.sch;renderSched();$("sched").scrollIntoView({behavior:"smooth"});return}
+ if(b.dataset.st){SCH.t=b.dataset.st;renderSched();return}
+ if(b.id==="restart"){const pd=S.paid;S=JSON.parse(JSON.stringify(DEF));S.paid=pd;step=0;done=false;showQ();return}
+ if(b.id==="pdf"){buildReport();return}
+ if(b.id==="go2"){S.lvl=2;step=0;done=false;showQ();return}
+ if(b.dataset.k){S.lvl=ST2.has(b.dataset.k)?2:1;step=Math.max(0,vis().findIndex(q=>q.k===b.dataset.k));done=false;showQ()}});
+if(!Array.isArray(S.tags))S.tags=[];
+if(!S.newc||typeof S.newc!=="object")S.newc={};
+if(!S.wagef||typeof S.wagef!=="object")S.wagef={};
+if(!S.othf||typeof S.othf!=="object")S.othf={};
+if(new URLSearchParams(location.search).has("unlock"))S.paid=true;
+if(!S.co||typeof S.co!=="object")S.co={name:"",reg:"",since:""};
+if(!Array.isArray(S.purp))S.purp=S.purp?[S.purp]:[];
+if(!Array.isArray(S.grid)||S.grid.length!==4)S.grid=blank(4);
+if(!Array.isArray(S.gridm)||S.gridm.length!==12)S.gridm=blank(12);
+if(!Array.isArray(S.ebg))S.ebg=blank2(3);
+done?showRes():showQ();
+}
+</script>
+<script>
+const go=()=>{window.started=true;document.getElementById("how").hidden=true;const w=document.getElementById("wiz");w.hidden=false;scrollTo({top:0,behavior:"smooth"})};document.getElementById("start").onclick=go;document.getElementById("start2").onclick=go;
+document.getElementById("ex4").onclick=()=>document.getElementById("ex3").click();
+document.getElementById("ex3").onclick=()=>{const b=document.getElementById("ex");if(b){b.click();buildPack()}};
+setTimeout(poll,500);
+document.getElementById("ex2").onclick=()=>{const b=document.getElementById("ex");if(b)b.click()};
+</script>
+</body>
+</html>
