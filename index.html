@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Зээл харьцуулагч</title>
+<title>Бизнес туслах · Зээлийн материал 15 минутад</title>
+<meta name="description" content="Банкинд өгөх бизнес төлөвлөгөө, зээл хүсэх албан бичиг, бичиг баримтын жагсаалтыг асуултад хариулаад бэлдээрэй. Аль банкинд тохирохыг үнэгүй шалгана.">
+<meta property="og:title" content="Бизнес туслах · Банкинд өгөх зээлийн материалаа 15 минутад бэлд">
+<meta property="og:description" content="Банкинд өгөх бизнес төлөвлөгөө, зээл хүсэх албан бичиг, бичиг баримтын жагсаалтыг асуултад хариулаад бэлдээрэй. Аль банкинд тохирохыг үнэгүй шалгана.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="mn_MN">
 <meta name="claude:search" content="Монголын банк, сангуудын бизнесийн зээлийг харьцуулах алхам алхмаар асуулттай хэрэгсэл. Зориулалт, дүн, хугацаа, ажилласан хугацаа, барьцаа, улирлын эсвэл сарын борлуулалт, цалин ба зардлын энгийн асуултад хариулахад тохирох зээлүүдийг сарын төлбөрөөр эрэмбэлж, зээл төлөх чадвар (DSCR)-ыг тооцож, тохирохгүй зээлийн шалтгааныг харуулна. Зээлийн тооцоолуур, асуулга, хүүгийн харьцуулалт.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -128,6 +133,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 body:not(.inres) .notes{display:none}
 #how>.hero2+.how3{margin-top:40px}
 .up{font-size:14px;color:var(--mute);margin:-2px 0 4px}.btn.login{min-height:40px;padding:0 18px;font-size:15px}
+#pkdlg{border:0;border-radius:20px;padding:24px;max-width:560px;width:calc(100% - 32px);max-height:90vh;background:var(--bg);color:var(--ink)}#pkdlg::backdrop{background:rgb(0 0 0/.5)}#pkdlg h2{margin:0 0 4px}#pkdlg .sub{color:var(--mute);font-size:14px;margin:0 0 14px}#pkdlg fieldset{border:0;padding:0;margin:0 0 14px}#pkdlg legend{font-weight:700;margin-bottom:6px}#pkdlg label{display:block;font-size:14px;margin:0 0 10px}#pkdlg input,#pkdlg textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:inherit}#pkdlg textarea{min-height:72px;resize:vertical}#pkdlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pkdlg .inv{display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:6px;margin-bottom:6px}#pkdlg .inv input{margin:0}#pkdlg .err{color:#b42318;font-size:14px;min-height:18px}#pkdlg .acts{display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:-24px;background:var(--bg);padding:10px 0}@media(max-width:520px){#pkdlg .two{grid-template-columns:1fr}}
 #paydlg{border:0;border-radius:20px;padding:24px;max-width:380px;width:calc(100% - 32px);text-align:center;background:var(--bg);color:var(--ink)}#paydlg::backdrop{background:rgb(0 0 0/.5)}#paydlg .amt{font:700 34px "Inter Tight",sans-serif;margin:4px 0 12px;color:var(--green)}#paydlg img{border-radius:12px;background:#fff;padding:8px;image-rendering:pixelated}#paydlg ol{text-align:left;padding-left:20px}#paydlg .btn{width:100%;margin-top:8px}#paydlg .ph{display:grid;gap:6px;text-align:left;font-weight:600;margin:10px 0}#paydlg .ph input{font:inherit;font-size:18px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#paydlg .wait{background:var(--mist);border-radius:12px;padding:14px}
 .nav .btn.big{flex:1 1 auto;white-space:nowrap}
 [hidden]{display:none!important}
@@ -136,7 +142,7 @@ body:not(.inres) .notes{display:none}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap tb"><span class="brand"><i></i>Зээл харьцуулагч</span><button type="button" class="btn login" id="login">Нэвтрэх</button></div></div>
+<div class="topbar"><div class="wrap tb"><span class="brand"><i></i>Бизнес туслах</span><button type="button" class="btn login" id="login">Нэвтрэх</button></div></div>
 <header class="band hero"><div class="wrap">
 <div id="how">
 <section class="hero2"><div class="hin">
@@ -248,7 +254,7 @@ const blank2=n=>Array.from({length:n},()=>({s:"",p:""}));
 const num=v=>+String(v).replace(/[,\s₮]/g,"");
 const colsOf=q=>q.cols||COLS;
 const DEF={othf:{},wagef:{},hasarr:"",hascon:"",con:[],lvl:1,d2:false,paid:false,co:{name:"",reg:"",since:""},age:"",purp:[],own:30,amt:"",term:"",age:"",col:"",tags:[],reg:"",grow:"",gpct:"",gdelay:"",newc:{},resv:"",colv:"",hist:"",bank:"",ndrate:"",arr:"",eb:"",ebg:blank2(3),seas:"",sales:"",mat:"",wage:"",grid:blank(4),gridm:blank(12),oth:"",debt:""};
-const EX={hasarr:"no",hascon:"yes",con:[{n:"Номин супермаркет сүлжээ",t:"Гэрээ",a:180,s:"2026-01",e:"2027-12"},{n:"Нийслэлийн сургуулийн хоол",t:"Тендер",a:60,s:"2026-09",e:"2027-06"}],lvl:1,d2:true,co:{name:"Жишээ ХХК",reg:"1234567",since:"2023-06"},purp:["eq","veh","reno","work"],own:30,amt:120,term:36,age:24,col:"re",tags:["pos","food"],reg:"reg",grow:"yes",gpct:20,gdelay:6,newc:{staff:2,swage:1.2,mkt:0.8,trans:0.5},resv:10,colv:250,hist:"clean",bank:48,ndrate:22.8,arr:0,eb:"yes",ebg:[[470,250],[540,300],[575,310]].map(([a,b])=>({s:String(a*1e6),p:String(b*1e6)})),seas:"no",sales:52.65,mat:23.69,wage:8,wagef:{mode:"avg",n:8,avg:1,nreg:8,n2:8},grid:blank(4),gridm:blank(12),oth:9.5,othf:{rent:4,util:1.2,fuel:1.5,tel:0.3,tax:1.5,mkt:0.5,misc:0.5},debt:0};
+const EX={hasarr:"no",hascon:"yes",con:[{n:"Номин супермаркет сүлжээ",t:"Гэрээ",a:180,s:"2026-01",e:"2027-12"},{n:"Нийслэлийн сургуулийн хоол",t:"Тендер",a:60,s:"2026-09",e:"2027-06"}],lvl:1,d2:true,co:{name:"Жишээ ХХК",reg:"1234567",since:"2023-06"},purp:["eq","veh","reno","work"],own:30,amt:120,term:36,age:24,col:"re",tags:["pos","food"],reg:"reg",grow:"yes",gpct:20,gdelay:6,newc:{staff:2,swage:1.2,mkt:0.8,trans:0.5},resv:10,colv:250,hist:"clean",bank:48,ndrate:22.8,arr:0,eb:"yes",ebg:[[470,250],[540,300],[575,310]].map(([a,b])=>({s:String(a*1e6),p:String(b*1e6)})),seas:"no",sales:52.65,mat:23.69,wage:8,wagef:{mode:"avg",n:8,avg:1,nreg:8,n2:8},grid:blank(4),gridm:blank(12),oth:9.5,othf:{rent:4,util:1.2,fuel:1.5,tel:0.3,tax:1.5,mkt:0.5,misc:0.5},debt:0,pk:{act:"Хүнсний бүтээгдэхүүний үйлдвэрлэл, бөөний худалдаа",city:"Улаанбаатар",addr:"Баянзүрх дүүрэг, 26-р хороо, Энхтайваны өргөн чөлөө, 15-р байр, 3 тоот",ph:"9911 2233",em:"info@jishee.mn",dl:"Батболд",df:"Сараа",br:"Баянзүрх",sh:"Б.Сараа 60%\nД.Тэмүүлэн 40%",prod:"Хагас боловсруулсан мах, бууз, банш үйлдвэрлэж супермаркет, сургуулийн гал тогоонд нийлүүлдэг. Сард 18 орчим тонн бүтээгдэхүүн гаргадаг, 1 кг-ийн дундаж үнэ 14,000₮.",mkt:"Гол худалдан авагч: Номин супермаркет сүлжээ, нийслэлийн 12 сургуулийн гал тогоо. Өрсөлдөгч: 3–4 жижиг цех. Давуу тал: гэрээт нийлүүлэлт, өөрийн хөргүүртэй түгээлт.",inv:[{n:"Хүнсний үйлдвэрийн тоног төхөөрөмж",s:"Жишээ Техник ХХК",a:"95"},{n:"Хөргүүртэй түгээлтийн машин",s:"Жишээ Авто ХХК",a:"48"},{n:"Цехийн засвар",s:"Жишээ Барилга ХХК",a:"18.4"},{n:"Түүхий эдийн нөөц",s:"",a:"10"}]}};
 let S=JSON.parse(JSON.stringify(DEF)),step=0,done=false;
 try{const v=JSON.parse(localStorage.getItem("zeel-w2")||"null");if(v&&v.S){S=Object.assign(JSON.parse(JSON.stringify(DEF)),v.S);step=v.step|0;done=!!v.done}}catch(e){}
 const $=id=>document.getElementById(id);
@@ -370,7 +376,7 @@ const toB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(St
 async function upload(fl){const m=$("upmsg");if(!READ_URL){m.textContent="Файл унших үйлчилгээ удахгүй нээгдэнэ.";return}
  m.textContent=`${fl.length} файлыг уншиж байна. 1–2 минут болно...`;
  try{const files=await Promise.all([...fl].map(async f=>({name:f.name,type:f.type,data:await toB64(f)})));
-  const r=await fetch(READ_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:CID,files})}),j=await r.json();
+  const r=await fetch(READ_URL,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,files})}),j=await r.json();
   if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");applyDoc(j);
   m.textContent="Уншиж дууслаа. Бөглөгдсөн хариултуудаа шалгаад «Үргэлжлүүлэх» дарна уу."+(j.warnings&&j.warnings.length?" "+j.warnings.join(" "):"");
   setTimeout(()=>{S.lvl=2;step=0;done=false;showQ()},1500)}catch(e){m.textContent=e.message}}
@@ -384,25 +390,58 @@ function applyDoc(j){const M=v=>v==null?"":+(v/1e6).toFixed(2);
  save()}
 document.addEventListener("change",e=>{if(e.target.id==="upf"&&e.target.files.length)upload(e.target.files)});
 const PAY_URL="https://asia-east2-checkmypost.cloudfunctions.net/pay";// Firebase pay функцийн хаяг, deploy хийсний дараа бичнэ
-const CID=localStorage.getItem("zeel-cid")||(()=>{const c=crypto.randomUUID();localStorage.setItem("zeel-cid",c);return c})();
+const ANON=localStorage.getItem("zeel-cid")||(()=>{const c=crypto.randomUUID();localStorage.setItem("zeel-cid",c);return c})();let CID=ANON;
+async function hdr(){const u=window.zUser;return u?{Authorization:"Bearer "+await u.getIdToken()}:{}}
+async function syncPaid(){if(!PAY_URL||!window.zUser)return;try{const j=await (await fetch(PAY_URL+"?op=status&cid="+CID,{headers:await hdr()})).json();let ch=false;if(j.stage2==="approved"&&!S.paid){S.paid=true;ch=true}if(j.stage3==="approved"&&!S.paid3){S.paid3=true;ch=true}for(const k of ["stage2","stage3"])if(j[k]==="pending"&&!(S.pend||{})[k]){S.pend=Object.assign({},S.pend,{[k]:1});ch=true}if(ch){save();if(typeof done!=="undefined"&&done)showRes();poll()}}catch(e){}}
+window.onAuth=u=>{window.zUser=u;CID=u?"g_"+u.uid:ANON;const b=$("login");if(b){b.textContent=u?(u.displayName||u.email||"Бүртгэл").split(" ")[0]:"Нэвтрэх";b.title=u?u.email+" · дарж гарна":"Gmail-ээр нэвтрэх"}if(u)syncPaid()};
+document.addEventListener("click",async e=>{if(e.target.id!=="login")return;if(!window.zAuth){alert("Түр хүлээгээд дахин дарна уу.");return}if(window.zUser){if(confirm(window.zUser.email+" бүртгэлээс гарах уу?"))window.zAuth.logout()}else{try{await window.zAuth.login()}catch(err){if(err&&err.code!=="auth/popup-closed-by-user"&&err.code!=="auth/cancelled-popup-request")alert("Нэвтэрч чадсангүй. Дахин оролдоно уу.")}}});
 const PROD={stage2:[29900,"Нарийвчилсан тооцоо"],stage3:[69100,"Зээлийн материал"]};
-function payDlg(prod){const [amt,what]=PROD[prod];let d=$("paydlg");if(!d){d=document.createElement("dialog");d.id="paydlg";document.body.appendChild(d)}
+async function payDlg(prod){if(!window.zUser){if(!window.zAuth){alert("Түр хүлээгээд дахин дарна уу.");return}if(!confirm("Төлбөрөө аль ч төхөөрөмжөөс ашиглахын тулд эхлээд Gmail-ээрээ нэвтэрнэ үү."))return;try{await window.zAuth.login()}catch(e){return}if(!window.zUser)return;await syncPaid();if((prod==="stage2"&&S.paid)||(prod==="stage3"&&S.paid3)){if(done)showRes();return}}const [amt,what]=PROD[prod];let d=$("paydlg");if(!d){d=document.createElement("dialog");d.id="paydlg";document.body.appendChild(d)}
  const pend=(S.pend||{})[prod];
  d.innerHTML=`<form method="dialog"><h2>${esc(what)}</h2><p class="amt">${fmt(amt)}₮</p>${pend?`<p class="wait">Таны төлбөрийг шалгаж байна. Баталгаажмагц энэ хуудас өөрөө нээгдэнэ, хаавал дараа нь орж ирэхэд нээгдсэн байна.</p>`:`<img src="qpay.png" alt="QPay QR" width="220" height="220"><ol><li>Банкныхаа аппаар QR кодыг уншуулна.</li><li>Дүн дээр <b>${fmt(amt)}</b> гэж бичнэ.</li><li>Гүйлгээний утга дээр <b>утасны дугаараа</b> бичнэ.</li></ol><label class="ph">Утасны дугаар<input id="payph" inputmode="numeric" maxlength="8" placeholder="99112233" value="${esc(S.phone||"")}"></label><button type="button" class="btn" id="paid">Төлбөр төлсөн</button><p class="err" id="payerr"></p>`}<button class="btn ghost">Хаах</button></form>`;
  const b=d.querySelector("#paid");if(b)b.onclick=async()=>{const ph=$("payph").value.replace(/\D/g,"");if(ph.length!==8){$("payerr").textContent="Утасны дугаараа 8 оронтойгоор бичнэ үү.";return}
   if(!PAY_URL){$("payerr").textContent="Төлбөр хүлээн авах үйлчилгээ удахгүй нээгдэнэ.";return}
-  b.disabled=true;try{const r=await fetch(PAY_URL+"?op=claim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:CID,phone:ph,product:prod,company:(S.co||{}).name||""})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");
+  b.disabled=true;try{const r=await fetch(PAY_URL+"?op=claim",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,phone:ph,product:prod,company:(S.co||{}).name||""})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");
    S.phone=ph;S.pend=Object.assign({},S.pend,{[prod]:1});save();payDlg(prod);poll()}catch(e){$("payerr").textContent=e.message;b.disabled=false}};
  if(!d.open)d.showModal()}
 let pollT=null;
 async function poll(){clearTimeout(pollT);if(!PAY_URL||!S.pend||!Object.keys(S.pend).length)return;
- try{const j=await (await fetch(PAY_URL+"?op=status&cid="+CID)).json();let ch=false;
+ try{const j=await (await fetch(PAY_URL+"?op=status&cid="+CID,{headers:await hdr()})).json();let ch=false;
   for(const k of Object.keys(S.pend)){if(j[k]==="approved"){if(k==="stage2")S.paid=true;else S.paid3=true;delete S.pend[k];ch=true}else if(j[k]==="rejected"){delete S.pend[k];ch=true;alert("Төлбөр баталгаажсангүй. Гүйлгээгээ шалгаад дахин оролдоно уу.")}}
   if(ch){save();const d=$("paydlg");if(d&&d.open)d.close();if(done)showRes()}}catch(e){}
  pollT=setTimeout(poll,15000)}
+window.poll=poll;window.payDlg=payDlg;window.syncPaid=syncPaid;// async functions stay block-scoped, the later script needs them
+const PK0={act:"",city:"Улаанбаатар",addr:"",ph:"",em:"",dl:"",df:"",br:"",prod:"",mkt:"",inv:[{},{},{},{}],sh:""};
+const ini=(l,f)=>{l=(l||"").trim();f=(f||"").trim();return f?(l?l[0].toUpperCase()+"."+f:f):""};
+function shList(){return (S.pk&&S.pk.sh||"").split(/\n+/).map(t=>t.trim()).filter(Boolean)}
+function packDlg(){S.pk=Object.assign({},PK0,S.pk);const k=S.pk;if(!k.ph&&S.phone)k.ph=S.phone;if(!k.em&&window.zUser)k.em=window.zUser.email||"";
+ let d=$("pkdlg");if(!d){d=document.createElement("dialog");d.id="pkdlg";document.body.appendChild(d)}
+ const v=x=>esc(k[x]||""),inv=k.inv.concat([{},{},{},{}]).slice(0,4);
+ d.innerHTML=`<form method="dialog" id="pkf"><h2>Материалд орох мэдээлэл</h2><p class="sub">Бизнес төлөвлөгөө, албан бичиг, хурлын шийдвэрт шууд бичигдэнэ. Одоо мэдэхгүй зүйлээ хоосон орхивол хэвлэсний дараа гараар бичих зай үлдэнэ.</p>
+ <fieldset><legend>Компани</legend><label>Үйл ажиллагааны чиглэл *<input id="pk-act" placeholder="Жишээ: хүнсний бүтээгдэхүүний бөөний худалдаа" value="${v("act")}"></label>
+ <div class="two"><label>Хот, аймаг *<input id="pk-city" value="${v("city")}"></label><label>Утас *<input id="pk-ph" inputmode="tel" value="${v("ph")}"></label></div>
+ <label>Хаяг (дүүрэг, хороо, гудамж, байр, тоот) *<input id="pk-addr" autocomplete="street-address" value="${v("addr")}"></label><label>И-мэйл<input id="pk-em" type="email" value="${v("em")}"></label></fieldset>
+ <fieldset><legend>Гүйцэтгэх захирал</legend><div class="two"><label>Овог *<input id="pk-dl" value="${v("dl")}"></label><label>Нэр *<input id="pk-df" value="${v("df")}"></label></div></fieldset>
+ <fieldset><legend>Хувьцаа эзэмшигчид</legend><label>Мөр бүрт нэг хүн, овгийн эхний үсэг, нэр, хувь<textarea id="pk-sh" placeholder="Б.Болд 60%&#10;Д.Сараа 40%">${v("sh")}</textarea></label></fieldset>
+ <fieldset><legend>Бизнесийн тайлбар</legend><label>Ямар бүтээгдэхүүн, үйлчилгээ санал болгодог, үнэ, онцлог *<textarea id="pk-prod">${v("prod")}</textarea></label>
+ <label>Гол худалдан авагчид, өрсөлдөгчид, хаанаас борлуулдаг<textarea id="pk-mkt">${v("mkt")}</textarea></label></fieldset>
+ <fieldset><legend>Зээлээр юу авах вэ</legend><p class="sub" style="margin:0 0 6px">Үнийн санал, нэхэмжлэх байгаа бол. Дүнг сая ₮-өөр.</p>${inv.map((r,i)=>`<div class="inv"><input data-i="${i}" data-f="n" placeholder="Юу" value="${esc(r.n||"")}"><input data-i="${i}" data-f="s" placeholder="Нийлүүлэгч" value="${esc(r.s||"")}"><input data-i="${i}" data-f="a" inputmode="decimal" placeholder="сая ₮" value="${esc(r.a||"")}"></div>`).join("")}</fieldset>
+ <fieldset><legend>Банк</legend><label>Аль салбарт өгөх вэ<input id="pk-br" placeholder="Жишээ: Баянзүрх салбар" value="${v("br")}"></label></fieldset>
+ <p class="err" id="pkerr"></p><div class="acts"><button type="button" class="btn ghost" id="pkx">Хаах</button><button type="button" class="btn" id="pkgo">Материал гаргах</button></div></form>`;
+ d.querySelector("#pkx").onclick=()=>d.close();
+ d.querySelector("#pkgo").onclick=()=>{const g=id=>$(id).value.trim();
+  Object.assign(k,{act:g("pk-act"),city:g("pk-city"),addr:g("pk-addr"),ph:g("pk-ph"),em:g("pk-em"),dl:g("pk-dl"),df:g("pk-df"),sh:$("pk-sh").value.trim(),prod:g("pk-prod"),mkt:g("pk-mkt"),br:g("pk-br")});
+  k.inv=inv.map((_,i)=>{const o={};d.querySelectorAll(`.inv input[data-i="${i}"]`).forEach(e=>o[e.dataset.f]=e.value.trim());return o});
+  const miss=[["pk-act","үйл ажиллагааны чиглэл"],["pk-city","хот, аймаг"],["pk-addr","хаяг"],["pk-ph","утас"],["pk-dl","захирлын овог"],["pk-df","захирлын нэр"],["pk-prod","бүтээгдэхүүн, үйлчилгээ"]].find(([id])=>!g(id));
+  if(miss){$("pkerr").textContent="Банкны материалд заавал орох зүйл: "+miss[1]+".";$(miss[0]).focus();return}
+  if(k.ph.replace(/\D/g,"").length<8){$("pkerr").textContent="Утасны дугаараа бүтнээр нь бичнэ үү.";$("pk-ph").focus();return}
+  if(k.em&&!/^\S+@\S+\.\S+$/.test(k.em)){$("pkerr").textContent="И-мэйл хаяг буруу байна.";$("pk-em").focus();return}
+  const bad=k.inv.find(r=>r.a&&!(+r.a.replace(",",".")>0));if(bad){$("pkerr").textContent="Худалдан авах зүйлийн дүнг тоогоор (сая ₮) бичнэ үү.";return}
+  save();d.close();buildPack()};
+ if(!d.open)d.showModal()}
 function buildPack(){if(!RES||!RES.ok.length){alert("Тохирох зээл олдоогүй тул материал гаргах боломжгүй.");return}
  const R=$("rep"),c=S.co||{},d=new Date(),ds=`${d.getFullYear()} оны ${d.getMonth()+1} дүгээр сарын ${d.getDate()}`,x=RES.ok[SCH.i]||RES.ok[0],a=(x.lo+x.hi)/2,P=+S.amt,
- L_=k=>esc(label(Q.find(q=>q.k===k))),nm=esc(c.name||"________ ХХК"),f=S.wagef||{},{n}=wageSum(f),of=S.othf||{},bk=esc(x.l.b),
+ L_=k=>esc(label(Q.find(q=>q.k===k))),nm=esc(c.name||"________ ХХК"),f=S.wagef||{},{n}=wageSum(f),of=S.othf||{},bk=esc(({"Голомт":"Голомт банк","ХХБ":"Худалдаа хөгжлийн банк","Богд":"Богд банк","ЗБДС":"Зээлийн батлан даалтын сан"})[x.l.b]||x.l.b),bkG=/банк$/.test(bk)?bk+"ны":/сан$/.test(bk)?bk+"гийн":bk+"-ийн",isF=/сан$/.test(bk),bkA=isF?"Зээлийн батлан даалтын сангийн батлан даалттайгаар банкнаас":/банк$/.test(bk)?bk+"наас":bk+"-аас",K=Object.assign({},PK0,S.pk),purT=(()=>{const t=label(Q.find(q=>q.k==="purp")).split("; ").map((t,i)=>i?t.charAt(0).toLowerCase()+t.slice(1):t);return esc(t.length>1?t.slice(0,-1).join(", ")+" болон "+t.at(-1):t[0]||"")})(),F=(t,w)=>t?esc(t):(w===undefined?B:w),dir=ini(K.dl,K.df),sh=shList(),one=sh.length===1,shName=t=>t.replace(/\s*\d+([.,]\d+)?\s*%\s*$/,""),inv=(K.inv||[]).filter(r=>r.n||r.a),invT=inv.reduce((t,r)=>t+(+String(r.a||0).replace(",",".")||0),0),
  lft=RES.sa-RES.ma-RES.wa-RES.o-RES.d,dscr=lft/x.pMid,ownP=parseFloat(label(Q.find(q=>q.k==="own")))||0,ownA=ownP?P*ownP/(100-ownP):0,
  con=S.hascon==="yes"&&S.con&&S.con.length?S.con:[],conM=con.reduce((t,k)=>t+(+k.a||0)/Math.max(1,conMonths(k)),0),
  tr=(a,b)=>`<tr><th>${a}</th><td>${b}</td></tr>`,B="<span class=\"fill\">&nbsp;</span>",nt=t=>`<p class="note">${t}</p>`;let sn=0;const H=t=>`<h2>${["I","II","III","IV","V","VI","VII","VIII"][sn++]}. ${t}</h2>`;
@@ -412,22 +451,22 @@ function buildPack(){if(!RES||!RES.ok.length){alert("Тохирох зээл о�
  if(S.seas&&S.seas!=="no")risks.push(["Зах зээлийн","Борлуулалт улирлаас хамаарч хэлбэлздэг","Сул саруудын төлбөрийг өндөр борлуулалттай саруудын нөөцөөс төлнө"]);
  risks.push(["Зах зээлийн","Борлуулалт төлөвлөснөөс буурах","Нөөц сан байгуулах, гэрээт харилцагчаа нэмэх"],["Үйл ажиллагааны","Бараа, түүхий эдийн үнэ өсөх","Нийлүүлэгчтэй урт хугацааны гэрээ байгуулах"]);
  if(con.length)risks.push(["Санхүүгийн","Гэрээт харилцагчийн төлбөр хоцрох","Гэрээнд төлбөрийн хугацаа, алданги тусгах"]);
- R.innerHTML=`<div class="cover">${c.logo?`<img src="${c.logo}" alt="" class="clogo">`:""}<p class="cco">${nm}</p><h1>Бизнес төлөвлөгөө</h1><p>${L_("purp")} төсөл</p>
- <table class="ctab">${tr("Төсөл хэрэгжүүлэгч",nm)}${tr("Төслийн нийт өртөг",fmt(+(P+ownA).toFixed(1))+" сая ₮")}${tr("Хүсэж буй зээл",fmt(P)+" сая ₮, "+x.n+" сар")}${tr("Санхүүжүүлэгч",bk)}${tr("Боловсруулсан",ds)}</table></div>
+ R.innerHTML=`<div class="cover">${c.logo?`<img src="${c.logo}" alt="" class="clogo">`:""}<p class="cco">${nm}</p><h1>Бизнес төлөвлөгөө</h1><p>${purT} төсөл</p>
+ <table class="ctab">${tr("Төсөл хэрэгжүүлэгч",nm)}${tr("Төслийн нийт өртөг",fmt(+(P+ownA).toFixed(1))+" сая ₮")}${tr("Хүсэж буй зээл",fmt(P)+" сая ₮, "+x.n+" сар")}${tr("Санхүүжүүлэгч",isF?"Арилжааны банк, Зээлийн батлан даалтын сангийн батлан даалттай":bk)}${tr("Боловсруулсан",ds)}</table></div>
 
- <div class="pg"><table class="ltr"><tr><td>${nm}<br>Регистр: ${esc(c.reg||"_______")}<br>Хаяг: ${B}<br>Утас: ${B}</td><td style="text-align:right">${bk}-ны ${B}<br>салбарын захиралд</td></tr></table>
+ <div class="pg"><table class="ltr"><tr><td>${nm}<br>Регистр: ${esc(c.reg||"_______")}<br>Хаяг: ${F([K.city,K.addr].filter(Boolean).join(", "))}<br>Утас: ${F(K.ph)}${K.em?`<br>И-мэйл: ${esc(K.em)}`:""}</td><td style="text-align:right">${isF?B+" банкны":bkG} ${K.br?esc(K.br.replace(/\s*салбар(ын)?\s*$/i,""))+" ":B+"<br>"}салбарын захиралд</td></tr></table>
  <p>${ds} · Дугаар ${B}</p><h2 style="text-align:center">Зээл хүсэх тухай</h2>
- <p>${nm} нь ${esc((c.since||"").slice(0,4))} оноос хойш үйл ажиллагаа явуулж байна. ${L_("purp")} зорилгоор ${fmt(P)} сая төгрөгийн зээлийг ${x.n} сарын хугацаатай, «${esc(x.l.n)}» бүтээгдэхүүнээр олгож өгнө үү.</p>
+ <p>${nm} нь ${esc((c.since||"").slice(0,4))} оноос хойш үйл ажиллагаа явуулж байна. ${purT} зорилгоор ${fmt(P)} сая төгрөгийн зээлийг ${x.n} сарын хугацаатай, «${esc(x.l.n)}» ${isF?"хөтөлбөрийн дагуу Зээлийн батлан даалтын сангийн батлан даалттайгаар":"бүтээгдэхүүнээр"} олгож өгнө үү.</p>
  <p>Зээлийг үйл ажиллагааны орлогоосоо сар бүр ${f2(x.pMid)} сая төгрөгөөр эргүүлэн төлнө.${x.g?` Эхний ${x.g} сард үндсэн төлбөрөөс чөлөөлж, зөвхөн хүү төлөхийг хүсье.`:""} Зээлийн барьцаанд ${L_("col").toLowerCase()}${+S.colv?` (ойролцоо үнэ ${fmt(+S.colv)} сая ₮)`:""} тавина.</p>
  <p>Хавсралт: бизнес төлөвлөгөө, бичиг баримтын жагсаалтын дагуу.</p>
- <p style="margin-top:40px">Гүйцэтгэх захирал ${B} /${B}/<br><small>Тамга</small></p></div>
+ <p style="margin-top:40px">Гүйцэтгэх захирал ${B} /${F(dir)}/<br><small>Тамга</small></p></div>
 
- <div class="pg">${H("Ерөнхий мэдээлэл")}<table class="cmp">${tr("Аж ахуйн нэгжийн нэр",nm)}${tr("Регистрийн дугаар",esc(c.reg||""))}${tr("Үүсгэн байгуулагдсан",esc((c.since||"").replace("-",".")))}${tr("Үйл ажиллагааны чиглэл",B)}${tr("Хаяг",B)}${tr("Гүйцэтгэх захирал, холбоо барих",B)}${tr("Ажиллагсдын тоо",n?n+" хүн":B)}${tr("Зээлийн түүх",L_("hist"))}</table>
- ${H("Бүтээгдэхүүн, үйлчилгээ")}<p>Үйлдвэрлэдэг бүтээгдэхүүн эсвэл үзүүлдэг үйлчилгээ, үнэ, онцлог: ${B}${B}</p>
- ${H("Зах зээл, борлуулалт")}<p>Гол худалдан авагчид, өрсөлдөгчид, борлуулалтын суваг: ${B}${B}</p>
+ <div class="pg">${H("Ерөнхий мэдээлэл")}<table class="cmp">${tr("Аж ахуйн нэгжийн нэр",nm)}${tr("Регистрийн дугаар",esc(c.reg||""))}${tr("Үүсгэн байгуулагдсан",esc((c.since||"").replace("-",".")))}${tr("Үйл ажиллагааны чиглэл",F(K.act))}${tr("Хаяг",F([K.city,K.addr].filter(Boolean).join(", ")))}${tr("Гүйцэтгэх захирал, холбоо барих",dir?esc(dir)+", "+esc(K.ph)+(K.em?", "+esc(K.em):""):B)}${sh.length?tr("Хувьцаа эзэмшигчид",sh.map(esc).join("<br>")):""}${tr("Ажиллагсдын тоо",n?n+" хүн":B)}${tr("Зээлийн түүх",L_("hist"))}</table>
+ ${H("Бүтээгдэхүүн, үйлчилгээ")}${K.prod?`<p>${esc(K.prod).replace(/\n/g,"<br>")}</p>`:`<p>Үйлдвэрлэдэг бүтээгдэхүүн эсвэл үзүүлдэг үйлчилгээ, үнэ, онцлог: ${B}${B}</p>`}
+ ${H("Зах зээл, борлуулалт")}${K.mkt?`<p>${esc(K.mkt).replace(/\n/g,"<br>")}</p>`:`<p>Гол худалдан авагчид, өрсөлдөгчид, борлуулалтын суваг: ${B}${B}</p>`}
  ${con.length?`<table class="cmp"><thead><tr><th>Харилцагч</th><th>Гэрээ/тендер</th><th>Нийт дүн</th><th>Хугацаа</th></tr></thead><tbody>${con.map(k=>`<tr><th>${esc(k.n)}</th><td>${esc(k.t)}</td><td>${fmt(+k.a)} сая ₮</td><td>${esc((k.s||"").replace("-","."))}–${esc((k.e||"").replace("-","."))}</td></tr>`).join("")}</tbody></table>${nt(`Байгуулсан гэрээ, ялсан тендерээр баталгаатай орж ирэх орлого. Сард дунджаар ${f2(conM)} сая ₮ нь зээлийн сарын төлбөрийн ${Math.round(conM/x.pMid*100)}%-тай тэнцэнэ. Гэрээний хуулбарыг хавсаргав.`)}`:""}
 
- ${H("Хөрөнгө оруулалтын төлөвлөгөө")}<table class="cmp"><thead><tr><th>Зарцуулалт</th><th>Нийлүүлэгч</th><th>Дүн, сая ₮</th></tr></thead><tbody>${"<tr><td>&nbsp;</td><td></td><td></td></tr>".repeat(4)}<tr><th>Нийт</th><td></td><td><b>${fmt(+(P+ownA).toFixed(1))}</b></td></tr></tbody></table>
+ ${H("Хөрөнгө оруулалтын төлөвлөгөө")}<table class="cmp"><thead><tr><th>Зарцуулалт</th><th>Нийлүүлэгч</th><th>Дүн, сая ₮</th></tr></thead><tbody>${inv.length?inv.map(r=>`<tr><td>${F(r.n)}</td><td>${F(r.s,"")}</td><td>${r.a?f2(+String(r.a).replace(",",".")):B}</td></tr>`).join(""):"<tr><td>&nbsp;</td><td></td><td></td></tr>".repeat(4)}<tr><th>Нийт</th><td></td><td><b>${invT?f2(invT):fmt(+(P+ownA).toFixed(1))}</b></td></tr></tbody></table>${invT&&Math.abs(invT-(P+ownA))>0.05?nt(`Худалдан авах зүйлсийн нийт дүн ${f2(invT)} сая ₮ нь төслийн өртөг ${f2(P+ownA)} сая ₮-тэй (зээл + өөрийн хөрөнгө) таарахгүй байна. Банкинд өгөхөөс өмнө аль нэгийг нь засаарай.`):""}
  <table class="cmp"><thead><tr><th>Санхүүжилтийн эх үүсвэр</th><th>Дүн, сая ₮</th><th>Хувь</th></tr></thead><tbody><tr><td>Банкны зээл</td><td>${fmt(P)}</td><td>${100-ownP}%</td></tr><tr><td>Өөрийн хөрөнгө</td><td>${f2(ownA)}</td><td>${ownP}%</td></tr></tbody></table>
  ${nt("Эхний хүснэгтэд зээлээр юу худалдан авахаа үнийн санал, нэхэмжлэхийн дагуу бөглөнө. Хоёр дахь нь төслийн мөнгө хаанаас гарахыг харуулна. Банк өөрийн хөрөнгийн оролцоо 10–30% байхыг шаарддаг.")}
 
@@ -445,12 +484,12 @@ function buildPack(){if(!RES||!RES.ok.length){alert("Тохирох зээл о�
  "Сүүлийн 2 жилийн санхүүгийн тайлан (e-balance.mn-д баталгаажсан)","Сүүлийн 6–12 сарын дансны хуулга","Татварын өргүй тодорхойлолт (e-tax.mta.mn)","Нийгмийн даатгалын шимтгэлийн өргүй тодорхойлолт, НД-7",
  "И-баримтын борлуулалт, худалдан авалтын тайлан",...(con.length?["Гэрээ, тендерийн хуулбар"]:[]),"Барьцаа хөрөнгийн гэрчилгээ, үнэлгээ","Үйл ажиллагааны байрны түрээсийн гэрээ эсвэл өмчлөлийн гэрчилгээ","Тусгай зөвшөөрөл (шаардлагатай бол)","Зарцуулалтын үнийн санал, нэхэмжлэх"
  ].map(t=>`<tr><td style="width:28px">☐</td><td>${t}</td></tr>`).join("")}</tbody></table>
- ${nt(`Банк бүр нэмэлт бичиг баримт шаардаж болно. Өргөдөл өгөхөөс өмнө ${bk}-ны зээлийн ажилтнаас жагсаалтыг баталгаажуулна уу.`)}</div>
+ ${nt(`Банк бүр нэмэлт бичиг баримт шаардаж болно. Өргөдөл өгөхөөс өмнө ${isF?"банкны":bkG} зээлийн ажилтнаас жагсаалтыг баталгаажуулна уу.`)}</div>
 
- <div class="pg"><h2 style="text-align:center">${nm}-ийн хувьцаа эзэмшигчдийн хурлын шийдвэр</h2><p style="text-align:center">${ds} · Дугаар ${B} · Улаанбаатар хот</p>
+ <div class="pg"><h2 style="text-align:center">${nm}-ийн ${one?"хувьцаа эзэмшигчийн шийдвэр":"хувьцаа эзэмшигчдийн хурлын шийдвэр"}</h2><p style="text-align:center">${ds} · Дугаар ${B} · ${esc(/аймаг|хот|сум/i.test(K.city)?K.city:(K.city||"Улаанбаатар")+" хот")}</p>
  <p style="text-align:center"><b>Зээл авах тухай</b></p><p>Компанийн тухай хууль, компанийн дүрмийг үндэслэн ШИЙДВЭРЛЭХ нь:</p>
- <ol><li>${bk}-наас ${fmt(P)} сая төгрөгийн зээлийг ${x.n} сарын хугацаатай авахыг зөвшөөрсүгэй.</li><li>Зээлийн барьцаанд ${L_("col").toLowerCase()} барьцаалахыг зөвшөөрсүгэй.</li><li>Зээлийн болон барьцааны гэрээнд гарын үсэг зурах эрхийг гүйцэтгэх захирал ${B}-д олгосугай.</li></ol>
- <p style="margin-top:40px">Хувьцаа эзэмшигч ${B} /${B}/<br><br>Хувьцаа эзэмшигч ${B} /${B}/</p></div>`;
+ <ol><li>${bkA} ${fmt(P)} сая төгрөгийн зээлийг ${x.n} сарын хугацаатай авахыг зөвшөөрсүгэй.</li><li>Зээлийн барьцаанд ${L_("col").toLowerCase()} барьцаалахыг зөвшөөрсүгэй.</li><li>Зээлийн болон барьцааны гэрээнд компанийг төлөөлж гүйцэтгэх захирал ${dir?esc(dir):B} гарын үсэг зурахыг зөвшөөрсүгэй.</li></ol>
+ <p style="margin-top:40px">${(sh.length?sh:["",""]).map(t=>`Хувьцаа эзэмшигч ${B} /${t?esc(shName(t)):B}/`).join("<br><br>")}</p></div>`;
  window.print()}
 function notes(root){const add=(el,t)=>{if(el&&!(el.nextElementSibling&&el.nextElementSibling.classList.contains("note")))el.insertAdjacentHTML("afterend",`<p class="note">${t}</p>`)};
  add(root.querySelector(".cashbox"),"<b>Үүнийг яаж унших вэ:</b> сард орж ирэх борлуулалтаас бараа, цалин, бусад зардал, одоогийн зээлээ хасахад үлдэх мөнгө. Шинэ зээлийн сарын төлбөр энэ дүнгийн 80%-аас хэтрэхгүй байвал банк «төлөх чадвартай» гэж үздэг.");
@@ -558,7 +597,7 @@ function showRes(){
  if(bad.length)h+=`<details><summary>Тохирохгүй ${bad.length} зээл, шалтгаантай нь</summary>${bad.map(x=>`<div class="miss"><div><a href="${esc(x.l.u)}" target="_blank" rel="noopener">${esc(x.l.b)} · ${esc(x.l.n)}</a> <span class="meta">${rate(x)}</span></div><div class="why">${x.why.map(esc).join(" · ")}</div></div>`).join("")}</details>`;
  $("res").innerHTML=h;RES={ok,left,ms,o,d,sa:avg(r=>r.s),ma:avg(r=>r.m),wa:avg(r=>r.w),al};if(SCH.i>=ok.length)SCH.i=0;renderSched();notes($("res"));
 }
-$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="pack"){if(!S.paid3){payDlg("stage3");return}buildPack();return}if(b.dataset.pay){payDlg(b.dataset.pay);return}
+$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="pack"){if(!S.paid3){payDlg("stage3");return}packDlg();return}if(b.dataset.pay){payDlg(b.dataset.pay);return}
  if(b.dataset.sch!==undefined){SCH.i=+b.dataset.sch;renderSched();$("sched").scrollIntoView({behavior:"smooth"});return}
  if(b.dataset.st){SCH.t=b.dataset.st;renderSched();return}
  if(b.id==="restart"){const pd=S.paid;S=JSON.parse(JSON.stringify(DEF));S.paid=pd;step=0;done=false;showQ();return}
@@ -584,6 +623,14 @@ document.getElementById("ex4").onclick=()=>document.getElementById("ex3").click(
 document.getElementById("ex3").onclick=()=>{const b=document.getElementById("ex");if(b){b.click();buildPack()}};
 setTimeout(poll,500);
 document.getElementById("ex2").onclick=()=>{const b=document.getElementById("ex");if(b)b.click()};
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyAJiqTkqhF1rn0lsH0sOC6yWpJevclTOyA",authDomain:"checkmypost.firebaseapp.com",projectId:"checkmypost",appId:"1:988264811002:web:8e867d987de856ed693c43"});
+const auth=getAuth(app),gp=new GoogleAuthProvider();gp.setCustomParameters({prompt:"select_account"});
+window.zAuth={login:async()=>{try{await signInWithPopup(auth,gp)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")return signInWithRedirect(auth,gp);throw e}},logout:()=>signOut(auth)};
+onAuthStateChanged(auth,u=>window.onAuth&&window.onAuth(u));
 </script>
 </body>
 </html>
