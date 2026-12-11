@@ -201,6 +201,12 @@ body:not(.inres) .notes{display:none}
 .badge::before{content:"▲ ";color:#4ade9a;font-size:.8em}
 .note{border-left-width:3px}
 .stp{border-top:3px solid var(--green)!important}
+.cosec{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff}.cosec>summary{cursor:pointer;padding:12px 14px;font-weight:700}.cosec>div{padding:0 14px 14px}
+.cot{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.cot th,.cot td{border-top:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}.cot thead th{background:#f4f7f5}.cot small,.cod small,ul.chk small{display:block;color:#6b7280;font-size:12px;margin-top:3px}
+.cod li,.cos li{margin:8px 0}.cod span,.cos span{display:block}.coq label,.cof label{display:block;margin:4px 0}.coq label{display:inline-block;margin-right:14px}
+.cof input,.cof textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:3px}.cog{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lnk{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;cursor:pointer;font:inherit}.copaper{border:1px solid var(--line);padding:18px;margin-top:10px;font-family:"Times New Roman",serif;max-height:420px;overflow:auto;background:#fff}
+@media(max-width:600px){.cot tbody th{font-size:12px;hyphens:auto;word-break:break-word}.cog{grid-template-columns:1fr}.cot{font-size:13px}.cot th,.cot td{padding:6px 4px}}
 </style>
 </head>
 <body>
@@ -211,7 +217,7 @@ body:not(.inres) .notes{display:none}
 <p class="badge"><b>Жижиг, дунд бизнес эрхлэгчдэд</b> зориулсан туслах</p>
 <h1>Бизнесийн тань ажилд <span class="hl">бид туслана</span></h1>
 <p class="lead">Зээл авах, тайлангаа гаргах, татварын асуулт гэх мэт бизнес эрхлэхэд тулгардаг ажлуудад тусална. Санаа зоволтгүй: мэргэжлийн мэдлэггүй ч ойлгохоор энгийн үгээр тайлбарлаад, хамтдаа алхам алхмаар хийнэ. Цаашид маркетинг зэрэг бусад ажилд туслах хэрэгслүүд нэмэгдэнэ.</p>
-<div class="nav"><button type="button" class="btn big" data-grp="grp-loan">Зээлийн материал бэлдэх</button><button type="button" class="btn big" data-grp="grp-rep">Тайлангаа гаргах</button><button type="button" class="btn ghost big" data-open="ask">Асуух, код хайх</button><button type="button" id="ex2" hidden></button></div><p id="resume" class="resume" hidden></p>
+<div class="nav"><button type="button" class="btn big" data-grp="grp-loan">Зээлийн материал бэлдэх</button><button type="button" class="btn big" data-grp="grp-rep">Тайлангаа гаргах</button><button type="button" class="btn ghost big" data-grp="grp-co">Компани байгуулах</button><button type="button" class="btn ghost big" data-open="ask">Асуух, код хайх</button><button type="button" id="ex2" hidden></button></div><p id="resume" class="resume" hidden></p>
 <ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Мэргэжлийн мэдлэг шаардлагагүй</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Хуулийн заалттай, ойлгомжтой тайлбар</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Асуух, код хайх нь үнэгүй</span></li></ul>
 </div></section>
 <section class="how3"><h2>Хэрхэн ажилладаг вэ</h2><div class="s3">
@@ -234,6 +240,10 @@ body:not(.inres) .notes{display:none}
 <details class="grp" id="grp-rep"><summary><span><b>Тайлангаа гаргах</b><span>Жилийн санхүүгийн тайлан, татвар, нийгмийн даатгалын тайлангаа зөв гаргана</span></span></summary><div class="steps">
 <div class="stp"><span class="tg">49,900₮</span><span class="vat">НӨАТ-тай баримт олгоно</span><h3>Санхүүгийн тайлан гаргах</h3><p>Борлуулалт, худалдан авалт, цалин, дансны үлдэгдлээ бөглөхөд e-balance-д илгээх жилийн санхүүгийн тайлан бэлэн болно. Тоо бүрийг хаанаас олохыг тайлбарлаж, элэгдэл, барааны өртөг, орлогын албан татварыг өөрөө тооцно.</p><p class="exn"><b>Жишээ:</b> 2022 оны 6-р сард 30 сая ₮-өөр авсан тоног төхөөрөмжийн 2025 оны элэгдэл 3 сая ₮, хуримтлагдсан элэгдэл 10.5 сая ₮ гэж тооцоод тайландаа тусгана.</p><p class="lbl">Та авна</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Санхүүгийн байдлын, орлогын, өмчийн өөрчлөлтийн, мөнгөн гүйлгээний тайлан</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Баланс тэнцэхгүй бол шалтгаан, засах арга</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Тодруулга, e-balance-д оруулах заавар бүхий PDF</span></li></ul><div class="nav"><button type="button" class="btn" id="fgo">Тайлангаа гаргах</button><button type="button" class="btn ghost" id="fgex">Жишээ үзэх</button></div></div>
 <div class="stp"><span class="tg">Үнэгүй</span><h3>Татвар, НДШ-ийн тайлан бөглөх заавар</h3><p>ТТ-02, ТТ-03а (НӨАТ), НД-7, ТТ-11, ТТ-13, ТТ-23 зэрэг тайланг алхам алхмаар, жишээ тоотой тайлбарлана. Тооцоолуураар татвараа өөрөө бодно.</p><p>Илгээхээс өмнө хамгийн их гардаг алдааг шалгах жагсаалт бий.</p><div class="nav"><button type="button" class="btn" id="fgguide">Заавар үзэх</button><button type="button" class="btn ghost" data-open="chk">Илгээхээс өмнө шалгах</button></div></div>
+</div></details>
+<details class="grp" id="grp-co"><summary><span><b>Компани байгуулах</b><span>ХХК байгуулах уу, хувиараа эрхлэх үү, ямар бичиг баримт хэрэгтэй, дүрмээ хэрхэн бэлдэх вэ · үнэгүй</span></span></summary><div class="steps">
+<div class="stp"><span class="tg">Үнэгүй</span><h3>Давуу, сул тал, бичиг баримт</h3><p>ХХК болон хувиараа эрхлэхийн ялгааг энгийнээр харьцуулна: өр хариуцах, татвар, зээл авах. 3 асуултад хариулбал аль нь танд тохирохыг хэлнэ.</p><p>Бүрдүүлэх 7 баримт бичиг, e-Mongolia-гаар бүртгүүлэх алхмууд.</p><div class="nav"><button type="button" class="btn" data-open="co">Үзэх</button></div></div>
+<div class="stp"><span class="tg">Үнэгүй</span><h3>Шийдвэр, дүрмээ бэлдэх</h3><p>Компанийн нэр, хаяг, эзэд, хөрөнгөө оруулахад үүсгэн байгуулах шийдвэр, компанийн дүрэм хуулийн шаардлагын дагуу бэлэн болно. Word-оор татаж, хэвлэнэ.</p><div class="nav"><button type="button" class="btn" data-open="co" data-cosel="gen">Бэлдэх</button></div></div>
 </div></details>
 <details class="grp" id="grp-help"><summary><span><b>Асуух, код хайх</b><span>Ямар код сонгох, НӨАТ төлөх эсэх зэрэг асуултдаа энгийн хариулт авна · үнэгүй</span></span></summary><div class="steps">
 <div class="stp"><span class="tg">Үнэгүй</span><h3>Асуух</h3><p>«Би сургалт явуулдаг, НӨАТ төлөх үү?» гэх мэтээр асуултаа энгийнээр бичнэ. Хуулийн шалгасан заалтад үндэслэн ойлгомжтой хариулна.</p><div class="nav"><button type="button" class="btn" data-open="ask">Асуух</button></div></div>
@@ -848,7 +858,7 @@ function fgOut(){const R=fgCalc(),T=fgTables(R,!fgPaid()),F=fgFlags(R),nm={red:"
  <details class="howto"><summary>Орлогын албан татварыг яаж тооцов?</summary>${fgNotes(R)}</details>
  ${fgPaid()?`<div class="nav"><button type="button" class="btn" id="fgpdf">PDF татах</button></div>`:""}`}
 // ===== Тайлан бөглөх заавар (үнэгүй) =====
-const GTABS=[["ask","Асуух"],["code","Код хайх"],["chk","Илгээхээс өмнө шалгах"],["fs","Санхүүгийн тайлан"],["cit","ТТ-02 ААНОАТ"],["vat","ТТ-03а НӨАТ"],["si","НД-7 НДШ"],["pit","ТТ-11 Цалингийн татвар"],["wh","ТТ-13 Суутган татвар"],["prop","ТТ-23 Үл хөдлөх"],["env","Ус, агаарын төлбөр"],["tp","VSHT-01 Үнэ шилжилт"],["cal","Тайлангийн хуанли"]];
+const GTABS=[["ask","Асуух"],["code","Код хайх"],["chk","Илгээхээс өмнө шалгах"],["co","Компани байгуулах"],["fs","Санхүүгийн тайлан"],["cit","ТТ-02 ААНОАТ"],["vat","ТТ-03а НӨАТ"],["si","НД-7 НДШ"],["pit","ТТ-11 Цалингийн татвар"],["wh","ТТ-13 Суутган татвар"],["prop","ТТ-23 Үл хөдлөх"],["env","Ус, агаарын төлбөр"],["tp","VSHT-01 Үнэ шилжилт"],["cal","Тайлангийн хуанли"]];
 function pitY(a,y){const B=y==="2028"?[[9504e3,0],[24e6,.01],[120e6,.10],[180e6,.15],[1/0,.20]]:y==="2027"?[[9504e3,0],[120e6,.10],[180e6,.15],[1/0,.20]]:[[120e6,.10],[180e6,.15],[1/0,.20]];let t=0,lo=0;for(const[hi,r]of B){if(a>lo)t+=(Math.min(a,hi)-lo)*r;lo=hi}
  if(y==="2026"){const C=[[6e6,240e3],[12e6,216e3],[18e6,192e3],[24e6,168e3],[30e6,144e3],[36e6,120e3]],c=(C.find(([h])=>a<=h)||[0,0])[1];t=Math.max(0,t-c)}return t}
 function gPit(){return`<h3>Цалингийн хувь хүний орлогын албан татвар (ТТ-11)</h3>
@@ -928,7 +938,7 @@ document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.g)gR
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.g){if(e.target.inputMode==="decimal"&&e.target.value){const v=+String(e.target.value).replace(/[,\s]/g,"");if(isFinite(v))e.target.value=fmt(v)}gRun()}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gtab]");if(b){window.fgTab=b.dataset.gtab;fgRender()}});
 function fgRender(){const s=$("fsg");if(!s)return;fgPrefill();const g=G(),tb=window.fgTab||"fs",nav=`<div class="gtabs" role="tablist">${GTABS.map(([k,t])=>`<button type="button" role="tab" data-gtab="${k}" class="${k===tb?"on":""}">${t}</button>`).join("")}</div>`;
- if(tb!=="fs"){s.innerHTML=`<div class="fgw"><p class="kick">Үнэгүй</p><h2>${{ask:"Асуух",code:"Код хайх",chk:"Тайлангаа илгээхээс өмнө"}[tb]||"Тайлангаа өөрөө бөглөж сур"}</h2>${nav}<div class="gbody">${{ask:gAsk,code:gCode,chk:gChk,cit:gCit,vat:gVat,si:gSi,pit:gPit,wh:gWh,prop:gProp,env:gEnv,tp:gTp,cal:gCal}[tb]()}</div></div>`;gRun();return}
+ if(tb!=="fs"){s.innerHTML=`<div class="fgw"><p class="kick">Үнэгүй</p><h2>${{ask:"Асуух",code:"Код хайх",chk:"Тайлангаа илгээхээс өмнө",co:"Компани байгуулах"}[tb]||"Тайлангаа өөрөө бөглөж сур"}</h2>${nav}<div class="gbody">${{ask:gAsk,code:gCode,chk:gChk,co:gCo,cit:gCit,vat:gVat,si:gSi,pit:gPit,wh:gWh,prop:gProp,env:gEnv,tp:gTp,cal:gCal}[tb]()}</div></div>`;gRun();return}
  s.innerHTML=`<div class="fgw">${nav}${window.FGD?`<p class="demo">Энэ бол жишээ компанийн тоо. <button type="button" class="btn ghost" id="fgexit">Өөрийнхөөрөө эхлэх</button></p>`:""}<p class="kick">Санхүүгийн тайлан гаргах</p><h2>${esc((S.co||{}).name||"Танай компани")} · ${esc(String(g.y||""))} оны санхүүгийн тайлан</h2>
  <p>Доорх тоонуудыг баримтаасаа бөглөхөд Сангийн сайдын 361 дүгээр тушаалын маягтаар (e-balance) санхүүгийн тайлан бэлэн болно. Талбар бүрийн доор тоог хаанаас олохыг бичсэн. Таны оруулсан тоо энэ төхөөрөмжид хадгалагдана.</p>
  ${fgPaid()&&!window.FGD?`<div class="fgup"><label class="btn ghost">Файлаас бөглүүлэх<input type="file" id="fgf" multiple accept=".pdf,.xlsx,.xls,.csv,image/*" hidden></label><span class="meta" id="fgmsg">Өмнөх оны e-balance PDF, татварын тайлан, И-баримтын Excel</span></div>`:""}
@@ -945,7 +955,7 @@ document.addEventListener("click",e=>{const t=e.target,g=()=>G();
  if(t.id==="fgadd"){g().assets=(g().assets||[]).concat({n:"",g:0,c:"",d:""});fgRender();save()}
  else if(t.classList&&t.classList.contains("fgdel")){g().assets.splice(+t.closest(".fga").dataset.i,1);fgRender();save()}
  else if(t.id==="fgpay")payDlg("fsrep");else if(t.id==="fgpdf")fgPdf();else if(t.id==="fgexit")fgOpen(false);
- else if(t.id==="fgo")fgOpen(false);else if(t.id==="fgguide")fgOpen(false,"cit");else if(t.dataset&&t.dataset.open)fgOpen(false,t.dataset.open);else if(t.id==="fgex")fgOpen(true)});
+ else if(t.id==="fgo")fgOpen(false);else if(t.id==="fgguide")fgOpen(false,"cit");else if(t.dataset&&t.dataset.open){window.coSel=t.dataset.cosel||"";fgOpen(false,t.dataset.open)}else if(t.id==="fgex")fgOpen(true)});
 async function fgUpload(fl){const m=$("fgmsg");m.textContent=`${fl.length} файлыг уншиж байна. 1–2 минут болно...`;
  try{const files=await Promise.all([...fl].map(async f=>({name:f.name,type:f.type,data:await toB64(f)})));
   const r=await fetch(READ_URL,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,files})}),j=await r.json();
@@ -1048,6 +1058,104 @@ function gChk(){const L=[["Сар бүр · НӨАТ-ын тайлан (ТТ-03�
  return`<h3>Тайлангаа илгээхээс өмнө шалгаарай</h3><p>Хамгийн их гардаг алдаанууд. Тэмдэглэгээ хийгээд явбал юу ч мартахгүй.</p>${L.map(([h,it])=>`<h4>${h}</h4><ul class="chk">${it.map(([a,b,c])=>`<li><label><input type="checkbox"><span><b class="cq1">${a}</b>${b?`<span class="meta">${b}</span>`:""}<span class="src">${/[А-Я]/.test(c)?c:"НӨАТ-ын хууль "+c}</span></span></label></li>`).join("")}</ul>`).join("")}<p class="meta">Хуулийн заалтыг legalinfo.mn дээрх хүчин төгөлдөр найруулгаас авсан. «Асуух» хэсэгт өөрийн нөхцөлөө бичээд асууж болно.</p>`}
 
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-grp]");if(a){e.preventDefault();document.querySelectorAll("details.grp").forEach(d=>d.open=d.id===a.dataset.grp);$(a.dataset.grp).scrollIntoView({behavior:"smooth",block:"start"})}});
+/* ---- Компани байгуулах ---- */
+const CO_CMP=[
+ ["Өр, хариуцлага","Компанийн өрийг зөвхөн компанид оруулсан хөрөнгөөрөө хариуцна. Гэрийн хөрөнгө чинь эрсдэлд орохгүй. <i>Гэхдээ компанийн болон хувийн мөнгөө холивол хувийн хөрөнгөөрөө хариуцах болно.</i>","Бизнесийн өрийг хувийн бүх хөрөнгөөрөө хариуцна.","Компанийн тухай хууль 9.3, 9.5"],
+ ["Орлогын татвар","Жилийн орлого 300 сая ₮ хүртэл бол <b>орлогын 1%</b>. Түүнээс дээш бол ашгийн 10%, 1.5 тэрбум ₮ хүртэл орлоготой бол түүний 90%-ийг буцааж авна.","Жилийн орлого 1 тэрбум ₮ хүртэл бол хүсэлт гаргаад <b>орлогын 1%</b>. Эсвэл ашгийн 10%.","ААНОАТ 20.2.7, 22.1 · ХХОАТ 15.6, 21.3"],
+ ["Ашгаа өөртөө авах","Компанийн мөнгө нь таных биш, компанийнх. Хувьдаа авахдаа цалин (НДШ, татвартай) эсвэл ногдол ашиг (10% татвартай) хэлбэрээр авна.","Татвараа төлсний дараа үлдсэн мөнгө шууд таных.","ААНОАТ 20.2.1"],
+ ["Зээл, том харилцагч, тендер","Банк, том компани, төрийн худалдан авалт ихэвчлэн компанитай ажиллахыг илүүд үздэг.","Зарим зээл, тендерт оролцоход хүндрэлтэй байж болно.",""],
+ ["Хамтрагч, хөрөнгө оруулагч","Хэн хэдэн хувь эзэмшихийг хувьцаагаар тодорхой болгоно. Хамтрагч нэмэх, хувиа зарахад хялбар.","Хамтрагчтай ажиллахад хэн юу эзэмших нь бүрхэг болдог.","Компанийн тухай хууль 5.3"],
+ ["Ажил, зардал","Дүрэм, шийдвэр бэлдэж бүртгүүлнэ. Санхүүгийн тайлан, татварын тайланг сар, улирал, жил бүр өгнө. Орлогогүй байсан ч тайлангаа өгнө.","Бүртгэл, тайлан хялбар.",""],
+ ["Эхлэх мөнгө","Хувь нийлүүлсэн хөрөнгийн доод хэмжээ <b>байхгүй</b>. Бага мөнгөөр байгуулж болно.","Шаардлагагүй.","Компанийн тухай хууль 30.4"]];
+const CO_DOCS=[
+ ["Нэрийн баталгаажуулалт","Компанийн нэрээ эхлээд баталгаажуулна. Кирилл үсгээр, бусдынхтай давхцахгүй байна. Баталгаажуулснаас хойш <b>30 хоногийн</b> дотор бүртгүүлэх өргөдлөө өгнө (60 хүртэл хоног сунгаж болно).","13.3, 13.4, 13.5"],
+ ["Өргөдөл","Улсын бүртгэлийн баталсан маягтаар бөглөнө. e-Mongolia дээр онлайнаар бөглөж болно.","16.1.2"],
+ ["Байгуулах шийдвэр, дүрэм","Ганцаараа байгуулж байгаа бол «үүсгэн байгуулах шийдвэр», хэд хэдүүлээ бол «үүсгэн байгуулагчдын хурлын шийдвэр». Мөн компанийн дүрэм. <b>Доорх загвар бөглөгчөөр бэлдэж болно.</b>","16.1.3"],
+ ["Итгэмжлэл","Өөр хүнээр бүртгүүлж байгаа бол л хэрэгтэй.","16.1.4"],
+ ["Улсын тэмдэгтийн хураамж төлсөн баримт","Онлайнаар төлж болно. Дүнг төлөх үед харуулна.","16.1.5"],
+ ["Хөрөнгө оруулсныг нотлох баримт","Компанид мөнгө оруулсан бол банкны баримт гэх мэт.","16.1.6"],
+ ["Хаягийн баримт","Компани байрлах газрын түрээсийн гэрээ, эсвэл өөрийн байрны гэрчилгээ гэх мэт.","16.1.7"]];
+const CO_STEPS=[
+ ["Хэлбэрээ сонгоно","Доорх харьцуулалтыг уншаад ХХК байгуулах уу, хувиараа эрхлэх үү гэдгээ шийднэ."],
+ ["Нэрээ баталгаажуулна","e-Mongolia → «Ажил бүтээхэд тань туслъя» → «Хуулийн этгээд байгуулах» хэсгээс нэрээ шалгуулж баталгаажуулна."],
+ ["Шийдвэр, дүрмээ бэлдэнэ","Доорх загвар бөглөгчид мэдээллээ оруулахад шийдвэр, дүрэм бэлэн болно. Хэвлээд гарын үсэг зурна."],
+ ["Өргөдлөө өгнө","Баримтуудаа PDF болгоод e-Mongolia-д хавсаргана, хураамжаа төлнө. Байгуулах шийдвэр гарснаас хойш <b>30 хоногийн</b> дотор өгөх ёстой."],
+ ["Хариугаа авна","Улсын бүртгэл <b>ажлын 2 өдөрт</b> шийдвэрлэнэ. Онлайнаар өгсөн бол бүртгэгдсэнээс хойш <b>ажлын 5 өдөрт</b> эх хувь шаардлагатай баримтуудаа хүргэнэ."]];
+const CO_AFTER=[
+ ["Компанийн нэр дээр банкны данс нээж, компанийн мөнгийг хувийн мөнгөнөөс тусад нь байлгах","Холивол хувийн хөрөнгөөрөө хариуцах эрсдэлтэй (Компанийн тухай хууль 9.5)."],
+ ["И-баримт системд бүртгүүлж, борлуулалт бүрдээ баримт гаргах","Ямар кодоор гаргахыг «Код хайх» хэсгээс харна уу."],
+ ["Ажилтан авбал нийгмийн даатгалд бүртгүүлж, НД-7 тайланг сар бүр өгөх",""],
+ ["Борлуулалт жилд 50 сая ₮ (2027 оноос 400 сая ₮) давбал НӨАТ төлөгчөөр бүртгүүлэх","НӨАТ-ын хууль 5.2"],
+ ["Орлогогүй байсан ч татвар, санхүүгийн тайлангаа хугацаанд нь өгөх","Хугацааг «Илгээхээс өмнө шалгах» хэсгээс харна уу."],
+ ["Санхүүгийн жил дууссанаас хойш 4 сарын дотор хувьцаа эзэмшигчдийн хурлаа хийх (ганц эзэнтэй бол өөрөө шийдвэр гаргана)","Компанийн тухай хууль 59.2, 59.4"]];
+const coV=id=>((document.getElementById(id)||{}).value||"").trim();
+const coN=n=>Number(n||0).toLocaleString("mn-MN").replace(/,/g," ");
+function coFounders(){return coV("co_f").split("\n").map(l=>l.split(/[|;,]/).map(x=>x.trim())).filter(a=>a[0]).map(a=>({n:a[0],rd:a[1]||"",p:parseFloat((a[2]||"").replace("%",""))||0}))}
+function gCo(){const S1=window.coSel||"";
+ const quiz=`<div class="coq"><p><b>Аль нь танд тохирох вэ? 3 асуулт</b></p>
+<p>1. Хамтрагчтай хамт эрхлэх үү, эсвэл хөрөнгө оруулагч татах уу?</p><label><input type="radio" name="coq1" value="1"> Тийм</label><label><input type="radio" name="coq1" value="0"> Үгүй, ганцаараа</label>
+<p>2. Банкнаас зээл авах, том компани эсвэл төрийн байгууллагад бараа, үйлчилгээ нийлүүлэх үү?</p><label><input type="radio" name="coq2" value="1"> Тийм</label><label><input type="radio" name="coq2" value="0"> Үгүй</label>
+<p>3. Бизнесийн эрсдэл, өр үүсэх магадлал их үү (зээлээр бараа авах, түрээс, ажилтан олон)?</p><label><input type="radio" name="coq3" value="1"> Тийм</label><label><input type="radio" name="coq3" value="0"> Бага</label>
+<div class="nav"><button type="button" class="btn" data-co="quiz">Хариу харах</button></div><div id="coqr"></div></div>`;
+ const cmp=`<table class="cot"><thead><tr><th></th><th>ХХК (компани)</th><th>Хувиараа эрхлэх</th></tr></thead><tbody>${CO_CMP.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}${r[3]?`<small>${r[3]}</small>`:""}</td></tr>`).join("")}</tbody></table>`;
+ const docs=`<ol class="cod">${CO_DOCS.map(d=>`<li><b>${d[0]}</b><span>${d[1]}</span><small>Хуулийн этгээдийн улсын бүртгэлийн тухай хууль ${d[2]}</small></li>`).join("")}</ol><p class="exn">Хуулиар эдгээрээс өөр баримт шаардахгүй (16.5). Гадаадын хөрөнгө оруулалттай бол нэмэлт баримт хэрэгтэй.</p>`;
+ const steps=`<ol class="cos">${CO_STEPS.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join("")}</ol>`;
+ const after=`<ul class="chk">${CO_AFTER.map(a=>`<li><label><input type="checkbox"> <span>${a[0]}${a[1]?`<small>${a[1]}</small>`:""}</span></label></li>`).join("")}</ul>`;
+ const form=`<div class="cof" id="cof">
+<label>Компанийн нэр (ХХК-гүйгээр)<input id="co_n" placeholder="Жишээ: Наран тэнгэр"></label>
+<label>Хаяг<input id="co_a" placeholder="Улаанбаатар, Сүхбаатар дүүрэг, 1-р хороо, ... байр, ... тоот"></label>
+<label>Үүсгэн байгуулагч(ид) — мөр бүрт нэг хүн: <i>Овог Нэр | Регистр | хувь %</i><textarea id="co_f" rows="3" placeholder="Бат Болд | УБ90010101 | 100"></textarea></label>
+<div class="cog"><label>Хувь нийлүүлсэн хөрөнгө (₮)<input id="co_c" inputmode="numeric" placeholder="1000000"></label><label>Нэг хувьцааны үнэ (₮)<input id="co_p" inputmode="numeric" value="1000"></label></div>
+<label>Үйл ажиллагааны чиглэл (кодтой нь)<input id="co_act" placeholder="Жишээ: 8559 Бусад сургалт; 4711 Жижиглэн худалдаа"></label><p class="exn">Код мэдэхгүй бол <button type="button" class="lnk" data-open="code">«Код хайх»</button> хэсгээс олоорой. НӨАТ-аас чөлөөлөгдөх эсэх кодоос шалтгаална.</p>
+<label>Гүйцэтгэх захирал (Овог Нэр)<input id="co_d" placeholder="Бат Болд"></label>
+<div class="cog"><label>Хөрөнгийг оруулж дуусах огноо<input id="co_t" type="date"></label><label>«Ахмадын сан»-д төвлөрүүлэх мөнгө (₮)<input id="co_ah" inputmode="numeric" value="0"></label></div>
+<div class="nav"><button type="button" class="btn" data-co="gen">Шийдвэр, дүрэм бэлдэх</button></div><p class="err" id="coerr"></p><div id="codocs"></div></div>`;
+ const sec=(id,t,b,o)=>`<details class="cosec"${o?" open":""} id="${id}"><summary>${t}</summary><div>${b}</div></details>`;
+ return `<p>Компани байгуулахад юу хэрэгтэй, ямар давуу ба сул талтайг энгийнээр тайлбарлалаа. Шийдвэр, дүрмээ эндээс бэлдэж болно.</p>
+${sec("co1","1. Компани байгуулах уу, хувиараа эрхлэх үү?",quiz+cmp,true)}
+${sec("co2","2. Ямар бичиг баримт бүрдүүлэх вэ? (7 зүйл)",docs)}
+${sec("co3","3. Алхам алхмаар",steps)}
+${sec("co4","4. Шийдвэр, дүрмээ бэлдэх (загвар бөглөгч)",form,S1==="gen")}
+${sec("co5","5. Бүртгүүлсний дараа заавал хийх зүйлс",after)}
+<p class="exn">Эх сурвалж: <a href="https://legalinfo.mn/mn/detail/310" target="_blank" rel="noopener">Компанийн тухай хууль</a>, <a href="https://legalinfo.mn/mn/detail/13591" target="_blank" rel="noopener">Хуулийн этгээдийн улсын бүртгэлийн тухай хууль</a>, ААНОАТ, ХХОАТ, НӨАТ-ын хууль. Загвар нь туслах зорилготой. Бүртгүүлэхээс өмнө Улсын бүртгэлийн шаардлагатай тулгаарай.</p>`}
+function coQuiz(){const a=[1,2,3].map(i=>{const c=document.querySelector(`input[name="coq${i}"]:checked`);return c?+c.value:null});const r=document.getElementById("coqr");
+ if(a.includes(null)){r.innerHTML=`<p class="err">3 асуултад бүгдэд нь хариулна уу.</p>`;return}const s=a[0]+a[1]+a[2];
+ r.innerHTML=s>=1?`<p class="ok"><b>ХХК байгуулах нь танд илүү тохиромжтой.</b> ${a[2]?"Өр үүсэх эрсдэлтэй үед хувийн хөрөнгөө хамгаална. ":""}${a[0]?"Хамтрагчтай бол хэн хэдэн хувь эзэмшихийг хувьцаагаар тодорхой болгоно. ":""}${a[1]?"Банк, том харилцагч компанитай ажиллахыг илүүд үздэг. ":""}Доорх алхмуудыг дагаарай.</p>`:`<p class="ok"><b>Эхлээд хувиараа эрхлэхэд болно.</b> Ганцаараа, эрсдэл багатай, зээл тендер шаардлагагүй бол хялбар. Бизнес томроход ХХК болж болно.</p>`}
+function coGen(){const n=coV("co_n").replace(/\s*ХХК$/i,""),a=coV("co_a"),F=coFounders(),c=+coV("co_c").replace(/\D/g,""),p=+coV("co_p").replace(/\D/g,"")||1000,act=coV("co_act"),d=coV("co_d"),t=coV("co_t"),ah=+coV("co_ah").replace(/\D/g,"")||0,e=document.getElementById("coerr");
+ const miss=[[n,"компанийн нэр"],[a,"хаяг"],[F.length,"үүсгэн байгуулагч"],[c,"хувь нийлүүлсэн хөрөнгө"],[act,"үйл ажиллагааны чиглэл"],[d,"гүйцэтгэх захирал"]].filter(x=>!x[0]).map(x=>x[1]);
+ if(miss.length){e.textContent="Дутуу: "+miss.join(", ");return}
+ const tot=F.reduce((s,f)=>s+f.p,0);if(F.length===1&&!F[0].p)F[0].p=100;else if(Math.round(F.reduce((s,f)=>s+f.p,0))!==100){e.textContent="Үүсгэн байгуулагчдын хувь нийлээд 100% болох ёстой (одоо "+tot+"%).";return}
+ if(c%p){e.textContent="Хөрөнгийн дүн нэг хувьцааны үнэд яг хуваагдах ёстой.";return}e.textContent="";
+ const sh=c/p,one=F.length===1,N=`«${esc(n)}» ХХК`,today=new Date().toISOString().slice(0,10),dl=t||"__________",
+  fl=F.map(f=>`<li>${esc(f.n)} (РД: ${esc(f.rd)||"__________"}) — ${coN(Math.round(sh*f.p/100))} ширхэг хувьцаа (${f.p}%)</li>`).join(""),
+  sig=F.map(f=>`<p>Үүсгэн байгуулагч: ................................ /${esc(f.n)}/</p>`).join("");
+ const dec=`<h2 style="text-align:center">${one?"ХЯЗГААРЛАГДМАЛ ХАРИУЦЛАГАТАЙ КОМПАНИ ҮҮСГЭН БАЙГУУЛАХ ТУХАЙ ШИЙДВЭР":"КОМПАНИ ҮҮСГЭН БАЙГУУЛАГЧДЫН ХУРЛЫН ШИЙДВЭР"}</h2>
+<p>${today} · ${esc(a.split(",")[0]||"Улаанбаатар")}</p>
+<p>Компанийн тухай хуулийн ${one?"13.2":"13.1, 14.3"} дахь заалтыг үндэслэн ${one?"үүсгэн байгуулагч":"үүсгэн байгуулагчдын хурал"} ШИЙДВЭРЛЭХ нь:</p>
+<ol><li>${N}-ийг (цаашид «Компани» гэх) үүсгэн байгуулсугай.</li>
+<li>Компанийн дүрмийг хавсралтаар баталсугай.</li>
+<li>Компани ${coN(sh)} ширхэг энгийн хувьцаа зарлаж, нэг бүр нь ${coN(p)} төгрөгийн нэрлэсэн үнэтэйгээр бүгдийг нь гаргаж, хувь нийлүүлсэн хөрөнгийн хэмжээг ${coN(c)} төгрөгөөр тогтоосугай. Хувьцааг нэрлэсэн үнээр нь дараах байдлаар эзэмшүүлсүгэй:<ul>${fl}</ul></li>
+<li>Хувь нийлүүлэх хөрөнгийг ${esc(dl)}-ны өдрийн дотор бүрэн оруулж дуусгасугай.</li>
+<li>Компани төлөөлөн удирдах зөвлөлгүй байх бөгөөд гүйцэтгэх захирлаар ${esc(d)}-г томилсугай.</li>
+<li>Компанийг үүсгэн байгуулах, улсын бүртгэлд бүртгүүлэхтэй холбогдсон зардлыг Компани хариуцсугай (Компанийн тухай хууль 12.7).</li>
+<li>Компанийг улсын бүртгэлд бүртгүүлэх ажлыг ${esc(d)}-д даалгасугай.</li></ol>${sig}`;
+ const art=(h,ps)=>`<h3>${h}</h3>${ps.map((x,i)=>`<p>${x}</p>`).join("")}`;let k=0;const A=(h,ps)=>{k++;return art(`${k} дүгээр зүйл. ${h}`,ps.map((x,i)=>`${k}.${i+1}. ${x}`))};
+ const ch=`<p style="text-align:right">${one?"Үүсгэн байгуулагчийн":"Үүсгэн байгуулагчдын хурлын"} ${today}-ны өдрийн шийдвэрээр батлав</p><h2 style="text-align:center">${N.toUpperCase()}-ИЙН ДҮРЭМ</h2>`+
+ A("Нийтлэг үндэслэл",[`Компанийн бүрэн нэр: ${N}. Товчилсон нэр: «${esc(n)}» ХХК. Компани нь хязгаарлагдмал хариуцлагатай компани хэлбэртэй.`,`Компанийн оршин байгаа газар, шуудангийн хаяг: ${esc(a)}.`,`Компанийн үүсгэн байгуулагч: ${F.map(f=>esc(f.n)+(f.rd?" (РД: "+esc(f.rd)+")":"")).join(", ")}.`,`Компани нь тодорхой бус хугацаагаар байгуулагдсан бөгөөд өөрийн тусгайлсан эд хөрөнгө, тамга, тэмдэг, банкны данстай байна.`,`Компани нь үйл ажиллагаандаа Монгол Улсын Иргэний хууль, Компанийн тухай хууль, бусад хууль тогтоомж болон энэхүү дүрмийг мөрдөнө.`])+
+ A("Үйл ажиллагааны чиглэл",[`Компани нь дараах үйл ажиллагаа эрхэлнэ: ${esc(act)}.`,`Компани нь хуулиар хориглоогүй бусад үйл ажиллагаа эрхэлж болох бөгөөд тусгай зөвшөөрөл шаардах үйл ажиллагааг зөвшөөрөл авсны үндсэн дээр эрхэлнэ.`])+
+ A("Хувь нийлүүлсэн хөрөнгө, хувьцаа",[`Компанийн зарласан энгийн хувьцааны тоо ${coN(sh)} ширхэг, гаргасан энгийн хувьцааны тоо ${coN(sh)} ширхэг, нэг хувьцааны нэрлэсэн үнэ ${coN(p)} төгрөг байна.`,`Компанийн хувь нийлүүлсэн хөрөнгийн хэмжээ ${coN(c)} төгрөг байна.`,`Компани давуу эрхийн хувьцаа зарлаагүй болно.`,`Хувьцаа эзэмшигч нь өөрийн эзэмшлийн хувьцааныхаа хэмжээгээр хариуцлага хүлээх бөгөөд Компанийн хүлээх үүргийг хариуцахгүй.`])+
+ A("Хувьцаа шилжүүлэх",[`Хувьцаа эзэмшигч хувьцаагаа худалдах бол бусад хувьцаа эзэмшигч гуравдагч этгээдэд санал болгох үнээр, эзэмшлийнхээ хувьцааны тоонд хувь тэнцүүлэн тэргүүн ээлжид худалдан авах эрхтэй.`,`Хувьцаа худалдах, тэргүүн ээлжид худалдан авах журмыг Компанийн тухай хуулийн 5.3–5.10-т заасны дагуу хэрэгжүүлнэ.`])+
+ A("Хувьцаа эзэмшигчдийн хурал",[`Компанийн эрх барих дээд байгууллага нь хувьцаа эзэмшигчдийн хурал байна.${one?" Нэг хувьцаа эзэмшигчтэй үед хурлын бүрэн эрхийг хувьцаа эзэмшигч өөрөө бичгээр шийдвэр гаргаж хэрэгжүүлнэ.":""}`,`Ээлжит хурлыг санхүүгийн жил дууссанаас хойш дөрвөн сарын дотор гүйцэтгэх захирал зарлан хуралдуулна.`,`Хууль болон энэхүү дүрэмд заасан бүрэн эрхээс гадна хувьцаа эзэмшигчдийн хурал дараах асуудлыг шийдвэрлэнэ: жилийн санхүүгийн тайлан батлах; ногдол ашиг хуваарилах эсэх; гүйцэтгэх захирлыг томилох, чөлөөлөх, түүнтэй гэрээ байгуулах; Компанийн хувь нийлүүлсэн хөрөнгийн 25-аас дээш хувьтай тэнцэх хөрөнгө худалдах, барьцаалах, зээл авах.`])+
+ A("Төлөөлөн удирдах зөвлөл, гүйцэтгэх удирдлага",[`Компани төлөөлөн удирдах зөвлөлгүй байна.`,`Компанийн өдөр тутмын үйл ажиллагааг гүйцэтгэх захирал удирдана. Гүйцэтгэх захирал нь хувьцаа эзэмшигчдийн хуралтай байгуулсан гэрээнд заасан эрх хэмжээнийхээ хүрээнд Компанийг итгэмжлэлгүйгээр төлөөлнө.`,`Гүйцэтгэх захирал нягтлан бодох бүртгэл, санхүүгийн тайлангийн үнэн зөвийг хариуцна.`])+
+ A("Санхүү, ногдол ашиг",[`Компанийн санхүүгийн жил 1 дүгээр сарын 1-нээс 12 дугаар сарын 31-нийг дуустал байна.`,`Компани нягтлан бодох бүртгэл хөтөлж, санхүүгийн тайлан гаргаж, хувьцаа эзэмшигчдэд танилцуулна.`,`Ногдол ашиг хуваарилах эсэхийг хувьцаа эзэмшигчдийн хурал шийдвэрлэх бөгөөд Компанийн тухай хуулийн 47 дугаар зүйлд заасан нөхцөл хангагдсан үед л хуваарилна.`])+
+ A("«Ахмадын сан»",[ah?`Компани «Ахмадын сан» байгуулж, түүнд ${coN(ah)} төгрөгийг төвлөрүүлнэ.`:`Компани одоогоор «Ахмадын сан» байгуулаагүй бөгөөд түүнийг байгуулах, мөнгөн хөрөнгийн хэмжээг тогтоох асуудлыг хувьцаа эзэмшигчдийн хурал шийдвэрлэнэ.`])+
+ A("Дүрэмд өөрчлөлт оруулах, татан буулгах",[`Дүрэмд нэмэлт, өөрчлөлтийг хувьцаа эзэмшигчдийн хурлаар баталж, шийдвэр гарснаас хойш ажлын 15 өдрийн дотор улсын бүртгэлд бүртгүүлнэ.`,`Компанийг өөрчлөн байгуулах, татан буулгахыг Компанийн тухай хуульд заасан журмаар гүйцэтгэнэ.`,`Энэхүү дүрэм улсын бүртгэлд бүртгэгдсэнээр хүчин төгөлдөр болно.`])+sig;
+ window.coDocs={dec,ch,n};document.getElementById("codocs").innerHTML=`<div class="codoc"><div class="nav"><button type="button" class="btn" data-co="word" data-k="dec">Шийдвэрийг Word-оор татах</button><button type="button" class="btn" data-co="word" data-k="ch">Дүрмийг Word-оор татах</button><button type="button" class="btn ghost" data-co="print">Хэвлэх</button></div><p class="exn">Word дээр нээгээд засаж болно. Хэвлээд гарын үсэг зурж, PDF болгож e-Mongolia-д хавсаргана.</p><div class="copaper">${dec}<hr>${ch}</div></div>`}
+function coWord(k){const D=window.coDocs;if(!D)return;const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman";font-size:12pt;line-height:1.4}h2{font-size:13pt}h3{font-size:12pt}</style></head><body>${D[k]}</body></html>`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+html],{type:"application/msword"}));a.download=`${D.n}_${k==="dec"?"shiidver":"durem"}.doc`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function coPrint(){const D=window.coDocs;if(!D)return;const w=window.open("","_blank");if(!w)return;w.document.write(`<html><head><meta charset="utf-8"><title>${esc(D.n)}</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.45;max-width:720px;margin:30px auto}.pb{page-break-after:always}</style></head><body><div class="pb">${D.dec}</div>${D.ch}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),300)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-co]");if(!b)return;const v=b.dataset.co;if(v==="quiz")coQuiz();else if(v==="gen")coGen();else if(v==="word")coWord(b.dataset.k);else if(v==="print")coPrint()});
+
 function fsBox(){const fs=S.fs||[];if(!fs.length&&!(S.tax||[]).length&&!(S.ebm||[]).length)return"";const F=fsCheck(fs),nm={red:"Банк татгалзах шалтгаан",amber:"Банк асууна",ok:"Сайн байна"},by=l=>F.filter(f=>f[0]===l),R=by("red"),A=by("amber"),O=by("ok"),W=(S.fsw||[]).slice(0,6);
  const it=([l,t,w,f,id])=>`<div class="fl ${l}"><p class="flt"><span>${nm[l]}</span>${esc(t)}</p><p>${esc(w)}</p>${f?`<p class="fix"><b>Юу хийх вэ:</b> ${esc(f)}</p>`:""}${id&&GUIDE[id]?`<details class="howto"${id==="dep"||id==="cogs"?` data-calc="${id}"`:""}><summary>Яаж засах вэ? Алхам алхмаар</summary>${GUIDE[id](fs[fs.length-1]||{},fs)}</details>`:""}</div>`;
  const sum=R.length?`Банк татгалзаж болох <b>${R.length}</b> шалтгаан байна. Банкинд өгөхөөс өмнө засаарай.`:A.length?`Банк татгалзах шалтгаан алга. Банк <b>${A.length}</b> зүйлийг асууж магадгүй.`:"Банкны гол шалгуурыг хангаж байна.";
