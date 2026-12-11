@@ -65,6 +65,10 @@ button{font:inherit}
 .ansd{margin:28px 0 8px;border-top:1px solid var(--line);padding-top:12px}.ansd summary{cursor:pointer;font-weight:600;color:var(--mute);padding:6px 0}
 .resume{margin:16px 0 0;color:#cfe9dc;font-size:15px}.linkb{background:none;border:0;padding:0;font:inherit;color:#4ade9a;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .brand{cursor:pointer}
+.jcard{margin-top:14px;margin-bottom:4px;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--panel);padding:16px 18px}.jcard h3,.rate h3,.joffer h3{margin:2px 0 10px}.jcard .kick,.joffer .kick{margin:0;color:var(--green);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.jopts{display:flex;flex-wrap:wrap;gap:8px}.jopts .btn.on{border-color:var(--green);background:var(--mist)}
+.rate{border:1px solid var(--line);padding:16px 18px;margin:16px 0;background:var(--panel)}.rate label{display:block;margin-top:12px;font-size:14px}.rate textarea{display:block;width:100%;box-sizing:border-box;min-height:70px;margin:6px 0 10px;padding:10px;border:1px solid var(--line);border-radius:2px;font:inherit;background:var(--bg);color:inherit}
+.joffer{margin-top:14px;border-left:3px solid var(--green);padding:6px 0 6px 14px}.joffer p{margin:0 0 10px}.ok{color:var(--green);font-weight:600}
 .tbl{display:flex;align-items:center;gap:14px}.topback{font:600 15px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:2px;cursor:pointer;min-height:40px}.topback:hover{border-color:var(--green)}
 .tb{flex-wrap:nowrap}
 @media(max-width:440px){.topback:not([hidden])~.brand{font-size:0;gap:0}.topback{padding:8px 10px}.btn.login{padding:0 14px}}
@@ -420,12 +424,33 @@ const PROF_URL="https://asia-east2-checkmypost.cloudfunctions.net/profile";let c
 async function pushNow(){if(!window.zUser||!window.profReady)return;try{const r=await fetch(PROF_URL,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({answers:{S,step,done},t:T})});if(r.ok)localStorage.setItem("zeel-sync",JSON.stringify({uid:window.zUser.uid,t:T}))}catch(e){}}
 window.cloudSave=()=>{if(!window.zUser||!window.profReady)return;clearTimeout(cloudT);cloudT=setTimeout(pushNow,2500)};
 const hasData=()=>!!(S.co&&S.co.name)||step>0||done;
-async function loadProfile(){window.profReady=false;try{const r=await fetch(PROF_URL,{headers:await hdr()});if(!r.ok){window.profReady=true;return}const j=await r.json();window.DOCS=j.docs||[];
+async function loadProfile(){window.profReady=false;try{const r=await fetch(PROF_URL,{headers:await hdr()});if(!r.ok){window.profReady=true;return}const j=await r.json();window.DOCS=j.docs||[];window.J=j.journey||{};
   const a=j.answers,sy=(()=>{try{return JSON.parse(localStorage.getItem("zeel-sync")||"null")}catch(e){return null}})(),mine=sy&&sy.uid===window.zUser.uid&&T>sy.t;
   const rk=window.zUser.uid+":"+(+j.t||0);
   if(a&&a.S&&!mine&&sessionStorage.getItem("zeel-restored")!==rk&&JSON.stringify(Object.assign(JSON.parse(JSON.stringify(DEF)),a.S))!==JSON.stringify(S)){sessionStorage.setItem("zeel-restored",rk);localStorage.setItem("zeel-sync",JSON.stringify({uid:window.zUser.uid,t:+j.t||0}));S=Object.assign(JSON.parse(JSON.stringify(DEF)),a.S);step=a.step|0;done=!!a.done;T=+j.t||Date.now();try{localStorage.setItem("zeel-w2",JSON.stringify({S,step,done,t:T}))}catch(e){}
    location.reload();return}
-  window.profReady=true;if(hasData()&&(!a||mine))window.cloudSave();renderDocs()}catch(e){window.profReady=true}}
+  window.profReady=true;if(hasData()&&(!a||mine))window.cloudSave();renderDocs();jCard();if(!$("res").hidden)showRes()}catch(e){window.profReady=true}}
+
+// ---- after-sale journey: rating, "did you submit?", "did you get the loan?", next product
+const J_URL="https://asia-east2-checkmypost.cloudfunctions.net/journey";window.J=window.J||{};
+const JQ={submitted:["Зээлийн материалаа банкинд өгсөн үү?",[["yes","Тийм, өгсөн"],["soon","Удахгүй өгнө"],["no","Үгүй, өгөхгүй"]]],outcome:["Зээл тань гарсан уу?",[["approved","Тийм, гарсан"],["waiting","Хүлээж байна"],["declined","Татгалзсан"]]]};
+const JN={approved:["cashflow","Зээлийн төлбөр, мөнгөн урсгалын хяналт","Сар бүр зээлийн төлбөрт хүрэлцэх мөнгө байгаа эсэхийг урьдчилан харуулж, улирлын санхүүгийн тайланг тань гаргаж өгнө. Дараагийн зээлд банк яг үүнийг шаарддаг."],declined:["retry","Дахин өгөх төлөвлөгөө","Татгалзсан шалтгааныг задалж, аль банк эсвэл Зээлийн батлан даалтын сангийн батлан даалтаар дахин өгөхийг тооцож өгнө."],no:["docs","Бичиг баримт бүрдүүлэх туслах","Банкинд өгөхөд юу дутуу байгааг нэг бүрчлэн шалгаж, хаанаас яаж авахыг зааж өгнө."],soon:["docs","Бичиг баримт бүрдүүлэх туслах","Банкинд өгөхөд юу дутуу байгааг нэг бүрчлэн шалгаж, хаанаас яаж авахыг зааж өгнө."]};
+async function jPost(b){if(!window.zUser||window.DEMO)return;try{const r=await fetch(J_URL,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify(b)});if(r.ok)window.J=await r.json()}catch(e){}}
+function jDue(){const j=window.J||{},n=Date.now(),D=864e5,sb=j.submitted,o=j.outcome;if(!j.packAt||j.unsub)return null;
+ if(!sb&&n-j.packAt>=7*D)return"submitted";if(sb&&sb.ans==="soon"&&n-sb.at>=10*D)return"submitted";if(sb&&sb.ans==="yes"&&!o&&n-sb.at>=30*D)return"outcome";if(o&&o.ans==="waiting"&&n-o.at>=14*D)return"outcome";return null}
+function jOffer(a){const x=JN[a];if(!x)return"";const w=(window.J.want||{})[x[0]];return`<div class="joffer"><p class="kick">Дараагийн алхам</p><h3>${x[1]}</h3><p>${x[2]}</p>${w?`<p class="ok">✓ Нээгдэхэд танд мэдэгдэнэ.</p>`:`<button type="button" class="btn" data-want="${x[0]}" data-a="${a}">Сонирхож байна</button>`}</div>`}
+function jCard(){let el=$("jcard");const q=jDue();if(!q||window.DEMO){if(el&&!el.dataset.keep)el.remove();return}
+ if(!el){el=document.createElement("section");el.id="jcard";el.className="jcard wrap";document.querySelector(".topbar").after(el)}
+ const [t,opts]=JQ[q];el.innerHTML=`<p class="kick">Нэг асуулт</p><h3>${t}</h3><div class="jopts">${opts.map(([v,l])=>`<button type="button" class="btn ghost" data-jq="${q}" data-ja="${v}">${l}</button>`).join("")}</div>`}
+function rateCard(){const R=$("res");if(!R||window.DEMO||!window.zUser||!(window.J||{}).packAt||window.J.rating)return"";
+ return`<div class="rate" id="rate"><h3>Материал тань хэрэгтэй байсан уу?</h3><div class="jopts"><button type="button" class="btn ghost" data-rate="up">👍 Тийм</button><button type="button" class="btn ghost" data-rate="down">👎 Үгүй</button></div><label class="rc" hidden>Юуг сайжруулбал дээр вэ? (заавал биш)<textarea id="rcom" maxlength="1000"></textarea></label><button type="button" class="btn" id="rsend" hidden>Илгээх</button></div>`}
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.rate){const box=$("rate");box.dataset.r=b.dataset.rate;box.querySelectorAll("[data-rate]").forEach(x=>x.classList.toggle("on",x===b));box.querySelector(".rc").hidden=false;$("rsend").hidden=false;$("rcom").focus();return}
+ if(b.id==="rsend"){const box=$("rate");b.disabled=true;await jPost({event:"rate",rating:box.dataset.r,comment:$("rcom").value.trim()});box.innerHTML=`<h3>Баярлалаа!</h3><p>Таны санал үйлчилгээгээ сайжруулахад шууд хэрэглэгдэнэ.</p>`;return}
+ if(b.dataset.jq){const el=$("jcard");el.dataset.keep=1;b.disabled=true;await jPost({event:"answer",q:b.dataset.jq,a:b.dataset.ja});
+  const msg={yes:"Амжилт хүсье! Шийдвэр гарсны дараа дахин асууна.",soon:"Ойлголоо. Дараа дахин асууна.",no:"Ойлголоо, баярлалаа.",approved:"Баяр хүргэе! Зээл тань гарсанд бид их баяртай байна.",waiting:"Ойлголоо. Хэсэг хугацааны дараа дахин асууна.",declined:"Харамсалтай байна. Дахин оролдоход тань туслая."}[b.dataset.ja];
+  el.innerHTML=`<h3>${msg}</h3>${jOffer(b.dataset.ja)}`;return}
+ if(b.dataset.want){b.disabled=true;await jPost({event:"want",p:b.dataset.want});b.outerHTML=`<p class="ok">✓ Нээгдэхэд танд мэдэгдэнэ.</p>`}});
 const DT={nd7:"НД-7",ebarimt:"И-баримт",bank:"Дансны хуулга"};
 function renderDocs(){const el=$("updocs");if(!el)return;const d=(window.DOCS||[]).slice().sort((a,b)=>b.at-a.at);
  el.innerHTML=d.length?"<b>Хадгалсан баримтууд:</b> "+d.map(x=>esc((DT[x.doc_type]||x.doc_type)+(x.period?" ("+x.period+")":""))).join(", ")+". Дахин оруулах шаардлагагүй.":""}
@@ -480,7 +505,7 @@ function packDlg(){S.pk=Object.assign({},PK0,S.pk);const k=S.pk;if(!k.ph&&S.phon
   if(k.ph.replace(/\D/g,"").length<8){$("pkerr").textContent="Утасны дугаараа бүтнээр нь бичнэ үү.";$("pk-ph").focus();return}
   if(k.em&&!/^\S+@\S+\.\S+$/.test(k.em)){$("pkerr").textContent="И-мэйл хаяг буруу байна.";$("pk-em").focus();return}
   const bad=k.inv.find(r=>r.a&&!(+r.a.replace(",",".")>0));if(bad){$("pkerr").textContent="Худалдан авах зүйлийн дүнг тоогоор (сая ₮) бичнэ үү.";return}
-  save();d.close();buildPack()};
+  save();d.close();buildPack();jPost({event:"pack",name:(window.zUser&&window.zUser.displayName)||""}).then(()=>{if(!$("res").hidden)showRes()})};
  if(!d.open)d.showModal()}
 function buildPack(){if(!RES||!RES.ok.length){alert("Тохирох зээл олдоогүй тул материал гаргах боломжгүй.");return}
  const R=$("rep"),c=S.co||{},d=new Date(),ds=`${d.getFullYear()} оны ${d.getMonth()+1} дүгээр сарын ${d.getDate()}`,x=RES.ok[SCH.i]||RES.ok[0],a=(x.lo+x.hi)/2,P=+S.amt,
@@ -601,7 +626,7 @@ const f2=v=>fmt(+v.toFixed(2));
 function tidyRes(){const R=$("res"),best=R.querySelector(".best"),nav=R.querySelector(".nav"),ans=R.querySelector(".ans");
  const hd=document.createElement("div");hd.className="rhead";
  hd.innerHTML=(window.DEMO?`<div class="demo">Энэ бол жишээ компанийн дүгнэлт. <button type="button" class="btn" id="exitdemo">Өөрийнхөөрөө эхлэх</button></div>`:"")+`<p class="kick">Таны дүгнэлт</p><h2>${esc((S.co&&S.co.name)||"Таны бизнес")}</h2>`;
- R.prepend(hd);if(best)hd.after(best);if(nav)(best||hd).after(nav);
+ R.prepend(hd);if(best)hd.after(best);if(nav)(best||hd).after(nav);{const rc=rateCard();if(rc)(nav||best||hd).insertAdjacentHTML("afterend",rc)}
  if(ans){const d=document.createElement("details");d.className="ansd";d.innerHTML=`<summary>Таны хариултууд (${ans.querySelectorAll("[data-k]").length}) · харах, засах</summary>`;d.appendChild(ans);R.appendChild(d)}}
 function goBack(){if(!$("res").hidden){if(window.DEMO)exitDemo();else home();return}
  if(!$("wiz").hidden){if(step>0){step--;showQ()}else if(S.lvl===2){S.lvl=1;step=0;done=true;showRes()}else home()}}
