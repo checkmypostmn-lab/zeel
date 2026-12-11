@@ -59,7 +59,18 @@ button{font:inherit}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .calc{margin-top:14px;font-size:14px;color:var(--mute)}
-.ans{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.rhead{margin:6px 0 14px}.rhead .kick{margin:0;color:var(--green);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}.rhead h2{margin:2px 0 0;font-size:clamp(26px,4vw,36px)}
+.demo{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-left:3px solid var(--gold);background:var(--panel);padding:12px 16px;margin:0 0 16px;font-weight:600}
+.ansd{margin:28px 0 8px;border-top:1px solid var(--line);padding-top:12px}.ansd summary{cursor:pointer;font-weight:600;color:var(--mute);padding:6px 0}
+.resume{margin:16px 0 0;color:#cfe9dc;font-size:15px}.linkb{background:none;border:0;padding:0;font:inherit;color:#4ade9a;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.brand{cursor:pointer}
+.tbl{display:flex;align-items:center;gap:14px}.topback{font:600 15px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:2px;cursor:pointer;min-height:40px}.topback:hover{border-color:var(--green)}
+.tb{flex-wrap:nowrap}
+@media(max-width:440px){.topback:not([hidden])~.brand{font-size:0;gap:0}.topback{padding:8px 10px}.btn.login{padding:0 14px}}
+.vat{display:block;margin:6px 0 2px;font-size:13px;color:var(--mute)}
+#paydlg .vatl{margin:-8px 0 12px;font-size:13px;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mute);font-size:14px;text-align:center}.foot a{color:inherit}
 .ans button{font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:2px;padding:6px 12px;cursor:pointer;min-height:38px;text-align:left}
 .ans button:hover{border-color:var(--green)}
 .best{background:var(--green);color:var(--greenink);border-radius:2px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end}
@@ -154,14 +165,14 @@ body:not(.inres) .notes{display:none}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap tb"><span class="brand"><i></i>Бизнес туслах</span><button type="button" class="btn login" id="login">Нэвтрэх</button></div></div>
+<div class="topbar"><div class="wrap tb"><span class="tbl"><button type="button" class="topback" id="topback" hidden aria-label="Буцах">← Буцах</button><span class="brand"><i></i>Бизнес туслах</span></span><button type="button" class="btn login" id="login">Нэвтрэх</button></div></div>
 <header class="band hero"><div class="wrap">
 <div id="how">
 <section class="hero2"><div class="hin">
 <p class="badge"><b>Жижиг, дунд бизнес эрхлэгчдэд</b> зориулсан зээлийн туслах</p>
 <h1>Банкинд өгөх <span class="hl">зээлийн материалаа</span> <span class="hl">15 минутад</span> бэлд</h1>
 <p class="lead">Бизнес төлөвлөгөө, зээл хүсэх албан бичиг, бүрдүүлэх бичиг баримтын жагсаалт. Асуултад хариулаад баримтуудаа өгөхөд бүх тооцоог нь бид хийгээд өгнө.</p>
-<div class="nav"><button type="button" class="btn big" id="start">Материалаа бэлдэх</button><button type="button" class="btn ghost big" id="ex4">Жишээ материал харах</button><button type="button" id="ex2" hidden></button></div>
+<div class="nav"><button type="button" class="btn big" id="start">Материалаа бэлдэх</button><button type="button" class="btn ghost big" id="ex4">Жишээ материал харах</button><button type="button" id="ex2" hidden></button></div><p id="resume" class="resume" hidden></p>
 <ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Аль банкинд тохирохыг үнэгүй шалгана</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Нягтлан шаардлагагүй</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкны шаардлагад нийцсэн бүтэцтэй</span></li></ul>
 </div></section>
 <section class="how3"><h2>Хэрхэн ажилладаг вэ</h2><div class="s3">
@@ -171,8 +182,8 @@ body:not(.inres) .notes{display:none}
 </div></section>
 <section class="plans"><h2>Багцууд</h2><div class="steps">
 <div class="stp"><span class="tg">Үнэгүй</span><h3>Зээлээ шалгах</h3><p class="lbl">Та хариулна</p><p>Бизнесийнхээ тухай энгийн асуултууд</p><p class="lbl">Та авна</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Танд тохирох зээлүүд</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Сар бүр хэд төлөх</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зарим зээл яагаад тохирохгүй байгаа</span></li></ul><button type="button" class="btn" id="start2">Үнэгүй эхлэх</button></div>
-<div class="stp"><span class="tg">29,900₮</span><h3>Банкны нүдээр шалгуулах</h3><p class="lbl">Та илгээнэ</p><p>Татвар, нийгмийн даатгалын тайлан, дансны хуулгаа <b>файлаар нь</b>. PDF, Excel, утсаараа дарсан зураг ч болно.</p><p class="lbl">Та авна</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банк таны бизнесийг яаж харах</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зээлээ хэрхэн төлж дуусгах хуваарь</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Эрсдэл, түүнийг засах зөвлөгөө</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкинд үзүүлэх PDF тайлан</span></li></ul></div>
-<div class="stp paid"><span class="tg">99,000₮</span><h3>Зээлийн материал</h3><p class="up">2-р багц авсан бол <b>69,100₮</b> нэмж төлнө</p><p class="lbl">Бид бэлдэнэ</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкинд өгөх бизнес төлөвлөгөө</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зээл хүсэх албан бичиг</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Бүрдүүлэх бичиг баримтын жагсаалт</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Нягтлангүй бол тайлангуудыг тань бид цэгцэлнэ</span></li></ul><button type="button" class="btn ghost" id="ex3">Жишээ материал харах</button></div>
+<div class="stp"><span class="tg">29,900₮</span><span class="vat">НӨАТ-тай баримт олгоно</span><h3>Банкны нүдээр шалгуулах</h3><p class="lbl">Та илгээнэ</p><p>Татвар, нийгмийн даатгалын тайлан, дансны хуулгаа <b>файлаар нь</b>. PDF, Excel, утсаараа дарсан зураг ч болно.</p><p class="lbl">Та авна</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банк таны бизнесийг яаж харах</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зээлээ хэрхэн төлж дуусгах хуваарь</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Эрсдэл, түүнийг засах зөвлөгөө</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкинд үзүүлэх PDF тайлан</span></li></ul></div>
+<div class="stp paid"><span class="tg">99,000₮</span><span class="vat">НӨАТ-тай баримт олгоно</span><h3>Зээлийн материал</h3><p class="up">2-р багц авсан бол <b>69,100₮</b> нэмж төлнө</p><p class="lbl">Бид бэлдэнэ</p><ul class="checks"><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Банкинд өгөх бизнес төлөвлөгөө</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Зээл хүсэх албан бичиг</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Бүрдүүлэх бичиг баримтын жагсаалт</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Нягтлангүй бол тайлангуудыг тань бид цэгцэлнэ</span></li></ul><button type="button" class="btn ghost" id="ex3">Жишээ материал харах</button></div>
 </div></section>
 </div>
 <div id="wiz">
@@ -272,7 +283,7 @@ try{const v=JSON.parse(localStorage.getItem("zeel-w2")||"null");if(v&&v.S){S=Obj
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>(+v).toLocaleString("en-US",{maximumFractionDigits:2});
-const save=()=>{T=Date.now();try{localStorage.setItem("zeel-w2",JSON.stringify({S,step,done,t:T}))}catch(e){}if(window.cloudSave)window.cloudSave()};
+const save=()=>{if(window.DEMO)return;T=Date.now();try{localStorage.setItem("zeel-w2",JSON.stringify({S,step,done,t:T}))}catch(e){}if(window.cloudSave)window.cloudSave()};
 const ST2=new Set(["hasarr","hascon","con","colv","reg","eb","ebg","bank","ndrate","arr","grow","gpct","gdelay","newc","resv"]);
 const vis=()=>Q.filter(q=>(ST2.has(q.k)?S.lvl===2:S.lvl!==2)&&(!q.only||q.only(S)));
 const EBG=`<details class="guide"><summary>Тоогоо хаанаас олох вэ?</summary><ul><li>Жилийн санхүүгийн тайлангийн борлуулалтын орлого, борлуулсан барааны өртөг</li><li>Эсвэл <a href="https://ebarimt.mn" target="_blank" rel="noopener">ebarimt.mn</a>-ийн хянах самбар дээрх борлуулалт, худалдан авалтын нийт дүн</li></ul><p class="meta">Таны оруулсан тоо зөвхөн танд харагдана. Gmail-ээр нэвтэрсэн бол бүртгэлд тань хадгалагдана.</p></details>`;
@@ -347,7 +358,7 @@ $("card").addEventListener("click",e=>{
  if(b.id==="back"){step--;showQ();return}
  if(b.id==="dk"){S[vis()[step].k]="";next();return}
  if(b.id==="tores"){S.lvl=1;step=0;done=true;showRes();return}
- if(b.id==="ex"){S=JSON.parse(JSON.stringify(EX));done=true;showRes();return}
+ if(b.id==="ex"){startDemo();return}
  if(b.id==="copy"){const f=S.gridm[0];S.gridm=S.gridm.map(()=>({...f}));showQ();return}
  if(b.dataset.c!==undefined&&b.classList.contains("chip")){$("in").value=b.dataset.c;live();return}
  if(b.dataset.v!==undefined){const val=q.k==="age"?+b.dataset.v:b.dataset.v;
@@ -430,7 +441,7 @@ document.addEventListener("click",async e=>{if(e.target.id!=="login")return;if(!
 const PROD={stage2:[29900,"Нарийвчилсан тооцоо"],stage3:[69100,"Зээлийн материал"]};
 async function payDlg(prod){if(!window.zUser){if(!window.zAuth){alert("Түр хүлээгээд дахин дарна уу.");return}if(!confirm("Төлбөрөө аль ч төхөөрөмжөөс ашиглахын тулд эхлээд Gmail-ээрээ нэвтэрнэ үү."))return;try{await window.zAuth.login()}catch(e){return}if(!window.zUser)return;await syncPaid();if((prod==="stage2"&&S.paid)||(prod==="stage3"&&S.paid3)){if(done)showRes();return}}const [amt,what]=PROD[prod];let d=$("paydlg");if(!d){d=document.createElement("dialog");d.id="paydlg";document.body.appendChild(d)}
  const pend=(S.pend||{})[prod];
- d.innerHTML=`<form method="dialog"><h2>${esc(what)}</h2><p class="amt">${fmt(amt)}₮</p>${pend?`<p class="wait">Таны төлбөрийг шалгаж байна. Баталгаажмагц энэ хуудас өөрөө нээгдэнэ, хаавал дараа нь орж ирэхэд нээгдсэн байна.</p>`:`<img src="qpay.png" alt="QPay QR" width="220" height="220"><ol><li>Банкныхаа аппаар QR кодыг уншуулна.</li><li>Дүн дээр <b>${fmt(amt)}</b> гэж бичнэ.</li><li>Гүйлгээний утга дээр <b>утасны дугаараа</b> бичнэ.</li></ol><label class="ph">Утасны дугаар<input id="payph" inputmode="numeric" maxlength="8" placeholder="99112233" value="${esc(S.phone||"")}"></label><button type="button" class="btn" id="paid">Төлбөр төлсөн</button><p class="err" id="payerr"></p>`}<button class="btn ghost">Хаах</button></form>`;
+ d.innerHTML=`<form method="dialog"><h2>${esc(what)}</h2><p class="amt">${fmt(amt)}₮</p><p class="vatl">НӨАТ-тай баримт олгоно</p>${pend?`<p class="wait">Таны төлбөрийг шалгаж байна. Баталгаажмагц энэ хуудас өөрөө нээгдэнэ, хаавал дараа нь орж ирэхэд нээгдсэн байна.</p>`:`<img src="qpay.png" alt="QPay QR" width="220" height="220"><ol><li>Банкныхаа аппаар QR кодыг уншуулна.</li><li>Дүн дээр <b>${fmt(amt)}</b> гэж бичнэ.</li><li>Гүйлгээний утга дээр <b>утасны дугаараа</b> бичнэ.</li></ol><label class="ph">Утасны дугаар<input id="payph" inputmode="numeric" maxlength="8" placeholder="99112233" value="${esc(S.phone||"")}"></label><button type="button" class="btn" id="paid">Төлбөр төлсөн</button><p class="err" id="payerr"></p>`}<button class="btn ghost">Хаах</button></form>`;
  const b=d.querySelector("#paid");if(b)b.onclick=async()=>{const ph=$("payph").value.replace(/\D/g,"");if(ph.length!==8){$("payerr").textContent="Утасны дугаараа 8 оронтойгоор бичнэ үү.";return}
   if(!PAY_URL){$("payerr").textContent="Төлбөр хүлээн авах үйлчилгээ удахгүй нээгдэнэ.";return}
   b.disabled=true;try{const r=await fetch(PAY_URL+"?op=claim",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,phone:ph,product:prod,company:(S.co||{}).name||""})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");
@@ -585,6 +596,23 @@ function judge(l,s){
 const rate=x=>x.lo===x.hi?fmt(x.lo)+"%":fmt(x.lo)+"–"+fmt(x.hi)+"%";
 const label=q=>{const v=S[q.k];if(q.t==="wage"){const {n}=wageSum(S.wagef||{});return `${n?n+" хүн, ":""}сард ${f2(+S.wage||0)} сая ₮`}if(q.dk&&v==="")return "Мэдэхгүй";if(q.t==="list")return S.con.length?`${S.con.length} гэрээ, нийт ${fmt(S.con.reduce((a,c)=>a+(+c.a||0),0))} сая ₮`:"Байхгүй";if(q.t==="form"){if(q.k==="othf")return "сард "+f2(+S.oth||0)+" сая ₮";const c=ncOf(S);return "сард "+f2(c.staff+c.other)+" сая ₮"}if(q.t==="co")return S.co.name+", "+(S.age>=12?Math.floor(S.age/12)+" жил":S.age+" сар");if(q.t==="grid")return "оруулсан";if(q.t==="num")return fmt(v)+" "+q.u;if(q.t==="multi")return S[q.k].length?q.o.filter(o=>S[q.k].includes(o[0])).map(o=>o[1]).join("; "):"Аль нь ч биш";const o=q.o.find(o=>String(o[0])===String(v));return o?o[1]:""};
 const f2=v=>fmt(+v.toFixed(2));
+
+// Results read top-down: who → best loan → what to do → details. Raw answers live in a closed drawer at the end.
+function tidyRes(){const R=$("res"),best=R.querySelector(".best"),nav=R.querySelector(".nav"),ans=R.querySelector(".ans");
+ const hd=document.createElement("div");hd.className="rhead";
+ hd.innerHTML=(window.DEMO?`<div class="demo">Энэ бол жишээ компанийн дүгнэлт. <button type="button" class="btn" id="exitdemo">Өөрийнхөөрөө эхлэх</button></div>`:"")+`<p class="kick">Таны дүгнэлт</p><h2>${esc((S.co&&S.co.name)||"Таны бизнес")}</h2>`;
+ R.prepend(hd);if(best)hd.after(best);if(nav)(best||hd).after(nav);
+ if(ans){const d=document.createElement("details");d.className="ansd";d.innerHTML=`<summary>Таны хариултууд (${ans.querySelectorAll("[data-k]").length}) · харах, засах</summary>`;d.appendChild(ans);R.appendChild(d)}}
+function goBack(){if(!$("res").hidden){if(window.DEMO)exitDemo();else home();return}
+ if(!$("wiz").hidden){if(step>0){step--;showQ()}else if(S.lvl===2){S.lvl=1;step=0;done=true;showRes()}else home()}}
+document.addEventListener("click",e=>{if(e.target.id==="topback")goBack()});
+new MutationObserver(()=>{$("topback").hidden=!$("how").hidden}).observe($("how"),{attributes:true,attributeFilter:["hidden"]});
+window.goStart=()=>{if(window.DEMO)exitDemo();window.started=true;if(done){showRes();return}$("how").hidden=true;$("wiz").hidden=false;showQ();scrollTo({top:0,behavior:"smooth"})};// state is block-scoped; the later script calls this
+function startDemo(){if(!window.DEMO)window.DEMO=JSON.stringify({S,step,done});S=JSON.parse(JSON.stringify(EX));done=true;window.started=true;showRes()}
+function exitDemo(){const v=JSON.parse(window.DEMO||"null");window.DEMO=null;if(v){S=v.S;step=v.step;done=v.done}home()}
+function home(){window.started=false;$("how").hidden=false;$("wiz").hidden=true;$("res").hidden=true;document.body.classList.remove("inres");resumeUI();scrollTo({top:0})}
+function resumeUI(){const el=$("resume");if(!el)return;const n=S.co&&S.co.name;el.hidden=!(n&&!window.DEMO);if(n)el.innerHTML=`Өмнө эхэлсэн: <b>${esc(n)}</b> · <button type="button" class="linkb" id="resumeb">${done?"Дүгнэлт рүү буцах":"Үргэлжлүүлэх"} →</button>`}
+document.addEventListener("click",e=>{if(e.target.closest(".brand")){if(window.DEMO)exitDemo();else home()}else if(e.target.id==="resumeb"){window.started=true;done?showRes():(()=>{$("how").hidden=true;$("wiz").hidden=false;showQ()})()}});
 function showRes(){
  $("how").hidden=true;
  {const a=ageOf(S.co&&S.co.since);if(!isNaN(a))S.age=a}
@@ -600,7 +628,7 @@ function showRes(){
  const aq=Q.filter(q=>(!ST2.has(q.k)||s.d2)&&(!q.only||q.only(s)));
  let h=`<div class="ans" aria-label="Таны хариулт">${aq.map(q=>`<button type="button" data-k="${q.k}" title="Засах">${esc(q.s+": "+label(q))}</button>`).join("")}<button type="button" id="restart">Дахин эхлэх</button></div>`;
  if(s.d2)h+=`<div class="nav"><button type="button" class="btn" id="pdf">PDF тайлан татах</button><button type="button" class="btn ghost" id="pack">Банкинд өгөх материал</button></div>`;
- if(!s.d2)h+=`<div class="stage2"><h2>Банк таны бизнесийг яг яаж харах вэ?</h2><p>Нарийвчилсан тооцоонд И-баримт, нийгмийн даатгалын тайлан, дансны орлого, барьцааны үнэ, татварын өр, өсөлтийн төлөвлөгөөгөө оруулна. Ойролцоогоор 10 асуулт, 5–10 минут.</p>${s.paid?`<button type="button" class="btn" id="go2">Нарийвчилсан тооцоо хийх</button><div class="drop" id="drop"><p><b>Эсвэл тайлангаа файлаар нь оруулна уу</b></p><p class="meta">НД-7, И-баримтын тайлан, дансны хуулга. PDF, Excel, утсаар дарсан зураг ч болно. Файлыг уншаад устгана. Зөвхөн уншсан тоонууд таны бүртгэлд хадгалагдана.</p><p id="updocs" class="meta"></p><label class="btn ghost">Файл сонгох<input type="file" id="upf" multiple accept=".pdf,.xlsx,.xls,.csv,image/*" hidden></label><p id="upmsg" class="meta"></p></div>`:`<p><b>Үнэ 29,900₮</b>, нэг удаа төлнө. Үр дүнг банкинд үзүүлж болох PDF тайлангаар авна.</p><button type="button" class="btn" data-pay="stage2">${(s.pend||{}).stage2?"Төлбөр шалгагдаж байна":"Төлбөр төлөх"}</button>`}</div>`;
+ if(!s.d2)h+=`<div class="stage2"><h2>Банк таны бизнесийг яг яаж харах вэ?</h2><p>Нарийвчилсан тооцоонд И-баримт, нийгмийн даатгалын тайлан, дансны орлого, барьцааны үнэ, татварын өр, өсөлтийн төлөвлөгөөгөө оруулна. Ойролцоогоор 10 асуулт, 5–10 минут.</p>${s.paid?`<button type="button" class="btn" id="go2">Нарийвчилсан тооцоо хийх</button><div class="drop" id="drop"><p><b>Эсвэл тайлангаа файлаар нь оруулна уу</b></p><p class="meta">НД-7, И-баримтын тайлан, дансны хуулга. PDF, Excel, утсаар дарсан зураг ч болно. Файлыг уншаад устгана. Зөвхөн уншсан тоонууд таны бүртгэлд хадгалагдана.</p><p id="updocs" class="meta"></p><label class="btn ghost">Файл сонгох<input type="file" id="upf" multiple accept=".pdf,.xlsx,.xls,.csv,image/*" hidden></label><p id="upmsg" class="meta"></p></div>`:`<p><b>Үнэ 29,900₮</b>, нэг удаа төлнө, НӨАТ-тай баримт олгоно. Үр дүнг банкинд үзүүлж болох PDF тайлангаар авна.</p><button type="button" class="btn" data-pay="stage2">${(s.pend||{}).stage2?"Төлбөр шалгагдаж байна":"Төлбөр төлөх"}</button>`}</div>`;
  h+=`<div class="cashbox"><div>${seas?"Борлуулалт, сарын дундаж":"Сарын борлуулалт"}<b>${f2(avg(r=>r.s))} сая ₮</b></div><div>− Бараа, түүхий эд<b>${f2(avg(r=>r.m))} сая ₮</b></div><div>− Цалин${wf>1?", ажил олгогчийн шимтгэлтэй":""}<b>${f2(avg(r=>r.w))} сая ₮</b></div><div>− Бусад тогтмол зардал<b>${fmt(o)} сая ₮</b></div><div>− Одоогийн зээл<b>${fmt(d)} сая ₮</b></div><div>= Зээл төлөхөд үлдэх${seas?", дундаж":""}<b class="${al>0?"ok":"no"}">${f2(al)} сая ₮</b></div></div>`;
  if(eb){const rs=avg(r=>r.s),rm=avg(r=>r.m),gap=rs>0?1-ebS/rs:0;
   h+=`<div class="season"><h2>Банк таны бизнесийг ингэж харна</h2><p class="meta">Банк, татварын алба зөвхөн И-баримтад бүртгэгдсэн орлого, зардлыг баталгаатайд тооцно. И-баримтын тоо нь таны оруулсан жилүүдийн сарын дундаж:</p><table class="cmp"><thead><tr><th></th><th>Таны хэлсэн</th><th>И-баримтаар</th></tr></thead><tbody><tr><th>Борлуулалт</th><td>${f2(rs)} сая ₮</td><td class="${ebS<rs*0.8?"no":""}">${f2(ebS)} сая ₮</td></tr><tr><th>Бараа, худалдан авалт</th><td>${f2(rm)} сая ₮</td><td>${f2(ebP)} сая ₮</td></tr><tr><th>Зээл төлөхөд үлдэх</th><td class="${al>0?"ok":"no"}">${f2(al)} сая ₮</td><td class="${bl>0?"ok":"no"}">${f2(bl)} сая ₮</td></tr></tbody></table>`;
@@ -627,11 +655,12 @@ function showRes(){
  h+=ok.map((x,xi)=>{const dd=al/x.pMid;return`<div class="row"><div><div class="name"><a href="${esc(x.l.u)}" target="_blank" rel="noopener">${esc(x.l.b)} · ${esc(x.l.n)}</a></div><div class="meta">Хүү ${rate(x)} · ${x.n} сар${x.capped?" (дээд хугацаа)":""}${x.g?" · "+x.g+" сар чөлөөлөлт":""}</div><span class="tag">${esc(x.l.note)}</span> <button type="button" class="chip" data-sch="${xi}">Хуваарь харах</button></div><div class="bar" aria-hidden="true"><i style="width:${Math.max(4,x.pMid/top*100).toFixed(1)}%"></i></div><div class="pay"><b>${f2(x.pMid)} сая ₮</b><div>сард, ${f2(x.pLo)}–${f2(x.pHi)}</div><div>Нийт хүү ≈ ${fmt(+x.ti.toFixed(1))} сая ₮</div><span class="dscr ${dd>=1.25?"ok":"no"}">Төлөх чадвар ${dd.toFixed(2)}</span>${eb?`<div class="dscr ${bl/x.pMid>=1.25?"ok":"no"}">Банкны тооцоогоор ${(bl/x.pMid).toFixed(2)}</div>`:""}</div></div>`}).join("");
  const un=U.filter(u=>u.p.some(x=>s.purp.includes(x)));if(un.length)h+=`<div class="season"><h2>Нөхцөлийг нь шалгаж амжаагүй ${un.length} зээл</h2><p class="meta">Таны зориулалтад тохирох эдгээр зээлийн нөхцөл банкны сайтаас уншигдаагүй. Холбоосоор орж эсвэл салбараас тодруулна уу.</p>${un.map(u=>`<div class="miss"><div><a href="${esc(u.u)}" target="_blank" rel="noopener">${esc(u.b)} · ${esc(u.n)}</a></div><div class="meta">Хүү, хугацааг тодруулах</div></div>`).join("")}</div>`;
  if(bad.length)h+=`<details><summary>Тохирохгүй ${bad.length} зээл, шалтгаантай нь</summary>${bad.map(x=>`<div class="miss"><div><a href="${esc(x.l.u)}" target="_blank" rel="noopener">${esc(x.l.b)} · ${esc(x.l.n)}</a> <span class="meta">${rate(x)}</span></div><div class="why">${x.why.map(esc).join(" · ")}</div></div>`).join("")}</details>`;
- $("res").innerHTML=h;RES={ok,left,ms,o,d,sa:avg(r=>r.s),ma:avg(r=>r.m),wa:avg(r=>r.w),al};if(SCH.i>=ok.length)SCH.i=0;renderSched();notes($("res"));
+ $("res").innerHTML=h;RES={ok,left,ms,o,d,sa:avg(r=>r.s),ma:avg(r=>r.m),wa:avg(r=>r.w),al};if(SCH.i>=ok.length)SCH.i=0;renderSched();tidyRes();notes($("res"));
 }
 $("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="pack"){if(!S.paid3){payDlg("stage3");return}packDlg();return}if(b.dataset.pay){payDlg(b.dataset.pay);return}
  if(b.dataset.sch!==undefined){SCH.i=+b.dataset.sch;renderSched();$("sched").scrollIntoView({behavior:"smooth"});return}
  if(b.dataset.st){SCH.t=b.dataset.st;renderSched();return}
+ if(b.id==="exitdemo"){exitDemo();return}
  if(b.id==="restart"){const pd=S.paid;S=JSON.parse(JSON.stringify(DEF));S.paid=pd;step=0;done=false;showQ();return}
  if(b.id==="pdf"){buildReport();return}
  if(b.id==="go2"){S.lvl=2;step=0;done=false;showQ();return}
@@ -646,15 +675,15 @@ if(!Array.isArray(S.purp))S.purp=S.purp?[S.purp]:[];
 if(!Array.isArray(S.grid)||S.grid.length!==4)S.grid=blank(4);
 if(!Array.isArray(S.gridm)||S.gridm.length!==12)S.gridm=blank(12);
 if(!Array.isArray(S.ebg))S.ebg=blank2(3);
-done?showRes():showQ();
+if(done){$("how").hidden=false;$("wiz").hidden=true;$("res").hidden=true}else showQ();resumeUI();
 }
 </script>
 <script>
-const go=()=>{window.started=true;document.getElementById("how").hidden=true;const w=document.getElementById("wiz");w.hidden=false;scrollTo({top:0,behavior:"smooth"})};document.getElementById("start").onclick=go;document.getElementById("start2").onclick=go;
+const go=()=>window.goStart();document.getElementById("start").onclick=go;document.getElementById("start2").onclick=go;
 document.getElementById("ex4").onclick=()=>document.getElementById("ex3").click();
-document.getElementById("ex3").onclick=()=>{const b=document.getElementById("ex");if(b){b.click();buildPack()}};
+document.getElementById("ex3").onclick=()=>{startDemo();buildPack()};
 setTimeout(poll,500);
-document.getElementById("ex2").onclick=()=>{const b=document.getElementById("ex");if(b)b.click()};
+document.getElementById("ex2").onclick=()=>startDemo();
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -664,5 +693,6 @@ const auth=getAuth(app),gp=new GoogleAuthProvider();gp.setCustomParameters({prom
 window.zAuth={login:async()=>{try{await signInWithPopup(auth,gp)}catch(e){if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")return signInWithRedirect(auth,gp);throw e}},logout:()=>signOut(auth)};
 onAuthStateChanged(auth,u=>window.onAuth&&window.onAuth(u));
 </script>
+<footer class="foot"><div class="wrap">© 2026 Масабо ХХК · Бизнес туслах · Холбоо барих: <a href="mailto:checkmypost.mn@gmail.com">checkmypost.mn@gmail.com</a></div></footer>
 </body>
 </html>
