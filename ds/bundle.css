@@ -1,0 +1,86 @@
+/* Ойлгомж — components. Load after tokens.css. */
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 18px; line-height: 29px; }
+.o-page { max-width: var(--measure-text); margin: 0 auto; padding: var(--space-8) var(--space-4) var(--space-16); }
+.o-page h2 { margin: var(--space-8) 0 var(--space-3); }
+.o-page p { margin: 0 0 var(--space-4); }
+.o-page a { color: var(--action); text-underline-offset: 3px; }
+.o-page a:hover { color: var(--action-hover); }
+.o-mark { background: var(--highlight); color: var(--ink); padding: 0 var(--space-1); border-radius: var(--radius-sm); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* PageLead */
+.o-lead { margin: 0 0 var(--space-8); }
+.o-lead__eyebrow { margin: 0 0 var(--space-2); color: var(--ink-muted); font-size: 15px; line-height: 20px; font-weight: 600; }
+.o-lead h1 { margin: 0 0 var(--space-3); color: var(--ink); }
+.o-lead .lead { margin: 0 0 var(--space-6); color: var(--ink); }
+
+/* Button */
+.o-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-6); border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; text-decoration: none; cursor: pointer; border: 2px solid transparent; transition: background-color 120ms, color 120ms; }
+.o-btn--primary { background: var(--action); color: var(--on-action); }
+.o-btn--primary:hover { background: var(--action-hover); color: var(--on-action); }
+.o-btn--secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.o-btn--secondary:hover { border-color: var(--ink); }
+.o-btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* KeyFacts */
+.o-facts { list-style: none; margin: 0 0 var(--space-6); padding: 0; border-top: 1px solid var(--line); }
+.o-facts li { display: flex; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.o-facts strong { flex: 0 0 9em; font-weight: 700; }
+
+/* Steps */
+.o-steps { list-style: none; counter-reset: step; margin: 0 0 var(--space-6); padding: 0; }
+.o-steps li { counter-increment: step; position: relative; padding: 0 0 var(--space-6) 56px; }
+.o-steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.o-steps__title { display: block; font-weight: 700; }
+.o-steps__text { display: block; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
+
+/* Callout */
+.o-callout { margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); background: var(--note-bg); color: var(--ink); }
+.o-callout p { margin: 0; }
+.o-callout__label { font-size: 15px; line-height: 20px; font-weight: 700; margin: 0 0 var(--space-1) !important; }
+.o-callout--warn { background: var(--warn-bg); }
+.o-callout--warn .o-callout__label { color: var(--warn-ink); }
+.o-callout--danger { background: var(--danger-bg); }
+.o-callout--danger .o-callout__label { color: var(--danger-ink); }
+.o-callout--success { background: var(--success-bg); }
+.o-callout--success .o-callout__label { color: var(--success-ink); }
+
+/* FormField */
+.o-field { display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--measure-narrow); margin: 0 0 var(--space-6); }
+.o-field__label { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.o-field__hint { font-size: 15px; line-height: 22px; color: var(--ink-muted); margin-top: calc(var(--space-1) * -1); }
+.o-input { min-height: 48px; padding: 0 var(--space-4); border: 2px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--ink); font: inherit; }
+.o-field--error .o-input { border-color: var(--danger-ink); }
+.o-field__error { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--danger-ink); }
+
+/* ---------- Утас ба компьютер ---------- */
+/* Hover зөвхөн хулганатай төхөөрөмжид */
+@media (hover: none) {
+  .o-btn--primary:hover { background: var(--action); }
+  .o-btn--secondary:hover { border-color: var(--line-strong); }
+}
+
+/* Утас: 767px хүртэл (bp-tablet-аас нарийн) */
+@media (max-width: 767px) {
+  body { font-size: 17px; line-height: 27px; }
+  .o-page { padding: var(--space-6) var(--space-4) var(--space-12); }
+  .display { font-size: 34px; line-height: 40px; }
+  .heading-1 { font-size: 28px; line-height: 34px; }
+  .heading-2 { font-size: 22px; line-height: 28px; }
+  .lead { font-size: 18px; line-height: 28px; }
+  .body { font-size: 17px; line-height: 27px; }
+  .o-page h2 { margin-top: var(--space-6); }
+  .o-btn-row { flex-direction: column; gap: var(--space-2); }
+  .o-btn-row .o-btn { width: 100%; box-sizing: border-box; }
+  .o-facts li { flex-direction: column; gap: 0; }
+  .o-facts strong { flex: none; }
+  .o-callout { padding: var(--space-4); }
+  .o-field { max-width: none; }
+  .o-input { font-size: 17px; }
+  img, video { max-width: 100%; height: auto; }
+}
+
+/* Компьютер: 1100px-ээс дээш (bp-desktop) */
+@media (min-width: 1100px) {
+  .o-page { padding-top: var(--space-16); }
+}

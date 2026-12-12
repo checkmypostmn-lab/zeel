@@ -1,0 +1,77 @@
+/* Ойлгомж — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #fbfaf7;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f1eee8;
+  --ink: #1c1f24;
+  --ink-muted: #545b66;
+  --line: #d9d4ca;
+  --line-strong: #8a8f98;
+  --action: #0f6b5c;
+  --action-hover: #0b5246;
+  --on-action: #ffffff;
+  --highlight: #fff1c2;
+  --focus: #c2410c;
+  --note-bg: #e6f0ef;
+  --warn-bg: #fdf0dc;
+  --warn-ink: #7a4100;
+  --danger-bg: #fbe7e4;
+  --danger-ink: #a1261b;
+  --success-bg: #e5eff8;
+  --success-ink: #1d5c8a;
+}
+[data-theme="dark"] {
+  --surface: #15171a;
+  --surface-raised: #1d2024;
+  --surface-sunken: #101214;
+  --ink: #eceae5;
+  --ink-muted: #a9adb4;
+  --line: #33373d;
+  --line-strong: #6b717a;
+  --action: #5cc4ae;
+  --action-hover: #7dd3c0;
+  --on-action: #0b1f1b;
+  --highlight: #4a3d12;
+  --focus: #fb923c;
+  --note-bg: #12302b;
+  --warn-bg: #3a2a10;
+  --warn-ink: #f5c77e;
+  --danger-bg: #3b1714;
+  --danger-ink: #f4a39a;
+  --success-bg: #10263a;
+  --success-ink: #9cc8ee;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --measure-text: 65ch;
+  --measure-narrow: 45ch;
+  --bp-tablet: 768px;
+  --bp-desktop: 1100px;
+  --font-sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif", Georgia, serif;
+}
+.display { font-family: var(--font-serif); font-size: 44px; line-height: 50px; font-weight: 700; }
+.heading-1 { font-family: var(--font-serif); font-size: 34px; line-height: 40px; font-weight: 700; }
+.heading-2 { font-family: var(--font-serif); font-size: 26px; line-height: 32px; font-weight: 700; }
+.heading-3 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 700; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 32px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 18px; line-height: 29px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.button-text { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
+.display-m { font-family: var(--font-serif); font-size: 34px; line-height: 40px; font-weight: 700; }
+.heading-1-m { font-family: var(--font-serif); font-size: 28px; line-height: 34px; font-weight: 700; }
+.heading-2-m { font-family: var(--font-serif); font-size: 22px; line-height: 28px; font-weight: 700; }
+.lead-m { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body-m { font-family: var(--font-sans); font-size: 17px; line-height: 27px; font-weight: 400; }
