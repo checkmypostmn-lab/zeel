@@ -387,6 +387,7 @@ function showQ(){
  $("card").oninput=$("card").onchange=$("card").onclick=null;
  window._land=!window.started&&step===0&&S.lvl!==2&&!done;$("how").hidden=!window._land;document.body.classList.remove("inres");
  const qs=vis();step=Math.max(0,Math.min(step,qs.length-1));const q=qs[step];
+ if(!window._land)trk((S.lvl===2?"p":"q")+(step+1));
  if(q.k==="ebg"){const n=ebYears().length;S.ebg=Array.from({length:n},(_,i)=>S.ebg[i]||{s:"",p:""})}
  const v=S[q.k];
  $("wiz").hidden=window._land;$("res").hidden=true;
@@ -538,13 +539,13 @@ function acctDlg(){let d=$("acdlg");if(!d){d=document.createElement("dialog");d.
 window.onAuth=u=>{window.zUser=u;CID=u?"g_"+u.uid:ANON;const b=$("login");if(b){b.textContent=u?(u.displayName||u.email||"Бүртгэл").split(" ")[0]:"Нэвтрэх";b.title=u?u.email:"Gmail-ээр нэвтрэх"}if(u){syncPaid();loadProfile();xrStat()}else{window.profReady=false;window.DOCS=[];renderDocs()}};
 document.addEventListener("click",async e=>{if(e.target.id!=="login")return;if(!window.zAuth){alert("Түр хүлээгээд дахин дарна уу.");return}if(window.zUser){acctDlg()}else{try{await window.zAuth.login()}catch(err){if(err&&err.code!=="auth/popup-closed-by-user"&&err.code!=="auth/cancelled-popup-request")alert("Нэвтэрч чадсангүй. Дахин оролдоно уу.")}}});
 const PROD={stage2:[29900,"Тайлангаа шалгуулах"],stage3:[69100,"Зээлийн материал"],fsrep:[49900,"Санхүүгийн тайлан гаргах"]};
-async function payDlg(prod){if(!window.zUser){if(!window.zAuth){alert("Түр хүлээгээд дахин дарна уу.");return}if(!confirm("Төлбөрөө аль ч төхөөрөмжөөс ашиглахын тулд эхлээд Gmail-ээрээ нэвтэрнэ үү."))return;try{await window.zAuth.login()}catch(e){return}if(!window.zUser)return;await syncPaid();if((prod==="stage2"&&S.paid)||(prod==="stage3"&&S.paid3)||(prod==="fsrep"&&S.paidF)||(prod==="xrep"&&S.paidX)){if(window.fgOn)fgRender();else if(done)showRes();return}}const [amt,what]=PROD[prod];let d=$("paydlg");if(!d){d=document.createElement("dialog");d.id="paydlg";document.body.appendChild(d)}
+async function payDlg(prod){trk("pay_"+prod);if(!window.zUser){if(!window.zAuth){alert("Түр хүлээгээд дахин дарна уу.");return}if(!confirm("Төлбөрөө аль ч төхөөрөмжөөс ашиглахын тулд эхлээд Gmail-ээрээ нэвтэрнэ үү."))return;try{await window.zAuth.login()}catch(e){return}if(!window.zUser)return;await syncPaid();if((prod==="stage2"&&S.paid)||(prod==="stage3"&&S.paid3)||(prod==="fsrep"&&S.paidF)||(prod==="xrep"&&S.paidX)){if(window.fgOn)fgRender();else if(done)showRes();return}}const [amt,what]=PROD[prod];let d=$("paydlg");if(!d){d=document.createElement("dialog");d.id="paydlg";document.body.appendChild(d)}
  const pend=(S.pend||{})[prod];
  d.innerHTML=`<form method="dialog"><h2>${esc(what)}</h2><p class="amt">${fmt(amt)}₮</p><p class="vatl">НӨАТ-тай баримт олгоно</p>${pend?`<p class="wait">Таны төлбөрийг шалгаж байна. Баталгаажмагц энэ хуудас өөрөө нээгдэнэ, хаавал дараа нь орж ирэхэд нээгдсэн байна.</p>`:`<img src="qpay.png" alt="QPay QR" width="220" height="220"><ol><li>Банкныхаа аппаар QR кодыг уншуулна.</li><li>Дүн дээр <b>${fmt(amt)}</b> гэж бичнэ.</li><li>Гүйлгээний утга дээр <b>утасны дугаараа</b> бичнэ.</li></ol><label class="ph">Утасны дугаар<input id="payph" inputmode="numeric" maxlength="8" placeholder="99112233" value="${esc(S.phone||"")}"></label><button type="button" class="btn" id="paid">Төлбөр төлсөн</button><p class="err" id="payerr"></p>`}<button class="btn ghost">Хаах</button></form>`;
  const b=d.querySelector("#paid");if(b)b.onclick=async()=>{const ph=$("payph").value.replace(/\D/g,"");if(ph.length!==8){$("payerr").textContent="Утасны дугаараа 8 оронтойгоор бичнэ үү.";return}
   if(!PAY_URL){$("payerr").textContent="Төлбөр хүлээн авах үйлчилгээ удахгүй нээгдэнэ.";return}
   b.disabled=true;try{const r=await fetch(PAY_URL+"?op=claim",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,phone:ph,product:prod,company:(S.co||{}).name||"",src:localStorage.getItem("zeel-src")||""})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");
-   S.phone=ph;S.pend=Object.assign({},S.pend,{[prod]:1});save();payDlg(prod);poll()}catch(e){$("payerr").textContent=e.message;b.disabled=false}};
+   trk("claim_"+prod);S.phone=ph;S.pend=Object.assign({},S.pend,{[prod]:1});save();payDlg(prod);poll()}catch(e){$("payerr").textContent=e.message;b.disabled=false}};
  if(!d.open)d.showModal()}
 let pollT=null;
 async function poll(){clearTimeout(pollT);if(!PAY_URL||!S.pend||!Object.keys(S.pend).length)return;
@@ -1060,8 +1061,10 @@ function gAsk(){return`<h3>Асуултаа энгийнээр бичээрэй<
  <p class="meta">Энэ нь мэдээлэл болохоос хуулийн албан ёсны зөвлөгөө биш. Чухал шийдвэрийн өмнө харьяа татварын байцаагчаасаа баталгаажуулаарай. Gmail-ээр нэвтэрсэн бол өдөрт 15, нэвтрээгүй бол 3 асуулт асууж болно.</p>`}
 function rvLoad(){fetch(PAY_URL+"?op=rvl").then(r=>r.json()).then(L=>{const el=$("rvlist");if(!el||!Array.isArray(L))return;el.innerHTML=L.map(r=>`<figure class="rv"><div class="rs">${"★".repeat(r.stars||5)}<span>${"★".repeat(5-(r.stars||5))}</span></div><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join("");if(!L.length)el.innerHTML=`<p class="sub">Анхны сэтгэгдлийг та үлдээгээрэй.</p>`}).catch(()=>{})}
 document.addEventListener("click",e=>{if(!(e.target.dataset&&e.target.dataset.nxl))return;if(window.fgOn)fgOpen(false);setTimeout(()=>{const s=$("start");if(s)s.click()},50)});
+function trk(ev){try{const k="zeel-ev-"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);const s=(sessionStorage.getItem("zeel-src")||"direct").toLowerCase();fetch(PAY_URL+"?op=hit&src="+encodeURIComponent(s)+"&ev="+ev).catch(()=>{})}catch(e){}}
 {const P=new URLSearchParams(location.search),src=P.get("src"),go=P.get("go");
- if(src&&/^[a-z0-9_-]{1,24}$/i.test(src)&&!sessionStorage.getItem("zeel-src")){sessionStorage.setItem("zeel-src",src);try{localStorage.setItem("zeel-src",src)}catch(e){}fetch(PAY_URL+"?op=hit&src="+encodeURIComponent(src.toLowerCase())).catch(()=>{})}
+ if(src&&/^[a-z0-9_-]{1,24}$/i.test(src)&&!sessionStorage.getItem("zeel-src")){sessionStorage.setItem("zeel-src",src);try{localStorage.setItem("zeel-src",src)}catch(e){}}
+ trk("land");
  if(go)addEventListener("DOMContentLoaded",()=>setTimeout(()=>{if(go==="loan"){const s=$("start");if(s)s.click()}else if(/^(fs|xr|co|plan|cal|ask|code|chk)$/.test(go))fgOpen(false,go)},300))}
 let rvSt=5;document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-st]");if(!b)return;rvSt=+b.dataset.st;document.querySelectorAll("#rvstars button").forEach(x=>x.classList.toggle("on",+x.dataset.st<=rvSt))});
 document.addEventListener("submit",async e=>{if(e.target.id!=="rvform")return;e.preventDefault();const t=$("rvtext").value.trim(),n=$("rvname").value.trim();if(t.length<10){$("rverr").textContent="Сэтгэгдлээ арай дэлгэрэнгүй бичнэ үү.";return}const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;try{const r=await fetch(PAY_URL+"?op=rv",{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,name:n,text:t,stars:rvSt})}),j=await r.json();if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");e.target.innerHTML=`<p class="ok"><b>Баярлалаа!</b> Таны сэтгэгдлийг шалгасны дараа сайтад нийтэлнэ.</p>`}catch(err){$("rverr").textContent=err.message;btn.disabled=false}});
@@ -1302,7 +1305,7 @@ function home(){window.started=false;window.fgOn=false;window.FGD=null;const fq=
 function resumeUI(){const el=$("resume");if(!el)return;const n=S.co&&S.co.name;el.hidden=!(n&&!window.DEMO);if(n)el.innerHTML=`Өмнө эхэлсэн: <b>${esc(n)}</b> · <button type="button" class="linkb" id="resumeb">${done?"Дүгнэлт рүү буцах":"Үргэлжлүүлэх"} →</button>`}
 document.addEventListener("click",e=>{if(e.target.closest(".brand")){if(window.DEMO)exitDemo();else home()}else if(e.target.id==="resumeb"){window.started=true;done?showRes():(()=>{$("how").hidden=true;$("wiz").hidden=false;showQ()})()}});
 function showRes(){
- $("how").hidden=true;
+ $("how").hidden=true;trk(S.lvl===2?"res2":"res");
  {const a=ageOf(S.co&&S.co.since);if(!isNaN(a))S.age=a}
  $("wiz").hidden=true;$("res").hidden=false;document.body.classList.add("inres");save();setTimeout(()=>{const r=$("res").getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-12})});
  const s=S,wf=wfOf(s),ms=months().map(r=>({s:r.s,m:r.m,w:r.w*wf})),o=+s.oth||0,d=+s.debt||0;
