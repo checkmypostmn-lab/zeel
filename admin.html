@@ -15,13 +15,18 @@ textarea{width:100%;box-sizing:border-box;border:1px solid #dfe5e2;border-radius
 <div id="app" hidden></div>
 </div>
 <script type="module">
+try{localStorage.setItem("zeel-admin","1")}catch(_){}
+const OWN=s=>s==="admin"||s==="claudetest";
 function funnel(h){const day=new Date(Date.now()+8*3600e3-6*864e5).toISOString().slice(0,10);h=h.filter(x=>x.day>=day);if(!h.length)return`<p class="sub">Одоогоор мэдээлэл алга.</p>`;
  const by={};h.forEach(x=>{const e=x.ev||"land";(by[x.src]=by[x.src]||{})[e]=((by[x.src]||{})[e]||0)+x.n});
  const pct=(a,b)=>b?` <small>(${Math.round(a/b*100)}%)</small>`:"";
  const sum=(o,re)=>Object.keys(o).filter(k=>re.test(k)).reduce((s,k)=>s+o[k],0);
- return Object.keys(by).sort((a,b)=>(by[b].land||0)-(by[a].land||0)).map(src=>{const o=by[src],L=o.land||0,q=Object.keys(o).filter(k=>/^q\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1)),pq=Object.keys(o).filter(k=>/^p\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1));
-  const row=(n,v)=>`<tr><td>${n}</td><td>${v||0}${pct(v||0,L)}</td></tr>`;
-  return`<h3>${esc(src)}</h3><table><tr><th>Алхам</th><th>Хүн</th></tr>${row("Сайтад орсон",L)}${q.map(k=>row("Үнэгүй асуулт "+k.slice(1),o[k])).join("")}${row("Үнэгүй дүгнэлт харсан",o.res)}${row("Төлбөрийн цонх нээсэн",sum(o,/^pay_/))}${row("Төлсөн гэж мэдэгдсэн",sum(o,/^claim_/))}${pq.map(k=>row("Төлбөртэй асуулт "+k.slice(1),o[k])).join("")}${row("Нарийвчилсан дүгнэлт харсан",o.res2)}</table>`}).join("")}
+ const nm=s=>s==="admin"?"Таны өөрийн орсон нь (админ)":s==="claudetest"?"Туршилт (Claude)":s==="direct"?"Шууд орсон (заргүй)":/^fb_/.test(s)?"Facebook зар · "+s:s;
+ const card=src=>{const o=by[src],L=o.land||0,q=Object.keys(o).filter(k=>/^q\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1)),pq=Object.keys(o).filter(k=>/^p\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1));
+  const row=(n,v)=>`<tr><td>${n}</td><td>${v||0}${pct(v||0,L)}</td></tr>`,ql=q.length?o[q[q.length-1]]:0,pl=pq.length?o[pq[pq.length-1]]:0;
+  return`<h3>${esc(nm(src))}</h3><table><tr><th>Алхам</th><th>Хүн (сайтад орсон хүнээс хувь)</th></tr>${row("Сайтад орсон",L)}${row("Үнэгүй асуулт эхэлсэн",q.length?o[q[0]]:0)}${row("Үнэгүй асуулт дуусгасан",ql)}${row("Үнэгүй дүгнэлт харсан",o.res)}${row("Төлбөрийн цонх нээсэн",sum(o,/^pay_/))}${row("Төлсөн гэж мэдэгдсэн",sum(o,/^claim_/))}${row("Төлбөртэй асуулт эхэлсэн",pq.length?o[pq[0]]:0)}${row("Нарийвчилсан дүгнэлт харсан",o.res2)}${row("Word тайлан татсан",o.doc)}</table>${q.length||pq.length?`<details><summary>Асуулт бүрээр харах</summary><table>${q.map(k=>row("Үнэгүй асуулт "+k.slice(1),o[k])).join("")}${pq.map(k=>row("Төлбөртэй асуулт "+k.slice(1),o[k])).join("")}</table></details>`:""}`};
+ const ks=Object.keys(by).sort((a,b)=>(by[b].land||0)-(by[a].land||0)),real=ks.filter(s=>!OWN(s)),own=ks.filter(OWN);
+ return(real.length?real.map(card).join(""):`<p class="sub">Сүүлийн 7 хоногт бусад хүн ороогүй байна.</p>`)+(own.length?`<details><summary>Таны өөрийн болон туршилтын хандалт (тооцоонд оруулахгүй)</summary>${own.map(card).join("")}</details>`:"")}
 
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
