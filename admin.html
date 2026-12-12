@@ -22,7 +22,7 @@ const auth=getAuth(app),gp=new GoogleAuthProvider();gp.setCustomParameters({prom
 const URL_="https://asia-east2-checkmypost.cloudfunctions.net/admin",$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const M=v=>(v<0?"−":"")+Math.abs(Math.round(v)).toLocaleString("en-US")+"₮",D=t=>t?new Date(t).toLocaleDateString("mn-MN"):"";
-const PN={stage2:"Тайлангаа шалгуулах",stage3:"Зээлийн материал",fsrep:"Санхүүгийн тайлан",xrep:"X тайлан сануулга"};const ST={approved:"Баталгаажсан",pending:"Хүлээгдэж буй",rejected:"Татгалзсан",refunded:"Буцаасан"};
+const PN={stage2:"Тайлангаа шалгуулах",stage3:"Зээлийн материал",fsrep:"Санхүүгийн тайлан"};const ST={approved:"Баталгаажсан",pending:"Хүлээгдэж буй",rejected:"Татгалзсан",refunded:"Буцаасан"};
 let U=null,DATA=null;
 async function call(o){const h={Authorization:"Bearer "+await U.getIdToken()};if(o)h["Content-Type"]="application/json";const r=await fetch(URL_,{method:o?"POST":"GET",headers:h,body:o?JSON.stringify(o):undefined});if(!r.ok)throw new Error(r.status===403?"Энэ бүртгэлээр нэвтрэх эрхгүй.":"Алдаа гарлаа");return r.json()}
 async function load(){try{DATA=await call();render()}catch(e){$("app").hidden=true;$("gate").hidden=false;$("err").textContent=e.message}}
