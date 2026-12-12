@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Бизнес туслах · Удирдлага</title>
+<style>
+body{font-family:"Inter Tight",system-ui,sans-serif;margin:0;background:#f6f8f7;color:#0b0b10}.w{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:6px 0 2px}h2{font-size:18px;margin:26px 0 8px}.sub{color:#5b6168;margin:0 0 14px}
+.btn{background:#0e7a52;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.btn.g{background:#fff;color:#0e7a52;border:1px solid #cfe3d8}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.k div{background:#fff;border:1px solid #dfe5e2;border-radius:12px;padding:12px}.k span{display:block;font-size:13px;color:#5b6168}.k b{font-size:20px}.k .big{background:#0e7a52;color:#fff}.k .big span{color:#d9f1e5}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe5e2;border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:8px 10px;border-top:1px solid #eef2f0;text-align:left}th{background:#eef6f1}
+.log{background:#fff;border:1px solid #dfe5e2;border-radius:12px;padding:4px 14px}.log p{margin:10px 0;border-bottom:1px solid #eef2f0;padding-bottom:10px}.log small{color:#5b6168}
+textarea{width:100%;box-sizing:border-box;border:1px solid #dfe5e2;border-radius:10px;padding:10px;font:inherit}.note{background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:12px 14px}.err{color:#c8372d}
+</style></head><body><div class="w">
+<h1>Бизнес туслах · Удирдлага</h1><p class="sub">Зөвхөн танд харагдана. Масабо ХХК-ийн орлого, нөөц, бидний шийдвэрүүд.</p>
+<div id="gate"><button class="btn" id="login">Gmail-ээр нэвтрэх</button><p class="err" id="err"></p></div>
+<div id="app" hidden></div>
+</div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyAJiqTkqhF1rn0lsH0sOC6yWpJevclTOyA",authDomain:"checkmypost.firebaseapp.com",projectId:"checkmypost",appId:"1:988264811002:web:8e867d987de856ed693c43"});
+const auth=getAuth(app),gp=new GoogleAuthProvider();gp.setCustomParameters({prompt:"select_account"});
+const URL_="https://asia-east2-checkmypost.cloudfunctions.net/admin",$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const M=v=>(v<0?"−":"")+Math.abs(Math.round(v)).toLocaleString("en-US")+"₮",D=t=>t?new Date(t).toLocaleDateString("mn-MN"):"";
+const PN={stage2:"Тайлангаа шалгуулах",stage3:"Зээлийн материал",fsrep:"Санхүүгийн тайлан",};const ST={approved:"Баталгаажсан",pending:"Хүлээгдэж буй",rejected:"Татгалзсан",refunded:"Буцаасан"};
+let U=null,DATA=null;
+async function call(o){const h={Authorization:"Bearer "+await U.getIdToken()};if(o)h["Content-Type"]="application/json";const r=await fetch(URL_,{method:o?"POST":"GET",headers:h,body:o?JSON.stringify(o):undefined});if(!r.ok)throw new Error(r.status===403?"Энэ бүртгэлээр нэвтрэх эрхгүй.":"Алдаа гарлаа");return r.json()}
+async function load(){try{DATA=await call();render()}catch(e){$("app").hidden=true;$("gate").hidden=false;$("err").textContent=e.message}}
+function render(){const d=DATA,T=d.totals;$("gate").hidden=true;$("app").hidden=false;
+$("app").innerHTML=`<div class="k"><div class="big"><span>Зарцуулж болох мөнгө</span><b>${M(Math.max(0,T.spendable))}</b>${T.spendable<0?`<span>Нөөц бүрдэж байна, дутуу ${M(-T.spendable)}</span>`:""}</div><div><span>Нийт орлого (НӨАТ-тай)</span><b>${M(T.gross)}</b></div><div><span>Борлуулалт</span><b>${T.sales}</b></div><div><span>Хүлээгдэж буй төлбөр</span><b>${T.pending}</b></div><div><span>И-баримт гаргаагүй</span><b>${T.noEbarimt}</b></div></div>
+<h2>Нөөц: яагаад бүх мөнгийг зарцуулж болохгүй вэ</h2><table><tr><td>НӨАТ (орлогын 1/11) — татварт төлнө</td><td>${M(T.vat)}</td></tr><tr><td>ААНОАТ (НӨАТ-гүй орлогын 1%)</td><td>${M(T.cit)}</td></tr><tr><td>Хиймэл оюуны зардал (тооцоолсон)</td><td>${M(T.aiCost)}</td></tr><tr><td>Буцаан олголтын нөөц (сүүлийн ${d.policy.refundDays} хоногийн орлого)</td><td>${M(T.refundReserve)}</td></tr><tr><td>Үйл ажиллагааны нөөц (${d.policy.opMonths} сарын хиймэл оюуны дээд зардал)</td><td>${M(T.opReserve)}</td></tr><tr><th>Зарцуулж болох</th><th>${M(T.spendable)}</th></tr></table>
+<p class="note">Хэрэв сайт ажиллахгүй болбол сүүлийн ${d.policy.refundDays} хоногт төлсөн хүмүүст мөнгийг нь буцааж өгөх боломжтой байхаар нөөц хадгална. Нөөцийн мөнгийг тусдаа хадгаламжийн дансанд байлгахыг зөвлөж байна.</p>
+<h2>Сар бүрээр</h2><table><tr><th>Сар</th><th>Борлуулалт</th><th>Орлого</th><th>Асуулт</th><th>Файл уншилт</th></tr>${[...new Set([...Object.keys(d.byMonth),...Object.keys(d.ai)])].sort().reverse().map(m=>`<tr><td>${m}</td><td>${d.byMonth[m]?.n||0}</td><td>${M(d.byMonth[m]?.gross||0)}</td><td>${d.ai[m]?.ask||0}</td><td>${d.ai[m]?.read||0}</td></tr>`).join("")||`<tr><td colspan="5">Одоогоор мэдээлэл алга</td></tr>`}</table>
+<p class="sub">Асуултын санд ${d.qaCount} хариулт хадгалагдсан.</p>
+<h2>Төлбөрүүд <button class="btn g" id="csv">Нягтланд Excel (CSV) татах</button></h2><table><tr><th>Огноо</th><th>Үйлчилгээ</th><th>Дүн</th><th>Төлөв</th><th>Утас</th><th>И-баримт</th><th></th></tr>${d.payments.map(p=>`<tr><td>${D(p.t)}</td><td>${esc(PN[p.product]||p.product)}</td><td>${M(p.amount)}</td><td>${ST[p.status]||esc(p.status)}</td><td>${esc(p.phone)}</td><td>${p.status==="approved"?`<input type="checkbox" data-eb="${p.id}" ${p.ebarimt?"checked":""}>`:""}</td><td>${p.status==="approved"?`<button class="btn g" data-rf="${p.id}">Буцаасан</button>`:""}</td></tr>`).join("")||`<tr><td colspan="7">Одоогоор төлбөр алга</td></tr>`}</table>
+<h2>Бидний шийдвэр, ажлын логик</h2><div class="log">${d.log.map(l=>`<p><small>${D(l.t)} · ${esc(l.who)}</small><br>${esc(l.text)}</p>`).join("")}</div>
+<p><textarea id="nt" rows="3" placeholder="Шинэ шийдвэр, тэмдэглэл..."></textarea></p><button class="btn" id="add">Тэмдэглэх</button>`;
+$("add").onclick=async()=>{const t=$("nt").value.trim();if(!t)return;await call({op:"note",text:t});load()};
+$("csv").onclick=()=>{const rows=[["Огноо","Үйлчилгээ","Дүн (НӨАТ-тай)","НӨАТ","Төлөв","Утас","И-баримт"]].concat(d.payments.map(p=>[D(p.t),PN[p.product]||p.product,p.amount,Math.round(p.amount/11),ST[p.status]||p.status,p.phone,p.ebarimt?"Тийм":"Үгүй"]));const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"}));a.download="bizness_tuslah_orlogo.csv";a.click()};
+document.querySelectorAll("[data-eb]").forEach(c=>c.onchange=()=>call({op:"ebarimt",id:c.dataset.eb,v:c.checked}));
+document.querySelectorAll("[data-rf]").forEach(b=>b.onclick=async()=>{if(!confirm("Энэ төлбөрийг буцааж өгсөн гэж тэмдэглэх үү?"))return;await call({op:"refund",id:b.dataset.rf});load()});}
+$("login").onclick=()=>signInWithPopup(auth,gp).catch(e=>$("err").textContent="Нэвтэрч чадсангүй.");
+onAuthStateChanged(auth,u=>{U=u;if(u)load()});
+</script></body></html>
