@@ -737,7 +737,7 @@ function judge(l,s){
 }
 const rate=x=>x.lo===x.hi?fmt(x.lo)+"%":fmt(x.lo)+"–"+fmt(x.hi)+"%";
 const label=q=>{const v=S[q.k];if(q.t==="wage"){const {n}=wageSum(S.wagef||{});return `${n?n+" хүн, ":""}сард ${f2(+S.wage||0)} сая ₮`}if(q.dk&&v==="")return "Мэдэхгүй";if(q.t==="list")return S.con.length?`${S.con.length} гэрээ, нийт ${fmt(S.con.reduce((a,c)=>a+(+c.a||0),0))} сая ₮`:"Байхгүй";if(q.t==="form"){if(q.k==="othf")return "сард "+f2(+S.oth||0)+" сая ₮";const c=ncOf(S);return "сард "+f2(c.staff+c.other)+" сая ₮"}if(q.t==="co")return S.co.name+", "+(S.age>=12?Math.floor(S.age/12)+" жил":S.age+" сар");if(q.t==="grid")return "оруулсан";if(q.t==="num")return fmt(v)+" "+q.u;if(q.t==="multi")return S[q.k].length?q.o.filter(o=>S[q.k].includes(o[0])).map(o=>o[1]).join("; "):"Аль нь ч биш";const o=q.o.find(o=>String(o[0])===String(v));return o?o[1]:""};
-const f2=v=>fmt(+v.toFixed(2));
+const f2=v=>{v=+v;return isFinite(v)?fmt(+v.toFixed(2)):"—"};
 
 // Results read top-down: who → best loan → what to do → details. Raw answers live in a closed drawer at the end.
 
@@ -1344,7 +1344,15 @@ function startDemo(){if(!window.DEMO)window.DEMO=JSON.stringify({S,step,done});S
 function exitDemo(){const v=JSON.parse(window.DEMO||"null");window.DEMO=null;if(v){S=v.S;step=v.step;done=v.done}home()}
 function home(){window.started=false;window.fgOn=false;window.FGD=null;const fq=$("fsg");if(fq)fq.hidden=true;$("how").hidden=false;$("wiz").hidden=true;$("res").hidden=true;document.body.classList.remove("inres");resumeUI();scrollTo({top:0})}
 function resumeUI(){const el=$("resume");if(!el)return;const n=S.co&&S.co.name,has=!!(n&&!window.DEMO);document.body.classList.toggle("ret",has||!!window.zUser);el.hidden=!has;{const h=document.querySelector(".hero2 h1");if(has&&h&&h.previousElementSibling!==el)h.before(el)}
- if(has){const st=done?(S.d2?"Нарийвчилсан дүгнэлт бэлэн.":"Үнэгүй дүгнэлт бэлэн."):"Асуултаа бөглөж дуусаагүй байна.";el.innerHTML=`<span class="rk">Таны ажил</span><b class="rn">${esc(n)}</b><span class="rs">${st}</span><span class="ra"><button type="button" class="btn big" id="resumeb">${done?"Дүгнэлт рүү буцах":"Үргэлжлүүлэх"} →</button><button type="button" class="btn ghost" id="newco">Өөр компаниар шинээр эхлэх</button></span>`}}
+ if(has){let st,btn;
+  if(S.paid3){st="Та банкинд өгөх материалын төлбөрөө төлсөн.";btn=`<button type="button" class="btn big" data-home="pack">Банкинд өгөх материалаа татах ↓</button><button type="button" class="btn ghost" id="resumeb">Дүгнэлт рүү буцах →</button>`}
+  else if(S.paid&&S.d2&&done){st="Та 29,900₮ төлсөн. <b>Таны тайлан бэлэн.</b>";btn=`<button type="button" class="btn big" data-home="pdf">Тайлангаа PDF-ээр татах ↓</button><button type="button" class="btn ghost" id="resumeb">Дүгнэлт рүү буцах →</button>`}
+  else if(S.paid){st="Та 29,900₮ төлсөн. Нарийвчилсан тооцоогоо дуусгавал тайлан тань бэлэн болно.";btn=`<button type="button" class="btn big" data-home="go2">Нарийвчилсан тооцоогоо үргэлжлүүлэх →</button>`}
+  else{st=done?"Үнэгүй дүгнэлт бэлэн.":"Асуултаа бөглөж дуусаагүй байна.";btn=`<button type="button" class="btn big" id="resumeb">${done?"Дүгнэлт рүү буцах":"Үргэлжлүүлэх"} →</button>`}
+  el.innerHTML=`<span class="rk">Таны ажил</span><b class="rn">${esc(n)}</b><span class="rs">${st}</span><span class="ra">${btn}</span><button type="button" class="linkb" id="newco" style="align-self:flex-start;margin-top:6px">Өөр компаниар шинээр эхлэх</button>`}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-home]");if(!b)return;const k=b.dataset.home;window.started=true;
+ if(k==="go2"){S.lvl=2;step=0;done=false;showQ();scrollTo(0,0);return}
+ showRes();setTimeout(()=>{if(k==="pdf"){trk("pdf");buildReport()}else if(k==="pack")packDlg()},400)});
 document.addEventListener("click",e=>{if(e.target.id!=="newco")return;if(!confirm("«"+((S.co&&S.co.name)||"Өмнөх компани")+"»-ийн хариултууд устаж, шинээр эхэлнэ. Үргэлжлүүлэх үү?"))return;const pd=S.paid,p3=S.paid3,pf=S.paidF;S=JSON.parse(JSON.stringify(DEF));S.paid=pd;S.paid3=p3;S.paidF=pf;step=0;done=false;save();window.started=true;showQ();scrollTo(0,0)});
 document.addEventListener("click",e=>{if(e.target.closest(".brand")){if(window.DEMO)exitDemo();else home()}else if(e.target.id==="resumeb"){window.started=true;done?showRes():(()=>{$("how").hidden=true;$("wiz").hidden=false;showQ()})()}});
 function showRes(){
