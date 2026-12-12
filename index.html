@@ -344,6 +344,8 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px}
 .gdlg{max-width:680px;width:calc(100% - 32px);max-height:90vh;border:0;padding:32px;background:var(--surface);color:var(--ink)}
 .gdlg::backdrop{background:rgb(0 0 0/.5)}
 .gdlg h2{margin:0 0 12px}
+.gbar{height:8px;background:var(--surface-sunken);border-radius:4px;overflow:hidden;margin:0 0 16px}.gbar i{display:block;height:100%;background:var(--ink)}
+#gstat .o-callout{margin:16px 0 0}
 .gdoc{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
 .gdoc h3{margin:0 0 4px}
 .gdoc .o-steps{margin:16px 0 8px}
@@ -613,19 +615,39 @@ const toB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(St
 function upDlg(){let d=$("updlg");if(!d){d=document.createElement("dialog");d.id="updlg";d.style.cssText="border:0;border-radius:2px;padding:24px;max-width:560px;width:calc(100% - 32px);max-height:90vh";document.body.appendChild(d)}
  d.innerHTML=`<h2 style="margin:0 0 8px">Баримт уншиж байна</h2><div id="upmsg2" class="meta"></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="btn ghost" id="updx">Хаах</button></div>`;d.querySelector("#updx").onclick=()=>{d.close();if(!$("how").hidden)resumeUI();else if(done)showRes()};if(!d.open)d.showModal();return $("upmsg2")}
 function upGuide(){const M=kitList().filter(x=>!x[1]);if(!M.length){pickDocs();return}
- let d=$("gdlg");if(!d){d=document.createElement("dialog");d.id="gdlg";d.className="gdlg";document.body.appendChild(d)}
- d.innerHTML=`<p class="o-lead__eyebrow">Дутуу ${M.length} баримт</p><h2>Баримтаа ингэж татаж оруулна</h2><p>Доорх дарааллаар баримт бүрээ татаж, компьютер эсвэл утсандаа хадгална. Дараа нь бүгдийг нэг дор оруулна.</p>
- ${M.map((x,i)=>`<section class="gdoc"><h3>${i+1}. ${x[0]}</h3><p class="meta">Хаанаас: <b>${x[4]}</b></p><ol class="o-steps">${x[5].map(s=>`<li><span class="o-steps__title">${s[0]}</span><span class="o-steps__text">${s[1]}</span></li>`).join("")}</ol>${x[6]?`<p class="meta">${x[6]}</p>`:""}</section>`).join("")}
- <section class="gdoc"><h3>${M.length+1}. Файлаа оруулах</h3><p>Хадгалсан файлуудаа нэг дор сонгоно. PDF, Excel, утсаар дарсан зураг ч болно. Бид уншаад таны тооцоонд автоматаар нэмнэ.</p></section>
- <div class="o-btn-row"><button type="button" class="btn" id="gpick">Файлаа сонгох</button><button type="button" class="btn ghost" id="gclose">Дараа оруулах</button></div>`;
- d.querySelector("#gpick").onclick=()=>{d.close();pickDocs()};d.querySelector("#gclose").onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0;trk("guide")}
+ window.GD={names:M.map(x=>x[0]),i:0,ok:0};let d=$("gdlg");if(!d){d=document.createElement("dialog");d.id="gdlg";d.className="gdlg";document.body.appendChild(d)}
+ gdStep();if(!d.open)d.showModal();const h=d.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}d.scrollTop=0;trk("guide")}
+function gdStep(){const d=$("gdlg"),G=window.GD,n=G.names.length;if(G.i>=n){gdEnd();return}
+ const x=kitList().find(k=>k[0]===G.names[G.i]);if(!x){G.i++;gdStep();return}
+ d.innerHTML=`<p class="o-lead__eyebrow">Баримт ${G.i+1} / ${n}</p><div class="gbar"><i style="width:${Math.round(G.i/n*100)}%"></i></div><h2>${x[0]}</h2><p>Хаанаас: <b>${x[4]}</b></p>
+ <ol class="o-steps">${x[5].map(s=>`<li><span class="o-steps__title">${s[0]}</span><span class="o-steps__text">${s[1]}</span></li>`).join("")}<li><span class="o-steps__title">Оруулах</span><span class="o-steps__text">Татсан файлаа доорх товчоор сонгоно. PDF, Excel, утсаар дарсан зураг ч болно.</span></li></ol>${x[6]?`<p class="meta">${x[6]}</p>`:""}
+ <div id="gstat" aria-live="polite"></div>
+ <div class="o-btn-row" id="gbtns"><button type="button" class="btn" id="gpick">Татсан файлаа оруулах</button><button type="button" class="btn ghost" id="gskip">${G.i+1<n?"Алгасаад дараагийх руу":"Алгасаад дуусгах"}</button></div>
+ <p class="dl">${G.i>0?`<button type="button" class="linkb" id="gprev">Өмнөх баримт</button> · `:""}<button type="button" class="linkb" id="gclose">Дараа үргэлжлүүлэх</button></p>`;
+ d.querySelector("#gpick").onclick=()=>{window._gm=$("gstat");window._gdone=(ok,j)=>gdAfter(x[0],ok,j);pickDocs()};
+ d.querySelector("#gskip").onclick=()=>{G.i++;gdStep()};
+ const pv=d.querySelector("#gprev");if(pv)pv.onclick=()=>{G.i--;gdStep()};
+ d.querySelector("#gclose").onclick=()=>{d.close();gdRefresh()};d.scrollTop=0}
+function gdAfter(name,ok,j){const G=window.GD,n=G.names.length,st=$("gstat"),bt=$("gbtns");if(!st)return;
+ const got=ok&&(kitList().find(k=>k[0]===name)||[0,1])[1],last=G.i+1>=n;
+ if(got){G.ok++;st.innerHTML=`<aside class="o-callout o-callout--success"><p class="o-callout__label">Баталгаажлаа</p><p>«${name}» уншигдлаа.${j&&j.warnings&&j.warnings.length?" "+esc(j.warnings.join(" ")):""}</p></aside>`;
+  bt.innerHTML=`<button type="button" class="btn" id="gnext">${last?"Дуусгах":"Дараагийн баримт руу"}</button>`;$("gnext").onclick=()=>{G.i++;gdStep()}}
+ else{st.innerHTML=`<aside class="o-callout o-callout--warn"><p class="o-callout__label">Анхаар</p><p>${ok?`Энэ файлаас «${name}» олдсонгүй. Зөв файл сонгосон эсэхээ шалгаад дахин оруулна уу.`:esc(String(j||"Файлыг уншиж чадсангүй."))+" Дахин оруулж үзнэ үү."}</p></aside>`;
+  bt.innerHTML=`<button type="button" class="btn" id="gpick2">Файлаа дахин оруулах</button><button type="button" class="btn ghost" id="gskip2">${last?"Алгасаад дуусгах":"Алгасаад дараагийх руу"}</button>`;
+  $("gpick2").onclick=()=>{window._gm=st;window._gdone=(o,jj)=>gdAfter(name,o,jj);pickDocs()};$("gskip2").onclick=()=>{G.i++;gdStep()}}
+ st.scrollIntoView({block:"nearest"})}
+function gdEnd(){const d=$("gdlg"),G=window.GD;
+ d.innerHTML=`<p class="o-lead__eyebrow">Баримт оруулах</p><h2>${G.ok?`${G.ok} баримт нэмэгдлээ`:"Баримт нэмэгдсэнгүй"}</h2><p>${G.ok?"Таны тооцоо оруулсан баримтаар шинэчлэгдсэн. Бөглөгдсөн хариултаа нэг шалгаарай.":"Дутуу баримтаа хүссэн үедээ энд оруулж болно."}</p>${docKit().replace(/<button[^>]*data-nx="up"[^>]*>[^<]*<\/button>/,"")}
+ <div class="o-btn-row">${G.ok?`<button type="button" class="btn" data-nx="go2">Хариултаа шалгах</button>`:""}<button type="button" class="btn${G.ok?" ghost":""}" id="gfin">Хянах самбар руу буцах</button></div>`;
+ d.querySelector("#gfin").onclick=()=>{d.close();gdRefresh()};d.scrollTop=0}
+function gdRefresh(){if(!$("how").hidden)resumeUI();else if(done)showRes()}
 function pickDocs(){let f=$("upfg");if(!f){f=document.createElement("input");f.type="file";f.id="upfg";f.multiple=true;f.accept=".pdf,.xlsx,.xls,.csv,image/*";f.hidden=true;f.onchange=()=>{if(f.files.length)upload(f.files);f.value=""};document.body.appendChild(f)}f.click()}
-async function upload(fl){const m0=$("upmsg"),m=m0&&m0.offsetParent?m0:upDlg();if(!READ_URL){m.textContent="Файл унших үйлчилгээ удахгүй нээгдэнэ.";return}
+async function upload(fl){const gm=window._gm;window._gm=null;const m0=$("upmsg"),m=gm||(m0&&m0.offsetParent?m0:upDlg());if(!READ_URL){m.textContent="Файл унших үйлчилгээ удахгүй нээгдэнэ.";return}
  m.textContent=`${fl.length} файлыг уншиж байна. 1–2 минут болно...`;
  try{const files=await Promise.all([...fl].map(async f=>({name:f.name,type:f.type,data:await toB64(f)})));
   const r=await fetch(READ_URL,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},await hdr()),body:JSON.stringify({cid:CID,files})}),j=await r.json();
   if(!r.ok)throw new Error(j.error||"Алдаа гарлаа");applyDoc(j);S.sum=null;window._sumRun=0;if(j.doc_type&&j.doc_type!=="other"){window.DOCS=(window.DOCS||[]).filter(d=>!(d.doc_type===j.doc_type&&(d.period||"")===(j.period||""))).concat(Object.assign({},j,{at:Date.now()}));renderDocs()}
-  save();m.innerHTML=`<b>Уншиж дууслаа.</b> ${esc(j.warnings&&j.warnings.length?j.warnings.join(" "):"")}${docKit()}<button type="button" class="btn" data-nx="go2">Бөглөгдсөн хариултаа шалгах →</button>`}catch(e){m.textContent=e.message}}
+  save();if(gm){window._gdone(true,j);return}m.innerHTML=`<b>Уншиж дууслаа.</b> ${esc(j.warnings&&j.warnings.length?j.warnings.join(" "):"")}${docKit()}<button type="button" class="btn" data-nx="go2">Бөглөгдсөн хариултаа шалгах →</button>`}catch(e){if(gm){window._gdone(false,e.message);return}m.textContent=e.message}}
 function applyDoc(j){const M=v=>v==null?"":+(v/1e6).toFixed(2);S.got=Object.assign({},S.got,{nd7:!!j.nd7||!!(S.got||{}).nd7,eb:!!(j.ebarimt&&j.ebarimt.years&&j.ebarimt.years.length)||!!(S.got||{}).eb});
  if(j.company_name&&!(S.co&&S.co.name))S.co=Object.assign({},S.co,{name:j.company_name});
  if(j.register_no&&!(S.co&&S.co.reg))S.co=Object.assign({},S.co,{reg:j.register_no});
@@ -1493,7 +1515,7 @@ function nextBox(){const pend=S.pend||{},d2=!!S.d2,B=(RES&&RES.block)||[],W=(RES
  else{msg="Материал бэлэн. Хэвлээд гарын үсэг, тамга дараад, жагсаалтад байгаа баримтуудын хамт сонгосон банкныхаа салбарт өгнө.";btn=`<button type="button" class="btn ghost" data-nx="pack">Материалаа дахин татах</button>`}
  if(W.length)msg+=` <br><small><b>Анхаарах:</b> ${W.join(" ")}</small>`;
  return`<div class="nxb"><p class="nxt">Дараагийн алхам</p><ol class="nxs">${st.map((s,i)=>`<li class="${i<cur?"ok":i===cur?"cur":""}">${i<cur?"✓ ":""}${s[0]}</li>`).join("")}</ol><p class="nxm">${msg}</p>${btn}</div>`}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nx]");if(!b)return;{const u=$("updlg");if(u&&u.open&&b.dataset.nx!=="up")u.close()}const k=b.dataset.nx;if(k==="go2"){S.lvl=2;step=0;done=false;showQ();scrollTo(0,0)}else if(k==="pay2")payDlg("stage2");else if(k==="up")upGuide();else if(k==="pdf"){trk("pdf");buildReport()}else if(k==="fix"){const a=document.querySelector(".ansd");if(a){a.open=true;a.scrollIntoView({behavior:"smooth",block:"start"})}}else if(k==="pack"){if(!S.paid3)payDlg("stage3");else packDlg()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nx]");if(!b)return;{const u=$("updlg");if(u&&u.open&&b.dataset.nx!=="up")u.close();const g=$("gdlg");if(g&&g.open&&b.dataset.nx!=="up")g.close()}const k=b.dataset.nx;if(k==="go2"){S.lvl=2;step=0;done=false;showQ();scrollTo(0,0)}else if(k==="pay2")payDlg("stage2");else if(k==="up")upGuide();else if(k==="pdf"){trk("pdf");buildReport()}else if(k==="fix"){const a=document.querySelector(".ansd");if(a){a.open=true;a.scrollIntoView({behavior:"smooth",block:"start"})}}else if(k==="pack"){if(!S.paid3)payDlg("stage3");else packDlg()}});
 function tidyRes(){const R=$("res"),best=R.querySelector(".best"),nav=R.querySelector(".nav"),ans=R.querySelector(".ans");
  const hd=document.createElement("div");hd.className="rhead";
  hd.innerHTML=(window.DEMO?`<div class="demo">Энэ бол жишээ компанийн дүгнэлт. <button type="button" class="btn" id="exitdemo">Өөрийнхөөрөө эхлэх</button></div>`:"")+`<p class="kick">Таны дүгнэлт · ${esc((S.co&&S.co.name)||"Таны бизнес")}</p><h1>${(RES&&RES.block&&RES.block.length)?"Банк зээл өгөх магадлал бага":(RES&&RES.weak&&RES.weak.length)?"Банк зээл өгөх магадлал дунд":"Банк зээл өгөх магадлал өндөр"}</h1>${window.DEMO?"":`<p><button type="button" class="linkb" onclick="openAns()">Өгсөн мэдээллээ засах</button></p>`}`;
