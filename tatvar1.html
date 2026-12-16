@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1%-ийн татвар танд ашигтай юу? · Бизнес туслах</title>
+<meta name="description" content="Хувиараа бизнес эрхэлдэг бол 2027 онд борлуулалтынхаа 1%-ийг л татварт төлөх боломжтой. Хэд хэмнэхээ тооцоолоорой.">
+<meta property="og:title" content="1%-ийн татвар танд ашигтай юу?">
+<meta property="og:description" content="Хувиараа бизнес эрхэлдэг бол 10%-ийн оронд 1% төлөх боломжтой. Хэд хэмнэхээ тооцоолоорой.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:image" content="https://checkmypostmn-lab.github.io/zeel/og.png">
+<meta property="og:url" content="https://checkmypostmn-lab.github.io/zeel/tatvar1.html">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5b6168,#9fb2a8);--line:light-dark(#dfe5e2,#1f3329);--mist:light-dark(#eef6f1,#0d2318);--green:light-dark(#0e7a52,#3fcf8e);--greenink:light-dark(#ffffff,#04140c);--bad:light-dark(#c8372d,#ff7a6e);--panel:light-dark(#fbfcfb,#0b1c13);--gold:light-dark(#8a5a12,#e7b35a);--note:light-dark(#fff6df,#2a220e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+@media (max-width:767px){body{font-size:17px}}
+h1,h2{font-family:system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,44px);margin:0 0 12px}
+h2{font-size:23px;margin:0 0 12px}
+a{color:inherit}
+.top{border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.top a{font-weight:700;text-decoration:none}
+.top a i{display:inline-block;width:10px;height:10px;background:var(--green);margin-right:8px}
+main{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.lead{margin:0 0 8px}
+.due{display:inline-block;background:var(--note);color:var(--gold);font-weight:700;padding:6px 12px;margin:8px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,28px)}
+label{display:block;font-weight:600;margin:0 0 16px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:15px;line-height:1.4;margin-top:2px}
+.num{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg);margin-top:8px}
+.num input{flex:1;font:inherit;font-size:20px;border:0;background:transparent;color:var(--ink);padding:10px 12px;min-height:52px;width:100%}
+.num span{padding:0 12px;color:var(--mute);white-space:nowrap}
+.num:focus-within{outline:2px solid var(--green);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:center;font:inherit;font-weight:700;border:0;border-radius:2px;min-height:52px;padding:0 22px;cursor:pointer;background:var(--green);color:var(--greenink);text-decoration:none;width:100%}
+@media (min-width:768px){.btn{width:auto;display:inline-flex}}
+.res{margin-top:20px}
+.res[hidden]{display:none}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+@media (max-width:480px){.cmp{grid-template-columns:1fr}}
+.cmp div{border:1px solid var(--line);padding:14px;background:var(--bg)}
+.cmp div.win{border:2px solid var(--green)}
+.cmp small{display:block;color:var(--mute);font-size:15px;line-height:1.4}
+.cmp b{display:block;font-size:26px;font-family:system-ui,sans-serif;margin:4px 0}
+.verdict{font-size:20px;font-weight:700;margin:0 0 6px}
+.warn{background:var(--note);padding:12px 14px;margin:12px 0 0}
+ol,ul{padding-left:1.3em;margin:0}
+li{margin:0 0 8px}
+.src{font-size:15px;color:var(--mute)}
+.err{color:var(--bad);font-weight:600;margin:0 0 12px}
+.err:empty{display:none}
+</style>
+</head>
+<body>
+<div class="top"><a href="./"><i></i>Бизнес туслах</a></div>
+<main>
+<section>
+<h1>2027 онд 10%-ийн оронд 1% татвар төлөх үү?</h1>
+<p class="lead">Хувиараа бизнес эрхэлдэг бол борлуулалтынхаа 1%-ийг л төлөх боломжтой. Үүний тулд урьдчилж хүсэлт гаргана.</p>
+<p class="due">Хүсэлт гаргах хугацаа: 12-р сарын 31</p>
+</section>
+
+<section>
+<h2>Хэд хэмнэхээ тооцоолоорой</h2>
+<form class="card" id="f" novalidate>
+<label for="s">Жилийн борлуулалт<small>Бизнесээсээ жилд орж ирэх бүх мөнгө. И-баримтын борлуулалтаа харж болно.</small>
+<span class="num"><input id="s" type="number" inputmode="decimal" min="0" step="any" placeholder="жишээ нь 120"><span>сая ₮</span></span></label>
+<label for="e">Баримттай бизнесийн зардал<small>Зөвхөн И-баримт, гэрээгээр нотлогдох бизнесийн зардал. Хувийн зардал хасагдахгүй.</small>
+<span class="num"><input id="e" type="number" inputmode="decimal" min="0" step="any" placeholder="жишээ нь 40"><span>сая ₮</span></span></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Тооцоолох</button>
+<div class="res" id="res" hidden aria-live="polite"></div>
+</form>
+</section>
+
+<section>
+<h2>Хоёр журмын ялгаа</h2>
+<ul>
+<li><b>Ердийн журам:</b> борлуулалтаас баримттай зардлаа хасаад, үлдэгдлийн 10%. Татвараа сар бүр төлнө.</li>
+<li><b>1%-ийн журам:</b> борлуулалтын 1%. Зардал хасахгүй, баримт цуглуулах шаардлагагүй. Жилд нэг тайлан, нэг төлбөр.</li>
+<li><b>Энгийн дүрэм:</b> ашиг тань борлуулалтын 10%-иас их бол 1% ашигтай.</li>
+</ul>
+</section>
+
+<section>
+<h2>Хэнд хамаарах вэ</h2>
+<ul>
+<li>Компани байгуулалгүй, хувиараа бараа зардаг, үйлчилгээ үзүүлдэг хүн.</li>
+<li>Жишээ нь онлайн худалдаа, үсчин, засвар, дизайн, сургалт, зуучлал.</li>
+<li>Жилийн орлого 1 тэрбум ₮ хүртэл.</li>
+<li>Цалин, түрээсийн орлого, хүүгийн орлогод хамаарахгүй.</li>
+</ul>
+</section>
+
+<section>
+<h2>Хүсэлтээ хэрхэн гаргах вэ</h2>
+<ol>
+<li><a href="https://etax.mta.mn" target="_blank" rel="noopener">etax.mta.mn</a> руу нэвтэрнэ.</li>
+<li>«Хүсэлт» цэсийг сонгоно.</li>
+<li>«Татварын тайлантай холбоотой хүсэлт» хэсгийг нээнэ.</li>
+<li>«Хялбаршуулсан горим ашиглах хүсэлт» гаргана.</li>
+<li>Татварын алба зөвшөөрвөл дараа оны 1-р сарын 1-нээс 1% төлнө.</li>
+</ol>
+<p class="warn">Хугацаа, нөхцөлөө Татварын лавлах 1800-1288 утсаар баталгаажуулаарай. Хүсэлтээ та өөрөө гаргана.</p>
+</section>
+
+<section>
+<h2>Анхаарах зүйл</h2>
+<ul>
+<li>1% төлж байх хугацаанд орлогын татварын бусад хөнгөлөлт эдлэхгүй.</li>
+<li>Жилийн тайлан, татвараа дараа оны 3-р сарын 5-ны дотор өгнө.</li>
+<li>Борлуулалт 400 сая ₮ хүрвэл НӨАТ төлөгч болох үүрэгтэй.</li>
+</ul>
+</section>
+
+<section>
+<h2>Тогтмол тайлан нь зээл авахад тусална</h2>
+<p class="lead">Банк хувь хүний орлогыг татварын тайлангаар нь хардаг. Аль банкнаас хэдийг зээлж болохоо үнэгүй шалгаарай.</p>
+<p><a class="btn" id="loan" href="./?src=tax1">Зээлээ үнэгүй шалгах</a></p>
+<p class="src">Эх сурвалж: Хувь хүний орлогын албан татварын тухай хууль, 15.6, 21.2.4, 21.3, 26.1, 27.2-р зүйл; Нэмэгдсэн өртгийн албан татварын тухай хууль, 5.2-р зүйл (2026.06.26-ны өөрчлөлт, 2027.01.01-нээс). Энэ нь ерөнхий тооцоо бөгөөд татварын зөвлөгөө биш.</p>
+</section>
+</main>
+<script>
+const PAY_URL="https://asia-east2-checkmypost.cloudfunctions.net/pay";
+(function(){try{const u=new URLSearchParams(location.search).get("src");if(u)sessionStorage.setItem("zeel-src",u.slice(0,40))}catch(e){}})();
+function trk(ev){try{const k="zeel-ev-"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);let s=(sessionStorage.getItem("zeel-src")||"direct").toLowerCase();try{if(localStorage.getItem("zeel-admin"))s="admin"}catch(_){}fetch(PAY_URL+"?op=hit&src="+encodeURIComponent(s)+"&ev="+ev).catch(()=>{})}catch(e){}}
+trk("t_land");
+const $=id=>document.getElementById(id);
+const f2=v=>(Math.round(v*100)/100).toLocaleString("en-US",{maximumFractionDigits:2});
+$("loan").addEventListener("click",()=>trk("t_loan"));
+$("f").addEventListener("submit",e=>{e.preventDefault();
+ const rs=$("s").value.trim(),re=$("e").value.trim(),s=parseFloat(rs),x=re===""?0:parseFloat(re),r=$("res");
+ $("err").textContent="";
+ if(rs===""||isNaN(s)||s<=0){$("err").textContent="Жилийн борлуулалтаа бичнэ үү.";$("s").focus();r.hidden=true;return}
+ if(isNaN(x)||x<0){$("err").textContent="Зардлаа тоогоор бичнэ үү. Байхгүй бол хоосон орхино.";$("e").focus();r.hidden=true;return}
+ trk("t_calc");
+ const norm=Math.max(0,s-x)*0.10,one=s*0.01,diff=norm-one,ok=s<=1000;
+ let h=`<div class="cmp"><div class="${ok&&diff>0?"win":""}"><small>1%-ийн журмаар</small><b>${f2(one)} сая ₮</b><small>жилд нэг удаа</small></div><div class="${!ok||diff<0?"win":""}"><small>Ердийн журмаар (10%)</small><b>${f2(norm)} сая ₮</b><small>сар бүр төлнө</small></div></div>`;
+ if(!ok)h+=`<p class="verdict">Жилийн орлого 1 тэрбумаас их тул 1%-ийн журамд хамрагдахгүй.</p>`;
+ else if(diff>0)h+=`<p class="verdict">1% сонговол жилд ${f2(diff)} сая ₮ хэмнэнэ.</p><p>Хүсэлтээ 12-р сарын 31-нээс өмнө гаргаарай.</p>`;
+ else if(diff<0)h+=`<p class="verdict">Танд ердийн журам ${f2(-diff)} сая ₮-өөр хямд байна.</p><p>Баримттай зардал тань их тул хүсэлт гаргах шаардлагагүй.</p>`;
+ else h+=`<p class="verdict">Хоёр журмаар адилхан гарч байна.</p><p>1%-д баримт цуглуулах шаардлагагүй, жилд нэг тайлан өгнө.</p>`;
+ if(ok&&s>=400)h+=`<p class="warn">Борлуулалт 400 сая ₮-өөс их тул НӨАТ төлөгч болох үүрэгтэй. НӨАТ төлөгч 1%-ийн журамд үлдэх эсэхийг 1800-1288-аас тодруулаарай.</p>`;
+ r.innerHTML=h;r.hidden=false;r.scrollIntoView({behavior:"smooth",block:"nearest"})});
+</script>
+</body>
+</html>
